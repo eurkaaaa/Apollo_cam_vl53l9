@@ -1,0 +1,3171 @@
+{
+ "generated_at": "2026-12-08T12:43:00",
+ "manifest": {
+  "elf": "D:\\STM32\\STM32CubeIDE\\Apollo_2\\STM32CubeIDE\\Appli\\Debug\\Apollo_2_Appli.elf",
+  "network_c": "D:\\STM32\\STM32CubeIDE\\Apollo_2\\Appli\\X-CUBE-AI\\App\\network.c",
+  "cinfo": "C:\\Users\\haoli\\.stm32cubemx\\network_output\\network_c_info.json",
+  "onnx": "C:\\Users\\haoli\\.stm32cubemx\\network_output\\ssd_mobilenet_v2_fpnlite_100_256_int8_OE_3_3_0.onnx"
+ },
+ "input": "Input_2_out_0",
+ "summary": {
+  "totals": {
+   "tensors": 65,
+   "blocks": 53,
+   "bytes": 8647320,
+   "diff_bytes": 6303649,
+   "by_status": {
+    "EXACT": 2,
+    "SKIP": 22,
+    "DIFF": 41
+   }
+  },
+  "first_divergence": {
+   "epoch": 11,
+   "status": "DIFF",
+   "tensors": 1,
+   "bad": [
+    "Add_45_out_0"
+   ],
+   "exact_pct": 0.0051
+  },
+  "blocks": [
+   {
+    "epoch": 0,
+    "status": "EXACT",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": 100.0
+   },
+   {
+    "epoch": 1,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 2,
+    "status": "EXACT",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": 100.0
+   },
+   {
+    "epoch": 11,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_45_out_0"
+    ],
+    "exact_pct": 0.0051
+   },
+   {
+    "epoch": 17,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_72_out_0"
+    ],
+    "exact_pct": 0.9888
+   },
+   {
+    "epoch": 20,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_87_out_0"
+    ],
+    "exact_pct": 0.7202
+   },
+   {
+    "epoch": 27,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_117_out_0"
+    ],
+    "exact_pct": 0.5615
+   },
+   {
+    "epoch": 30,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_132_out_0"
+    ],
+    "exact_pct": 0.1587
+   },
+   {
+    "epoch": 33,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_147_out_0"
+    ],
+    "exact_pct": 0.3967
+   },
+   {
+    "epoch": 39,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_174_out_0"
+    ],
+    "exact_pct": 0.3052
+   },
+   {
+    "epoch": 42,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_189_out_0"
+    ],
+    "exact_pct": 0.0814
+   },
+   {
+    "epoch": 50,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_219_out_0"
+    ],
+    "exact_pct": 0.1758
+   },
+   {
+    "epoch": 53,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_234_out_0"
+    ],
+    "exact_pct": 0.0879
+   },
+   {
+    "epoch": 59,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Resize_428_out_0"
+    ],
+    "exact_pct": 0.9094
+   },
+   {
+    "epoch": 60,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_429_out_0"
+    ],
+    "exact_pct": 0.2594
+   },
+   {
+    "epoch": 66,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 68,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Resize_492_out_0"
+    ],
+    "exact_pct": 2.0493
+   },
+   {
+    "epoch": 69,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Add_493_out_0"
+    ],
+    "exact_pct": 0.1183
+   },
+   {
+    "epoch": 74,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_305_out_0"
+    ],
+    "exact_pct": 0.3125
+   },
+   {
+    "epoch": 75,
+    "status": "DIFF",
+    "tensors": 2,
+    "bad": [
+     "Transpose_295_out_0",
+     "Transpose_307_out_0"
+    ],
+    "exact_pct": 0.0887
+   },
+   {
+    "epoch": 76,
+    "status": "DIFF",
+    "tensors": 2,
+    "bad": [
+     "Transpose_297_out_0"
+    ],
+    "exact_pct": 0.0887
+   },
+   {
+    "epoch": 77,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 82,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 84,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 85,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 86,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_479_out_0"
+    ],
+    "exact_pct": 0.1215
+   },
+   {
+    "epoch": 87,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_481_out_0"
+    ],
+    "exact_pct": 0.1312
+   },
+   {
+    "epoch": 88,
+    "status": "DIFF",
+    "tensors": 2,
+    "bad": [
+     "Transpose_489_out_0"
+    ],
+    "exact_pct": 0.0
+   },
+   {
+    "epoch": 89,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_491_out_0"
+    ],
+    "exact_pct": 0.0
+   },
+   {
+    "epoch": 91,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 95,
+    "status": "SKIP",
+    "tensors": 2,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 98,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_558_out_0"
+    ],
+    "exact_pct": 0.5273
+   },
+   {
+    "epoch": 99,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_560_out_0"
+    ],
+    "exact_pct": 0.5273
+   },
+   {
+    "epoch": 100,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 101,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_543_out_0"
+    ],
+    "exact_pct": 0.0612
+   },
+   {
+    "epoch": 102,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_545_out_0"
+    ],
+    "exact_pct": 0.0584
+   },
+   {
+    "epoch": 105,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 106,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 109,
+    "status": "DIFF",
+    "tensors": 4,
+    "bad": [
+     "Transpose_355_out_0",
+     "Transpose_365_out_0"
+    ],
+    "exact_pct": 0.0
+   },
+   {
+    "epoch": 110,
+    "status": "DIFF",
+    "tensors": 3,
+    "bad": [
+     "Transpose_357_out_0",
+     "Transpose_367_out_0"
+    ],
+    "exact_pct": 0.0
+   },
+   {
+    "epoch": 113,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 118,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 122,
+    "status": "SKIP",
+    "tensors": 1,
+    "bad": [],
+    "exact_pct": null
+   },
+   {
+    "epoch": 126,
+    "status": "DIFF",
+    "tensors": 2,
+    "bad": [
+     "Transpose_425_out_0"
+    ],
+    "exact_pct": 0.0
+   },
+   {
+    "epoch": 127,
+    "status": "DIFF",
+    "tensors": 3,
+    "bad": [
+     "Transpose_415_out_0",
+     "Transpose_427_out_0"
+    ],
+    "exact_pct": 0.0
+   },
+   {
+    "epoch": 128,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Concat_561_out_0"
+    ],
+    "exact_pct": 0.0843
+   },
+   {
+    "epoch": 129,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Dequantize_563_out_0"
+    ],
+    "exact_pct": 2.5119
+   },
+   {
+    "epoch": 130,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_417_out_0"
+    ],
+    "exact_pct": 0.1235
+   },
+   {
+    "epoch": 131,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Concat_546_out_0"
+    ],
+    "exact_pct": 0.0004
+   },
+   {
+    "epoch": 132,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Softmax_547_out_0"
+    ],
+    "exact_pct": 24.4944
+   },
+   {
+    "epoch": 133,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Dequantize_549_out_0"
+    ],
+    "exact_pct": 36.3106
+   },
+   {
+    "epoch": 134,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_564_out_0"
+    ],
+    "exact_pct": 0.0357
+   },
+   {
+    "epoch": 135,
+    "status": "DIFF",
+    "tensors": 1,
+    "bad": [
+     "Transpose_550_out_0"
+    ],
+    "exact_pct": 13.1313
+   }
+  ]
+ },
+ "tensors": [
+  {
+   "epoch": 0,
+   "name": "Input_2_out_0",
+   "file": "epoch000_Input_2_out_0.bin",
+   "addr": 875429888,
+   "bytes": 196608,
+   "dtype": "uint8",
+   "shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.00784313772,
+   "zero_point": 127,
+   "aliases": [
+    "Transpose_3_out_0"
+   ],
+   "producer": "Input_2",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "EXACT",
+   "note": [],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 196608,
+   "fill": {
+    "top_byte": 11,
+    "top_frac": 0.0348358154296875,
+    "unique_bytes": 155
+   },
+   "diff_bytes": 0,
+   "exact_bytes_pct": 100.0,
+   "diff_elems": 0,
+   "affine": {
+    "a": 1.0,
+    "b": 0.0
+   },
+   "mae": 0.0,
+   "max_abs": 0,
+   "bias": 0.0
+  },
+  {
+   "epoch": 1,
+   "name": "Identity_1_out_0",
+   "file": "epoch001_Identity_1_out_0.bin",
+   "addr": 874512384,
+   "bytes": 109120,
+   "dtype": "float32",
+   "shape": [
+    1,
+    6820,
+    4
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Identity_1",
+   "materialized": false,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "生产节点 Identity_1 的 DMA 在生成代码里被优化省略（'can be omitted'），该 buffer 本就不会被写入；若固件从这里读模型输出，读到的将是未初始化内存"
+   ],
+   "layout_used": null,
+   "dump_bytes": 109120,
+   "fill": {
+    "top_byte": 0,
+    "top_frac": 0.02346041055718475,
+    "unique_bytes": 253
+   }
+  },
+  {
+   "epoch": 2,
+   "name": "Quantize_7_out_0",
+   "file": "epoch002_Quantize_7_out_0.bin",
+   "addr": 875626496,
+   "bytes": 196608,
+   "dtype": "int8",
+   "shape": [
+    1,
+    3,
+    256,
+    256
+   ],
+   "layout_hint": "HWC",
+   "block": 1,
+   "scale": 0.00784313772,
+   "zero_point": -1,
+   "aliases": [],
+   "producer": "Quantize_7",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "EXACT",
+   "note": [],
+   "layout_used": "NHWC",
+   "dump_bytes": 196608,
+   "fill": {
+    "top_byte": 139,
+    "top_frac": 0.0348358154296875,
+    "unique_bytes": 155
+   },
+   "diff_bytes": 0,
+   "exact_bytes_pct": 100.0,
+   "diff_elems": 0,
+   "affine": {
+    "a": 1.0,
+    "b": 0.0
+   },
+   "mae": 0.0,
+   "max_abs": 0,
+   "bias": 0.0
+  },
+  {
+   "epoch": 11,
+   "name": "Add_45_out_0",
+   "file": "epoch011_Add_45_out_0.bin",
+   "addr": 875429888,
+   "bytes": 98304,
+   "dtype": "int8",
+   "shape": [
+    1,
+    24,
+    64,
+    64
+   ],
+   "layout_hint": "HWC",
+   "block": 1,
+   "scale": 0.607432544,
+   "zero_point": 5,
+   "aliases": [],
+   "producer": "Add_45",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.60743254)+5",
+    "dump 中有 38% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 -51.1 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 98304,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.375,
+    "unique_bytes": 32
+   },
+   "diff_bytes": 98299,
+   "exact_bytes_pct": 0.0051,
+   "diff_elems": 98299,
+   "affine": {
+    "a": 1.2409,
+    "b": -71.702
+   },
+   "mae": 92.90781656901042,
+   "max_abs": 196,
+   "bias": -51.146382649739586
+  },
+  {
+   "epoch": 17,
+   "name": "Add_72_out_0",
+   "file": "epoch017_Add_72_out_0.bin",
+   "addr": 874971136,
+   "bytes": 32768,
+   "dtype": "int8",
+   "shape": [
+    1,
+    32,
+    32,
+    32
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": 0.315900445,
+   "zero_point": 4,
+   "aliases": [],
+   "producer": "Add_72",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.31590044)+4",
+    "实际匹配布局 NHWC 与清单推测 C16HW16 不同",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 32768,
+   "fill": {
+    "top_byte": 6,
+    "top_frac": 0.25,
+    "unique_bytes": 44
+   },
+   "diff_bytes": 32444,
+   "exact_bytes_pct": 0.9888,
+   "diff_elems": 32444,
+   "affine": {
+    "a": 0.6813,
+    "b": -7.845
+   },
+   "mae": 72.91943359375,
+   "max_abs": 207,
+   "bias": -9.184326171875
+  },
+  {
+   "epoch": 20,
+   "name": "Add_87_out_0",
+   "file": "epoch020_Add_87_out_0.bin",
+   "addr": 875823104,
+   "bytes": 32768,
+   "dtype": "int8",
+   "shape": [
+    1,
+    32,
+    32,
+    32
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": 0.508918941,
+   "zero_point": -12,
+   "aliases": [],
+   "producer": "Add_87",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.50891894)+-12",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[C16HW16]",
+   "dump_bytes": 32768,
+   "fill": {
+    "top_byte": 242,
+    "top_frac": 0.15625,
+    "unique_bytes": 51
+   },
+   "diff_bytes": 32532,
+   "exact_bytes_pct": 0.7202,
+   "diff_elems": 32532,
+   "affine": {
+    "a": 0.0316,
+    "b": -0.433
+   },
+   "mae": 71.47152709960938,
+   "max_abs": 178,
+   "bias": 11.119171142578125
+  },
+  {
+   "epoch": 27,
+   "name": "Add_117_out_0",
+   "file": "epoch027_Add_117_out_0.bin",
+   "addr": 875642880,
+   "bytes": 16384,
+   "dtype": "int8",
+   "shape": [
+    1,
+    64,
+    16,
+    16
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": 0.279838681,
+   "zero_point": 3,
+   "aliases": [],
+   "producer": "Add_117",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.27983868)+3",
+    "实际匹配布局 NHWC 与清单推测 C16HW16 不同",
+    "dump 中有 38% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 -38.5 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 16384,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.375,
+    "unique_bytes": 88
+   },
+   "diff_bytes": 16292,
+   "exact_bytes_pct": 0.5615,
+   "diff_elems": 16292,
+   "affine": {
+    "a": 0.1665,
+    "b": -35.178
+   },
+   "mae": 85.58660888671875,
+   "max_abs": 191,
+   "bias": -38.50250244140625
+  },
+  {
+   "epoch": 30,
+   "name": "Add_132_out_0",
+   "file": "epoch030_Add_132_out_0.bin",
+   "addr": 875626496,
+   "bytes": 16384,
+   "dtype": "int8",
+   "shape": [
+    1,
+    64,
+    16,
+    16
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": 0.307769775,
+   "zero_point": 1,
+   "aliases": [],
+   "producer": "Add_132",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.30776978)+1",
+    "dump 中有 32% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 -34.6 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[C16HW16]",
+   "dump_bytes": 16384,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.31524658203125,
+    "unique_bytes": 100
+   },
+   "diff_bytes": 16358,
+   "exact_bytes_pct": 0.1587,
+   "diff_elems": 16358,
+   "affine": {
+    "a": -0.2109,
+    "b": -32.091
+   },
+   "mae": 92.01513671875,
+   "max_abs": 187,
+   "bias": -34.626220703125
+  },
+  {
+   "epoch": 33,
+   "name": "Add_147_out_0",
+   "file": "epoch033_Add_147_out_0.bin",
+   "addr": 875642880,
+   "bytes": 16384,
+   "dtype": "int8",
+   "shape": [
+    1,
+    64,
+    16,
+    16
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": 0.394500166,
+   "zero_point": 4,
+   "aliases": [],
+   "producer": "Add_147",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.39450017)+4",
+    "实际匹配布局 NHWC 与清单推测 C16HW16 不同",
+    "平均偏差 -30.6 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 16384,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.2335205078125,
+    "unique_bytes": 129
+   },
+   "diff_bytes": 16319,
+   "exact_bytes_pct": 0.3967,
+   "diff_elems": 16319,
+   "affine": {
+    "a": -0.0247,
+    "b": -25.6
+   },
+   "mae": 70.38238525390625,
+   "max_abs": 180,
+   "bias": -30.56561279296875
+  },
+  {
+   "epoch": 39,
+   "name": "Add_174_out_0",
+   "file": "epoch039_Add_174_out_0.bin",
+   "addr": 875749376,
+   "bytes": 24576,
+   "dtype": "int8",
+   "shape": [
+    1,
+    96,
+    16,
+    16
+   ],
+   "layout_hint": "C24HW24",
+   "block": 24,
+   "scale": 0.242362365,
+   "zero_point": -6,
+   "aliases": [],
+   "producer": "Add_174",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.24236236)+-6",
+    "实际匹配布局 NHWC 与清单推测 C24HW24 不同",
+    "平均偏差 +22.9 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 24576,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.2421875,
+    "unique_bytes": 244
+   },
+   "diff_bytes": 24501,
+   "exact_bytes_pct": 0.3052,
+   "diff_elems": 24501,
+   "affine": {
+    "a": 0.2704,
+    "b": 18.352
+   },
+   "mae": 79.28922526041667,
+   "max_abs": 187,
+   "bias": 22.927652994791668
+  },
+  {
+   "epoch": 42,
+   "name": "Add_189_out_0",
+   "file": "epoch042_Add_189_out_0.bin",
+   "addr": 875134976,
+   "bytes": 24576,
+   "dtype": "int8",
+   "shape": [
+    1,
+    96,
+    16,
+    16
+   ],
+   "layout_hint": "C24HW24",
+   "block": 24,
+   "scale": 0.492395222,
+   "zero_point": -3,
+   "aliases": [],
+   "producer": "Add_189",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.49239522)+-3",
+    "实际匹配布局 NHWC 与清单推测 C24HW24 不同",
+    "dump 中有 29% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +31.0 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 24576,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.2928873697916667,
+    "unique_bytes": 247
+   },
+   "diff_bytes": 24556,
+   "exact_bytes_pct": 0.0814,
+   "diff_elems": 24556,
+   "affine": {
+    "a": 0.1678,
+    "b": 28.263
+   },
+   "mae": 96.28633626302083,
+   "max_abs": 163,
+   "bias": 30.962443033854168
+  },
+  {
+   "epoch": 50,
+   "name": "Add_219_out_0",
+   "file": "epoch050_Add_219_out_0.bin",
+   "addr": 875563008,
+   "bytes": 10240,
+   "dtype": "int8",
+   "shape": [
+    1,
+    160,
+    8,
+    8
+   ],
+   "layout_hint": "C20HW20",
+   "block": 20,
+   "scale": 0.350007176,
+   "zero_point": -7,
+   "aliases": [],
+   "producer": "Add_219",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.35000718)+-7",
+    "实际匹配布局 NHWC 与清单推测 C20HW20 不同",
+    "dump 中有 25% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +20.7 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 10240,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.25361328125,
+    "unique_bytes": 249
+   },
+   "diff_bytes": 10222,
+   "exact_bytes_pct": 0.1758,
+   "diff_elems": 10222,
+   "affine": {
+    "a": 0.3187,
+    "b": 16.05
+   },
+   "mae": 81.27607421875,
+   "max_abs": 156,
+   "bias": 20.71533203125
+  },
+  {
+   "epoch": 53,
+   "name": "Add_234_out_0",
+   "file": "epoch053_Add_234_out_0.bin",
+   "addr": 875552768,
+   "bytes": 10240,
+   "dtype": "int8",
+   "shape": [
+    1,
+    160,
+    8,
+    8
+   ],
+   "layout_hint": "C20HW20",
+   "block": 20,
+   "scale": 0.557152033,
+   "zero_point": -5,
+   "aliases": [],
+   "producer": "Add_234",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.55715203)+-5",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[C20HW20]",
+   "dump_bytes": 10240,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.15263671875,
+    "unique_bytes": 240
+   },
+   "diff_bytes": 10231,
+   "exact_bytes_pct": 0.0879,
+   "diff_elems": 10231,
+   "affine": {
+    "a": -0.0767,
+    "b": -2.716
+   },
+   "mae": 84.55107421875,
+   "max_abs": 156,
+   "bias": 2.56611328125
+  },
+  {
+   "epoch": 59,
+   "name": "Resize_428_out_0",
+   "file": "epoch059_Resize_428_out_0.bin",
+   "addr": 875429888,
+   "bytes": 32768,
+   "dtype": "int8",
+   "shape": [
+    1,
+    128,
+    16,
+    16
+   ],
+   "layout_hint": "HWC",
+   "block": 1,
+   "scale": 0.334994435,
+   "zero_point": -7,
+   "aliases": [],
+   "producer": "Resize_428",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.33499443)+-7",
+    "dump 中有 51% 字节为同一值 0x00，疑似填充/未初始化",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[HWC]",
+   "dump_bytes": 32768,
+   "fill": {
+    "top_byte": 0,
+    "top_frac": 0.509063720703125,
+    "unique_bytes": 256
+   },
+   "diff_bytes": 32470,
+   "exact_bytes_pct": 0.9094,
+   "diff_elems": 32470,
+   "affine": {
+    "a": 0.0155,
+    "b": 1.659
+   },
+   "mae": 21.284393310546875,
+   "max_abs": 143,
+   "bias": 8.384918212890625
+  },
+  {
+   "epoch": 60,
+   "name": "Add_429_out_0",
+   "file": "epoch060_Add_429_out_0.bin",
+   "addr": 875462656,
+   "bytes": 32768,
+   "dtype": "int8",
+   "shape": [
+    1,
+    128,
+    16,
+    16
+   ],
+   "layout_hint": "HWC",
+   "block": 1,
+   "scale": 0.435237855,
+   "zero_point": -15,
+   "aliases": [],
+   "producer": "Add_429",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.43523786)+-15",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 32768,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.234375,
+    "unique_bytes": 121
+   },
+   "diff_bytes": 32683,
+   "exact_bytes_pct": 0.2594,
+   "diff_elems": 32683,
+   "affine": {
+    "a": -0.69,
+    "b": -7.596
+   },
+   "mae": 79.47689819335938,
+   "max_abs": 175,
+   "bias": 17.629913330078125
+  },
+  {
+   "epoch": 66,
+   "name": "Conv2D_312_out_0",
+   "file": "epoch066_Conv2D_312_out_0.bin",
+   "addr": 875885888,
+   "bytes": 512,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    4,
+    4
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_312",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 512,
+   "fill": {
+    "top_byte": 17,
+    "top_frac": 0.0390625,
+    "unique_bytes": 162
+   }
+  },
+  {
+   "epoch": 68,
+   "name": "Resize_492_out_0",
+   "file": "epoch068_Resize_492_out_0.bin",
+   "addr": 875429888,
+   "bytes": 131072,
+   "dtype": "int8",
+   "shape": [
+    1,
+    128,
+    32,
+    32
+   ],
+   "layout_hint": "HWC",
+   "block": 1,
+   "scale": 0.0235294122,
+   "zero_point": -128,
+   "aliases": [],
+   "producer": "Resize_492",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.023529412)+-128",
+    "平均偏差 +104.4 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 131072,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.0489501953125,
+    "unique_bytes": 256
+   },
+   "diff_bytes": 128386,
+   "exact_bytes_pct": 2.0493,
+   "diff_elems": 128386,
+   "affine": {
+    "a": 0.0117,
+    "b": 0.924
+   },
+   "mae": 110.30049133300781,
+   "max_abs": 255,
+   "bias": 104.44528198242188
+  },
+  {
+   "epoch": 69,
+   "name": "Add_493_out_0",
+   "file": "epoch069_Add_493_out_0.bin",
+   "addr": 875560960,
+   "bytes": 131072,
+   "dtype": "int8",
+   "shape": [
+    1,
+    128,
+    32,
+    32
+   ],
+   "layout_hint": "HWC",
+   "block": 1,
+   "scale": 0.233727902,
+   "zero_point": 13,
+   "aliases": [],
+   "producer": "Add_493",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.2337279)+13",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[HWC]",
+   "dump_bytes": 131072,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.234375,
+    "unique_bytes": 84
+   },
+   "diff_bytes": 130917,
+   "exact_bytes_pct": 0.1183,
+   "diff_elems": 130917,
+   "affine": {
+    "a": -0.0988,
+    "b": -6.288
+   },
+   "mae": 103.7118148803711,
+   "max_abs": 183,
+   "bias": -9.768409729003906
+  },
+  {
+   "epoch": 74,
+   "name": "Transpose_305_out_0",
+   "file": "epoch074_Transpose_305_out_0.bin",
+   "addr": 875885888,
+   "bytes": 1280,
+   "dtype": "int8",
+   "shape": [
+    1,
+    8,
+    8,
+    20
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_305",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 70% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +92.0 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 1280,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.7,
+    "unique_bytes": 44
+   },
+   "diff_bytes": 1276,
+   "exact_bytes_pct": 0.3125,
+   "diff_elems": 1276,
+   "affine": {
+    "a": -0.9352,
+    "b": 74.911
+   },
+   "mae": 117.1546875,
+   "max_abs": 174,
+   "bias": 92.0296875
+  },
+  {
+   "epoch": 75,
+   "name": "Transpose_295_out_0",
+   "file": "epoch075_Transpose_295_out_0.bin",
+   "addr": 875855872,
+   "bytes": 25920,
+   "dtype": "int8",
+   "shape": [
+    1,
+    8,
+    8,
+    405
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_295",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "dump 中有 43% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +83.9 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 25920,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.4263503086419753,
+    "unique_bytes": 251
+   },
+   "diff_bytes": 25897,
+   "exact_bytes_pct": 0.0887,
+   "diff_elems": 25897,
+   "affine": {
+    "a": 0.0764,
+    "b": 17.264
+   },
+   "mae": 125.57488425925926,
+   "max_abs": 214,
+   "bias": 83.93445216049383
+  },
+  {
+   "epoch": 75,
+   "name": "Transpose_307_out_0",
+   "file": "epoch075_Transpose_307_out_0.bin",
+   "addr": 875411776,
+   "bytes": 1280,
+   "dtype": "int8",
+   "shape": [
+    1,
+    4,
+    1,
+    320
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_307",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 70% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +92.0 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 1280,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.7,
+    "unique_bytes": 44
+   },
+   "diff_bytes": 1276,
+   "exact_bytes_pct": 0.3125,
+   "diff_elems": 1276,
+   "affine": {
+    "a": -0.9352,
+    "b": 74.911
+   },
+   "mae": 117.1546875,
+   "max_abs": 174,
+   "bias": 92.0296875
+  },
+  {
+   "epoch": 76,
+   "name": "Conv2D_497_out_0",
+   "file": "epoch076_Conv2D_497_out_0.bin",
+   "addr": 875429888,
+   "bytes": 262144,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    32,
+    32
+   ],
+   "layout_hint": "C4HW4",
+   "block": 4,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_497",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 262144,
+   "fill": {
+    "top_byte": 6,
+    "top_frac": 0.034191131591796875,
+    "unique_bytes": 256
+   }
+  },
+  {
+   "epoch": 76,
+   "name": "Transpose_297_out_0",
+   "file": "epoch076_Transpose_297_out_0.bin",
+   "addr": 875385856,
+   "bytes": 25920,
+   "dtype": "int8",
+   "shape": [
+    1,
+    81,
+    1,
+    320
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_297",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "dump 中有 43% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +83.9 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 25920,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.4263503086419753,
+    "unique_bytes": 251
+   },
+   "diff_bytes": 25897,
+   "exact_bytes_pct": 0.0887,
+   "diff_elems": 25897,
+   "affine": {
+    "a": 0.0764,
+    "b": 17.264
+   },
+   "mae": 125.57488425925926,
+   "max_abs": 214,
+   "bias": 83.93445216049383
+  },
+  {
+   "epoch": 77,
+   "name": "Conv2D_317_out_0",
+   "file": "epoch077_Conv2D_317_out_0.bin",
+   "addr": 875864064,
+   "bytes": 4096,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    4,
+    4
+   ],
+   "layout_hint": "C8HW8",
+   "block": 8,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_317",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 4096,
+   "fill": {
+    "top_byte": 254,
+    "top_frac": 0.014404296875,
+    "unique_bytes": 256
+   }
+  },
+  {
+   "epoch": 82,
+   "name": "Conv2D_320_out_0",
+   "file": "epoch082_Conv2D_320_out_0.bin",
+   "addr": 875870208,
+   "bytes": 512,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    4,
+    4
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_320",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 512,
+   "fill": {
+    "top_byte": 24,
+    "top_frac": 0.02734375,
+    "unique_bytes": 182
+   }
+  },
+  {
+   "epoch": 84,
+   "name": "Conv2D_505_out_0",
+   "file": "epoch084_Conv2D_505_out_0.bin",
+   "addr": 875429888,
+   "bytes": 262144,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    32,
+    32
+   ],
+   "layout_hint": "C8HW8",
+   "block": 8,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_505",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 262144,
+   "fill": {
+    "top_byte": 0,
+    "top_frac": 0.06310272216796875,
+    "unique_bytes": 256
+   }
+  },
+  {
+   "epoch": 85,
+   "name": "Conv2D_483_out_0",
+   "file": "epoch085_Conv2D_483_out_0.bin",
+   "addr": 875692032,
+   "bytes": 65536,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    16,
+    16
+   ],
+   "layout_hint": "C8HW8",
+   "block": 8,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_483",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 65536,
+   "fill": {
+    "top_byte": 11,
+    "top_frac": 0.014739990234375,
+    "unique_bytes": 256
+   }
+  },
+  {
+   "epoch": 86,
+   "name": "Transpose_479_out_0",
+   "file": "epoch086_Transpose_479_out_0.bin",
+   "addr": 875429888,
+   "bytes": 103680,
+   "dtype": "int8",
+   "shape": [
+    1,
+    16,
+    16,
+    405
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_479",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "dump 中有 37% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +72.3 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 103680,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.3726851851851852,
+    "unique_bytes": 256
+   },
+   "diff_bytes": 103554,
+   "exact_bytes_pct": 0.1215,
+   "diff_elems": 103554,
+   "affine": {
+    "a": 2.6873,
+    "b": 178.55
+   },
+   "mae": 115.9644675925926,
+   "max_abs": 213,
+   "bias": 72.25846836419753
+  },
+  {
+   "epoch": 87,
+   "name": "Transpose_481_out_0",
+   "file": "epoch087_Transpose_481_out_0.bin",
+   "addr": 874621504,
+   "bytes": 103680,
+   "dtype": "int8",
+   "shape": [
+    1,
+    81,
+    1,
+    1280
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_481",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "实际匹配布局 HWC 与清单推测 CHW 不同",
+    "dump 中有 37% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +72.3 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "HWC",
+   "dump_bytes": 103680,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.3726851851851852,
+    "unique_bytes": 256
+   },
+   "diff_bytes": 103544,
+   "exact_bytes_pct": 0.1312,
+   "diff_elems": 103544,
+   "affine": {
+    "a": -0.4624,
+    "b": -14.146
+   },
+   "mae": 115.67760416666667,
+   "max_abs": 215,
+   "bias": 72.25846836419753
+  },
+  {
+   "epoch": 88,
+   "name": "Transpose_489_out_0",
+   "file": "epoch088_Transpose_489_out_0.bin",
+   "addr": 875843584,
+   "bytes": 5120,
+   "dtype": "int8",
+   "shape": [
+    1,
+    16,
+    16,
+    20
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_489",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 80% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 -75.8 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 5120,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.8,
+    "unique_bytes": 35
+   },
+   "diff_bytes": 5120,
+   "exact_bytes_pct": 0.0,
+   "diff_elems": 5120,
+   "affine": {
+    "a": 1.1577,
+    "b": -74.421
+   },
+   "mae": 114.3359375,
+   "max_abs": 158,
+   "bias": -75.766015625
+  },
+  {
+   "epoch": 88,
+   "name": "Conv2D_369_out_0",
+   "file": "epoch088_Conv2D_369_out_0.bin",
+   "addr": 875882496,
+   "bytes": 1024,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    2,
+    2
+   ],
+   "layout_hint": "C8HW8",
+   "block": 8,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_369",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 1024,
+   "fill": {
+    "top_byte": 4,
+    "top_frac": 0.0185546875,
+    "unique_bytes": 240
+   }
+  },
+  {
+   "epoch": 89,
+   "name": "Transpose_491_out_0",
+   "file": "epoch089_Transpose_491_out_0.bin",
+   "addr": 875875328,
+   "bytes": 5120,
+   "dtype": "int8",
+   "shape": [
+    1,
+    4,
+    1,
+    1280
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_491",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 80% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 -75.8 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 5120,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.8,
+    "unique_bytes": 35
+   },
+   "diff_bytes": 5120,
+   "exact_bytes_pct": 0.0,
+   "diff_elems": 5120,
+   "affine": {
+    "a": 1.1577,
+    "b": -74.421
+   },
+   "mae": 114.3359375,
+   "max_abs": 158,
+   "bias": -75.766015625
+  },
+  {
+   "epoch": 91,
+   "name": "Conv2D_328_out_0",
+   "file": "epoch091_Conv2D_328_out_0.bin",
+   "addr": 875882496,
+   "bytes": 512,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    4,
+    4
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_328",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 512,
+   "fill": {
+    "top_byte": 226,
+    "top_frac": 0.01953125,
+    "unique_bytes": 192
+   }
+  },
+  {
+   "epoch": 95,
+   "name": "Conv2D_333_out_0",
+   "file": "epoch095_Conv2D_333_out_0.bin",
+   "addr": 875855872,
+   "bytes": 4096,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    4,
+    4
+   ],
+   "layout_hint": "C8HW8",
+   "block": 8,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_333",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 4096,
+   "fill": {
+    "top_byte": 253,
+    "top_frac": 0.011962890625,
+    "unique_bytes": 256
+   }
+  },
+  {
+   "epoch": 95,
+   "name": "Conv2D_372_out_0",
+   "file": "epoch095_Conv2D_372_out_0.bin",
+   "addr": 875884544,
+   "bytes": 1024,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    2,
+    2
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_372",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 1024,
+   "fill": {
+    "top_byte": 3,
+    "top_frac": 0.0185546875,
+    "unique_bytes": 235
+   }
+  },
+  {
+   "epoch": 98,
+   "name": "Transpose_558_out_0",
+   "file": "epoch098_Transpose_558_out_0.bin",
+   "addr": 875601920,
+   "bytes": 20480,
+   "dtype": "int8",
+   "shape": [
+    1,
+    32,
+    32,
+    20
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_558",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 40% 字节为同一值 0x7F，疑似填充/未初始化",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 20480,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.4,
+    "unique_bytes": 97
+   },
+   "diff_bytes": 20372,
+   "exact_bytes_pct": 0.5273,
+   "diff_elems": 20372,
+   "affine": {
+    "a": -1.4345,
+    "b": 6.081
+   },
+   "mae": 98.792822265625,
+   "max_abs": 195,
+   "bias": 15.934130859375
+  },
+  {
+   "epoch": 99,
+   "name": "Transpose_560_out_0",
+   "file": "epoch099_Transpose_560_out_0.bin",
+   "addr": 874725184,
+   "bytes": 20480,
+   "dtype": "int8",
+   "shape": [
+    1,
+    4,
+    1,
+    5120
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_560",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 40% 字节为同一值 0x7F，疑似填充/未初始化",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 20480,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.4,
+    "unique_bytes": 97
+   },
+   "diff_bytes": 20372,
+   "exact_bytes_pct": 0.5273,
+   "diff_elems": 20372,
+   "affine": {
+    "a": -1.4345,
+    "b": 6.081
+   },
+   "mae": 98.792822265625,
+   "max_abs": 195,
+   "bias": 15.934130859375
+  },
+  {
+   "epoch": 100,
+   "name": "Conv2D_336_out_0",
+   "file": "epoch100_Conv2D_336_out_0.bin",
+   "addr": 875885056,
+   "bytes": 512,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    4,
+    4
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_336",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 512,
+   "fill": {
+    "top_byte": 1,
+    "top_frac": 0.029296875,
+    "unique_bytes": 192
+   }
+  },
+  {
+   "epoch": 101,
+   "name": "Transpose_543_out_0",
+   "file": "epoch101_Transpose_543_out_0.bin",
+   "addr": 875429888,
+   "bytes": 414720,
+   "dtype": "int8",
+   "shape": [
+    1,
+    32,
+    32,
+    405
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_543",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "实际匹配布局 NHWC 与清单推测 CHW 不同",
+    "dump 中有 43% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 +58.0 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 414720,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.4348042052469136,
+    "unique_bytes": 251
+   },
+   "diff_bytes": 414466,
+   "exact_bytes_pct": 0.0612,
+   "diff_elems": 414466,
+   "affine": {
+    "a": -0.2083,
+    "b": -31.174
+   },
+   "mae": 107.43596161265432,
+   "max_abs": 216,
+   "bias": 57.9886043595679
+  },
+  {
+   "epoch": 102,
+   "name": "Transpose_545_out_0",
+   "file": "epoch102_Transpose_545_out_0.bin",
+   "addr": 874971136,
+   "bytes": 414720,
+   "dtype": "int8",
+   "shape": [
+    1,
+    81,
+    1,
+    5120
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_545",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "实际匹配布局 HWC 与清单推测 CHW 不同",
+    "dump 中有 43% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 +58.0 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "HWC",
+   "dump_bytes": 414720,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.4348042052469136,
+    "unique_bytes": 251
+   },
+   "diff_bytes": 414478,
+   "exact_bytes_pct": 0.0584,
+   "diff_elems": 414478,
+   "affine": {
+    "a": -0.3674,
+    "b": -23.153
+   },
+   "mae": 107.30445119598765,
+   "max_abs": 216,
+   "bias": 57.9886043595679
+  },
+  {
+   "epoch": 105,
+   "name": "Conv2D_344_out_0",
+   "file": "epoch105_Conv2D_344_out_0.bin",
+   "addr": 875431936,
+   "bytes": 512,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    4,
+    4
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_344",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 512,
+   "fill": {
+    "top_byte": 2,
+    "top_frac": 0.041015625,
+    "unique_bytes": 174
+   }
+  },
+  {
+   "epoch": 106,
+   "name": "Conv2D_380_out_0",
+   "file": "epoch106_Conv2D_380_out_0.bin",
+   "addr": 875887616,
+   "bytes": 128,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    2,
+    2
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_380",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 128,
+   "fill": {
+    "top_byte": 219,
+    "top_frac": 0.0390625,
+    "unique_bytes": 94
+   }
+  },
+  {
+   "epoch": 109,
+   "name": "Transpose_355_out_0",
+   "file": "epoch109_Transpose_355_out_0.bin",
+   "addr": 875429888,
+   "bytes": 6480,
+   "dtype": "int8",
+   "shape": [
+    1,
+    4,
+    4,
+    405
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_355",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "实际匹配布局 NHWC 与清单推测 CHW 不同",
+    "dump 中有 41% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 +60.7 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "NHWC",
+   "dump_bytes": 6480,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.4134259259259259,
+    "unique_bytes": 251
+   },
+   "diff_bytes": 6462,
+   "exact_bytes_pct": 0.2778,
+   "diff_elems": 6462,
+   "affine": {
+    "a": -0.0548,
+    "b": -15.491
+   },
+   "mae": 108.6050925925926,
+   "max_abs": 213,
+   "bias": 60.719907407407405
+  },
+  {
+   "epoch": 109,
+   "name": "Conv2D_362_out_0",
+   "file": "epoch109_Conv2D_362_out_0.bin",
+   "addr": 875886592,
+   "bytes": 640,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    20,
+    4,
+    4
+   ],
+   "layout_hint": "HWC",
+   "block": 1,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_362",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 640,
+   "fill": {
+    "top_byte": 3,
+    "top_frac": 0.0265625,
+    "unique_bytes": 205
+   }
+  },
+  {
+   "epoch": 109,
+   "name": "Conv2D_352_out_0",
+   "file": "epoch109_Conv2D_352_out_0.bin",
+   "addr": 875882496,
+   "bytes": 480,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    405,
+    4,
+    4
+   ],
+   "layout_hint": "C15HW15",
+   "block": 15,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_352",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 480,
+   "fill": {
+    "top_byte": 10,
+    "top_frac": 0.03958333333333333,
+    "unique_bytes": 173
+   }
+  },
+  {
+   "epoch": 109,
+   "name": "Transpose_365_out_0",
+   "file": "epoch109_Transpose_365_out_0.bin",
+   "addr": 875882976,
+   "bytes": 320,
+   "dtype": "int8",
+   "shape": [
+    1,
+    4,
+    4,
+    20
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_365",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 50% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +23.8 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 320,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.5,
+    "unique_bytes": 28
+   },
+   "diff_bytes": 320,
+   "exact_bytes_pct": 0.0,
+   "diff_elems": 320,
+   "affine": {
+    "a": -0.3899,
+    "b": 11.047
+   },
+   "mae": 118.88125,
+   "max_abs": 170,
+   "bias": 23.8
+  },
+  {
+   "epoch": 110,
+   "name": "Transpose_357_out_0",
+   "file": "epoch110_Transpose_357_out_0.bin",
+   "addr": 875566288,
+   "bytes": 6480,
+   "dtype": "int8",
+   "shape": [
+    1,
+    81,
+    1,
+    80
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_357",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "dump 中有 41% 字节为同一值 0x80，疑似填充/未初始化",
+    "平均偏差 +60.7 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 6480,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.4134259259259259,
+    "unique_bytes": 251
+   },
+   "diff_bytes": 6472,
+   "exact_bytes_pct": 0.1235,
+   "diff_elems": 6472,
+   "affine": {
+    "a": -0.5435,
+    "b": -50.803
+   },
+   "mae": 108.70787037037037,
+   "max_abs": 214,
+   "bias": 60.719907407407405
+  },
+  {
+   "epoch": 110,
+   "name": "Conv2D_385_out_0",
+   "file": "epoch110_Conv2D_385_out_0.bin",
+   "addr": 875880448,
+   "bytes": 1024,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    2,
+    2
+   ],
+   "layout_hint": "C8HW8",
+   "block": 8,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_385",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 1024,
+   "fill": {
+    "top_byte": 243,
+    "top_frac": 0.0146484375,
+    "unique_bytes": 241
+   }
+  },
+  {
+   "epoch": 110,
+   "name": "Transpose_367_out_0",
+   "file": "epoch110_Transpose_367_out_0.bin",
+   "addr": 875883296,
+   "bytes": 320,
+   "dtype": "int8",
+   "shape": [
+    1,
+    4,
+    1,
+    80
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_367",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 50% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +23.8 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 320,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.5,
+    "unique_bytes": 28
+   },
+   "diff_bytes": 320,
+   "exact_bytes_pct": 0.0,
+   "diff_elems": 320,
+   "affine": {
+    "a": -0.3899,
+    "b": 11.047
+   },
+   "mae": 118.88125,
+   "max_abs": 170,
+   "bias": 23.8
+  },
+  {
+   "epoch": 113,
+   "name": "Conv2D_388_out_0",
+   "file": "epoch113_Conv2D_388_out_0.bin",
+   "addr": 875882496,
+   "bytes": 128,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    2,
+    2
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_388",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 128,
+   "fill": {
+    "top_byte": 9,
+    "top_frac": 0.0234375,
+    "unique_bytes": 91
+   }
+  },
+  {
+   "epoch": 118,
+   "name": "Conv2D_396_out_0",
+   "file": "epoch118_Conv2D_396_out_0.bin",
+   "addr": 875881472,
+   "bytes": 128,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    2,
+    2
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_396",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 128,
+   "fill": {
+    "top_byte": 244,
+    "top_frac": 0.03125,
+    "unique_bytes": 100
+   }
+  },
+  {
+   "epoch": 122,
+   "name": "Conv2D_404_out_0",
+   "file": "epoch122_Conv2D_404_out_0.bin",
+   "addr": 875882496,
+   "bytes": 128,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    128,
+    2,
+    2
+   ],
+   "layout_hint": "C16HW16",
+   "block": 16,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_404",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 128,
+   "fill": {
+    "top_byte": 55,
+    "top_frac": 0.03125,
+    "unique_bytes": 91
+   }
+  },
+  {
+   "epoch": 126,
+   "name": "Conv2D_422_out_0",
+   "file": "epoch126_Conv2D_422_out_0.bin",
+   "addr": 875883008,
+   "bytes": 160,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    20,
+    2,
+    2
+   ],
+   "layout_hint": "HWC",
+   "block": 1,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_422",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 160,
+   "fill": {
+    "top_byte": 55,
+    "top_frac": 0.025,
+    "unique_bytes": 105
+   }
+  },
+  {
+   "epoch": 126,
+   "name": "Transpose_425_out_0",
+   "file": "epoch126_Transpose_425_out_0.bin",
+   "addr": 875883616,
+   "bytes": 80,
+   "dtype": "int8",
+   "shape": [
+    1,
+    2,
+    2,
+    20
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_425",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 40% 字节为同一值 0x80，疑似填充/未初始化",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 80,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.4,
+    "unique_bytes": 17
+   },
+   "diff_bytes": 80,
+   "exact_bytes_pct": 0.0,
+   "diff_elems": 80,
+   "affine": {
+    "a": 0.3735,
+    "b": -9.824
+   },
+   "mae": 106.7875,
+   "max_abs": 166,
+   "bias": -4.1625
+  },
+  {
+   "epoch": 127,
+   "name": "Transpose_415_out_0",
+   "file": "epoch127_Transpose_415_out_0.bin",
+   "addr": 875880448,
+   "bytes": 1620,
+   "dtype": "int8",
+   "shape": [
+    1,
+    2,
+    2,
+    405
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_415",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "dump 中有 42% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +76.9 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 1620,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.4222222222222222,
+    "unique_bytes": 155
+   },
+   "diff_bytes": 1618,
+   "exact_bytes_pct": 0.1235,
+   "diff_elems": 1618,
+   "affine": {
+    "a": -0.6974,
+    "b": -48.716
+   },
+   "mae": 121.58456790123456,
+   "max_abs": 212,
+   "bias": 76.92037037037036
+  },
+  {
+   "epoch": 127,
+   "name": "Conv2D_412_out_0",
+   "file": "epoch127_Conv2D_412_out_0.bin",
+   "addr": 875883168,
+   "bytes": 120,
+   "dtype": "fxp16",
+   "shape": [
+    1,
+    405,
+    2,
+    2
+   ],
+   "layout_hint": "C15HW15",
+   "block": 15,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Conv2D_412",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "SKIP",
+   "note": [
+    "STAI_FORMAT_Q 是定点临时缓冲，布局私有，不参与数值比较"
+   ],
+   "layout_used": null,
+   "dump_bytes": 120,
+   "fill": {
+    "top_byte": 2,
+    "top_frac": 0.03333333333333333,
+    "unique_bytes": 85
+   }
+  },
+  {
+   "epoch": 127,
+   "name": "Transpose_427_out_0",
+   "file": "epoch127_Transpose_427_out_0.bin",
+   "addr": 875882080,
+   "bytes": 80,
+   "dtype": "int8",
+   "shape": [
+    1,
+    4,
+    1,
+    20
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Transpose_427",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 40% 字节为同一值 0x80，疑似填充/未初始化",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 80,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.4,
+    "unique_bytes": 17
+   },
+   "diff_bytes": 80,
+   "exact_bytes_pct": 0.0,
+   "diff_elems": 80,
+   "affine": {
+    "a": 0.3735,
+    "b": -9.824
+   },
+   "mae": 106.7875,
+   "max_abs": 166,
+   "bias": -4.1625
+  },
+  {
+   "epoch": 128,
+   "name": "Concat_561_out_0",
+   "file": "epoch128_Concat_561_out_0.bin",
+   "addr": 875539008,
+   "bytes": 27280,
+   "dtype": "int8",
+   "shape": [
+    1,
+    4,
+    6820
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.0114423027,
+   "zero_point": -9,
+   "aliases": [],
+   "producer": "Concat_561",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.011442303)+-9",
+    "dump 中有 43% 字节为同一值 0x80，疑似填充/未初始化",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 27280,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.4344574780058651,
+    "unique_bytes": 197
+   },
+   "diff_bytes": 27257,
+   "exact_bytes_pct": 0.0843,
+   "diff_elems": 27257,
+   "affine": {
+    "a": -0.054,
+    "b": -16.531
+   },
+   "mae": 111.62822580645161,
+   "max_abs": 189,
+   "bias": -11.062976539589442
+  },
+  {
+   "epoch": 129,
+   "name": "Dequantize_563_out_0",
+   "file": "epoch129_Dequantize_563_out_0.bin",
+   "addr": 875429888,
+   "bytes": 109120,
+   "dtype": "float32",
+   "shape": [
+    1,
+    4,
+    6820
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Dequantize_563",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "实际匹配布局 HWC 与清单推测 CHW 不同",
+    "dump 中有 43% 字节为同一值 0x80，疑似填充/未初始化",
+    "板端有 4596 个 NaN/Inf",
+    "与参考几乎不相关(corr=-0.010)，数值不是同一张特征图",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "HWC",
+   "dump_bytes": 109120,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.43354105571847507,
+    "unique_bytes": 256
+   },
+   "diff_bytes": 106379,
+   "exact_bytes_pct": 2.5119,
+   "diff_elems": 27280,
+   "mae": 6.122033559122331e+37,
+   "max_abs": 3.4026938617879213e+38,
+   "corr": -0.009992101009422365,
+   "board_nan_inf": 4596,
+   "ref_nan_inf": 0,
+   "board_min": -3.3961513649220713e+38,
+   "board_max": 3.4026938617879213e+38,
+   "ref_min": -0.4462498128414154,
+   "ref_max": 0.8696150183677673
+  },
+  {
+   "epoch": 130,
+   "name": "Transpose_417_out_0",
+   "file": "epoch130_Transpose_417_out_0.bin",
+   "addr": 875882080,
+   "bytes": 1620,
+   "dtype": "int8",
+   "shape": [
+    1,
+    81,
+    1,
+    20
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Transpose_417",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "dump 中有 42% 字节为同一值 0x7F，疑似填充/未初始化",
+    "平均偏差 +76.9 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 1620,
+   "fill": {
+    "top_byte": 127,
+    "top_frac": 0.4222222222222222,
+    "unique_bytes": 155
+   },
+   "diff_bytes": 1618,
+   "exact_bytes_pct": 0.1235,
+   "diff_elems": 1618,
+   "affine": {
+    "a": -0.6974,
+    "b": -48.716
+   },
+   "mae": 121.58456790123456,
+   "max_abs": 212,
+   "bias": 76.92037037037036
+  },
+  {
+   "epoch": 131,
+   "name": "Concat_546_out_0",
+   "file": "epoch131_Concat_546_out_0.bin",
+   "addr": 873463808,
+   "bytes": 552420,
+   "dtype": "int8",
+   "shape": [
+    1,
+    81,
+    6820
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.537007034,
+   "zero_point": -64,
+   "aliases": [],
+   "producer": "Concat_546",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.53700703)+-64",
+    "dump 中有 47% 字节为同一值 0xFF，疑似填充/未初始化",
+    "平均偏差 +74.4 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 552420,
+   "fill": {
+    "top_byte": 255,
+    "top_frac": 0.47111980015205823,
+    "unique_bytes": 65
+   },
+   "diff_bytes": 552418,
+   "exact_bytes_pct": 0.0004,
+   "diff_elems": 552418,
+   "affine": {
+    "a": 0.0029,
+    "b": -0.073
+   },
+   "mae": 76.50022989754173,
+   "max_abs": 212,
+   "bias": 74.36459396835741
+  },
+  {
+   "epoch": 132,
+   "name": "Softmax_547_out_0",
+   "file": "epoch132_Softmax_547_out_0.bin",
+   "addr": 874621504,
+   "bytes": 552420,
+   "dtype": "int8",
+   "shape": [
+    1,
+    81,
+    6820
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": 0.00390625,
+   "zero_point": -128,
+   "aliases": [],
+   "producer": "Softmax_547",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "参考已量化: q=round(f/0.00390625)+-128",
+    "实际匹配布局 HWC 与清单推测 CHW 不同",
+    "平均偏差 +113.6 LSB",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "HWC",
+   "dump_bytes": 552420,
+   "fill": {
+    "top_byte": 128,
+    "top_frac": 0.24623293870605698,
+    "unique_bytes": 256
+   },
+   "diff_bytes": 417108,
+   "exact_bytes_pct": 24.4944,
+   "diff_elems": 417108,
+   "affine": {
+    "a": 0.0022,
+    "b": -6.82
+   },
+   "mae": 116.86211397125376,
+   "max_abs": 255,
+   "bias": 113.56680967379891
+  },
+  {
+   "epoch": 133,
+   "name": "Dequantize_549_out_0",
+   "file": "epoch133_Dequantize_549_out_0.bin",
+   "addr": 2415919104,
+   "bytes": 2209680,
+   "dtype": "float32",
+   "shape": [
+    1,
+    81,
+    6820
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Dequantize_549",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "实际匹配布局 HWC 与清单推测 CHW 不同",
+    "dump 中有 37% 字节为同一值 0x00，疑似填充/未初始化",
+    "板端有 16710 个 NaN/Inf",
+    "与参考几乎不相关(corr=0.016)，数值不是同一张特征图",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "HWC",
+   "dump_bytes": 2209680,
+   "fill": {
+    "top_byte": 0,
+    "top_frac": 0.3655502154158068,
+    "unique_bytes": 256
+   },
+   "diff_bytes": 1407333,
+   "exact_bytes_pct": 36.3106,
+   "diff_elems": 519655,
+   "mae": 4.288045107442849e+37,
+   "max_abs": 3.3895831093960248e+38,
+   "corr": 0.015962584451038774,
+   "board_nan_inf": 16710,
+   "ref_nan_inf": 0,
+   "board_min": -3.3895831093960248e+38,
+   "board_max": 3.3884081494076852e+38,
+   "ref_min": 0.0,
+   "ref_max": 0.99609375
+  },
+  {
+   "epoch": 134,
+   "name": "Transpose_564_out_0",
+   "file": "epoch134_Transpose_564_out_0.bin",
+   "addr": 875539008,
+   "bytes": 109120,
+   "dtype": "float32",
+   "shape": [
+    1,
+    6820,
+    4
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Transpose_564",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "与参考几乎不相关(corr=-0.097)，数值不是同一张特征图",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 109120,
+   "fill": {
+    "top_byte": 204,
+    "top_frac": 0.09797470674486804,
+    "unique_bytes": 155
+   },
+   "diff_bytes": 109081,
+   "exact_bytes_pct": 0.0357,
+   "diff_elems": 27280,
+   "mae": 60627922.32483969,
+   "max_abs": 76067008.86961502,
+   "corr": -0.0970244128912053,
+   "board_nan_inf": 0,
+   "ref_nan_inf": 0,
+   "board_min": -76067008.0,
+   "board_max": 75472736.0,
+   "ref_min": -0.4462498128414154,
+   "ref_max": 0.8696150183677673
+  },
+  {
+   "epoch": 135,
+   "name": "Transpose_550_out_0",
+   "file": "epoch135_Transpose_550_out_0.bin",
+   "addr": 2418128784,
+   "bytes": 2209680,
+   "dtype": "float32",
+   "shape": [
+    1,
+    6820,
+    81
+   ],
+   "layout_hint": "CHW",
+   "block": 1,
+   "scale": null,
+   "zero_point": null,
+   "aliases": [],
+   "producer": "Transpose_550",
+   "materialized": true,
+   "epoch_source": "cinfo",
+   "status": "DIFF",
+   "note": [
+    "板端有 7970 个 NaN/Inf",
+    "与参考几乎不相关(corr=0.009)，数值不是同一张特征图",
+    "差异超过一半，布局自动识别的结果不可信（数据本身已严重偏离参考）"
+   ],
+   "layout_used": "asis[CHW]",
+   "dump_bytes": 2209680,
+   "fill": {
+    "top_byte": 0,
+    "top_frac": 0.13128099996379566,
+    "unique_bytes": 256
+   },
+   "diff_bytes": 1919521,
+   "exact_bytes_pct": 13.1313,
+   "diff_elems": 542560,
+   "mae": 1.737147506334807e+37,
+   "max_abs": 3.3968782864822662e+38,
+   "corr": 0.009167338207082425,
+   "board_nan_inf": 7970,
+   "ref_nan_inf": 0,
+   "board_min": -3.3968782864822662e+38,
+   "board_max": 3.3884081494076852e+38,
+   "ref_min": 0.0,
+   "ref_max": 0.99609375
+  }
+ ]
+}

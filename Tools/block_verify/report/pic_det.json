@@ -1,0 +1,13 @@
+{
+ "input": "..\\epoch_validation\\board_dumps\\run_key\\pic.bin",
+ "input_layout": {
+  "path": "..\\epoch_validation\\board_dumps\\run_key\\pic.bin",
+  "resized": true,
+  "layout": "raw 832x704x1",
+  "src_wh": [
+   832,
+   704
+  ]
+ },
+ "detections": []
+}

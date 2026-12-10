@@ -1,0 +1,999 @@
+SWV ITM Data Console - ITM Port: 0
+HYPERRAM: ready, 8 MB @0x90000000, CK=66 MHz
+
+NPU network initialization
+NPU input  buffer @ 0x342E0000 (196608 B)
+[CAP] seq=2 -> slot=1 @ 0x9058F000
+[Camera] Started (slot 0 @ 0x90500000)
+[IN] seq=1 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=3 -> slot=2 @ 0x9061E000
+[CAP] seq=4 -> slot=3 @ 0x906AD000
+[CAP] seq=5 -> slot=4 @ 0x9073C000
+[CAP] seq=5 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=5 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=5 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=5 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=5 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=5 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+0 detection(s)
+[INFER] seq=1 infer=9018 ms
+[RECYCLE] slot=0 seq=1 back-to-free
+[IN] seq=2 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=6 -> slot=0 @ 0x90500000
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=6 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=15 conf=INVALID(8.08) DROPPED
+[INFER] seq=2 infer=9035 ms
+[RECYCLE] slot=1 seq=2 back-to-free
+[IN] seq=3 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=7 -> slot=1 @ 0x9058F000
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=7 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.4 y=0.4 w=0.8 h=0.7
+[INFER] seq=3 infer=9010 ms
+[RECYCLE] slot=2 seq=3 back-to-free
+[IN] seq=4 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=8 -> slot=2 @ 0x9061E000
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=8 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.87 x=0.4 y=0.3 w=0.7 h=0.6
+[INFER] seq=4 infer=9032 ms
+[RECYCLE] slot=3 seq=4 back-to-free
+[IN] seq=5 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=9 -> slot=3 @ 0x906AD000
+[CAP] seq=9 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=9 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=9 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=9 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=9 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=9 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=9 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=9 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.92 x=0.4 y=0.4 w=0.7 h=0.7
+[INFER] seq=5 infer=8991 ms
+[RECYCLE] slot=4 seq=5 back-to-free
+[IN] seq=6 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=10 -> slot=4 @ 0x9073C000
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=10 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.98 x=0.4 y=0.4 w=0.7 h=0.7
+[INFER] seq=6 infer=9011 ms
+[RECYCLE] slot=0 seq=6 back-to-free
+[IN] seq=7 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=11 -> slot=0 @ 0x90500000
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=11 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+3 detection(s)
+  [0] cls=1(person) conf=0.95 x=0.4 y=0.4 w=0.7 h=0.6
+  [1] cls=1058351664(unknown) conf=0.73 x=0.4 y=0.3 w=0.8 h=0.0
+  [2] cls=1059677536(unknown) conf=0.91 x=0.4 y=0.4 w=0.7 h=0.0
+[INFER] seq=7 infer=9009 ms
+[RECYCLE] slot=1 seq=7 back-to-free
+[IN] seq=8 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=12 -> slot=1 @ 0x9058F000
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=12 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.98 x=0.4 y=0.4 w=0.7 h=0.7
+[INFER] seq=8 infer=9031 ms
+[RECYCLE] slot=2 seq=8 back-to-free
+[IN] seq=9 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=13 -> slot=2 @ 0x9061E000
+[CAP] seq=13 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=13 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=13 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=13 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=13 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=13 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=13 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=13 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.96 x=0.4 y=0.4 w=0.7 h=0.6
+[INFER] seq=9 infer=8993 ms
+[RECYCLE] slot=3 seq=9 back-to-free
+[IN] seq=10 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=14 -> slot=3 @ 0x906AD000
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=14 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.95 x=0.4 y=0.4 w=0.7 h=0.7
+[INFER] seq=10 infer=9011 ms
+[RECYCLE] slot=4 seq=10 back-to-free
+[IN] seq=11 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=15 -> slot=4 @ 0x9073C000
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=15 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.95 x=0.4 y=0.3 w=0.7 h=0.6
+[INFER] seq=11 infer=9014 ms
+[RECYCLE] slot=0 seq=11 back-to-free
+[IN] seq=12 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=16 -> slot=0 @ 0x90500000
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=16 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+5 detection(s)
+  [0] cls=27 conf=INVALID(40161047835460002381824.00) DROPPED
+  [1] cls=27 conf=INVALID(35282082594816.00) DROPPED
+  [2] cls=1052505178(unknown) conf=0.74 x=0.5 y=0.4 w=0.4 h=1.0
+  [3] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.4
+  [4] cls=1052369930(unknown) conf=0.83 x=0.5 y=0.4 w=0.4 h=0.0
+[INFER] seq=12 infer=9026 ms
+[RECYCLE] slot=1 seq=12 back-to-free
+[IN] seq=13 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=17 -> slot=1 @ 0x9058F000
+[CAP] seq=17 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=17 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=17 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=17 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=17 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=17 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=17 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=17 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=13 infer=8986 ms
+[RECYCLE] slot=2 seq=13 back-to-free
+[IN] seq=14 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=18 -> slot=2 @ 0x9061E000
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=18 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.93 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=14 infer=9006 ms
+[RECYCLE] slot=3 seq=14 back-to-free
+[IN] seq=15 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=19 -> slot=3 @ 0x906AD000
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=19 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=15 infer=9001 ms
+[RECYCLE] slot=4 seq=15 back-to-free
+[IN] seq=16 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=20 -> slot=4 @ 0x9073C000
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=20 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.93 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=16 infer=9025 ms
+[RECYCLE] slot=0 seq=16 back-to-free
+[IN] seq=17 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=21 -> slot=0 @ 0x90500000
+[CAP] seq=21 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=21 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=21 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=21 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=21 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=21 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=21 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=21 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.4
+  [1] cls=1052769818(unknown) conf=0.93 x=0.5 y=0.4 w=0.4 h=0.0
+[INFER] seq=17 infer=8987 ms
+[RECYCLE] slot=1 seq=17 back-to-free
+[IN] seq=18 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=22 -> slot=1 @ 0x9058F000
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=22 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.4
+  [1] cls=1052503226(unknown) conf=0.74 x=0.5 y=0.4 w=0.4 h=0.0
+[INFER] seq=18 infer=9008 ms
+[RECYCLE] slot=2 seq=18 back-to-free
+[IN] seq=19 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=23 -> slot=2 @ 0x9061E000
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=23 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=19 infer=9004 ms
+[RECYCLE] slot=3 seq=19 back-to-free
+[IN] seq=20 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=24 -> slot=3 @ 0x906AD000
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=24 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=20 infer=9023 ms
+[RECYCLE] slot=4 seq=20 back-to-free
+[IN] seq=21 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=25 -> slot=4 @ 0x9073C000
+[CAP] seq=25 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=25 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=25 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=25 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=25 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=25 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=25 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=25 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.93 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=21 infer=8985 ms
+[RECYCLE] slot=0 seq=21 back-to-free
+[IN] seq=22 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=26 -> slot=0 @ 0x90500000
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=26 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=22 infer=9006 ms
+[RECYCLE] slot=1 seq=22 back-to-free
+[IN] seq=23 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=27 -> slot=1 @ 0x9058F000
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=27 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.5 y=0.3 w=0.5 h=0.5
+[INFER] seq=23 infer=9006 ms
+[RECYCLE] slot=2 seq=23 back-to-free
+[IN] seq=24 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=28 -> slot=2 @ 0x9061E000
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=28 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.4 y=0.4 w=0.5 h=0.5
+[INFER] seq=24 infer=9035 ms
+[RECYCLE] slot=3 seq=24 back-to-free
+[IN] seq=25 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=29 -> slot=3 @ 0x906AD000
+[CAP] seq=29 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=29 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=29 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=29 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=29 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=29 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=29 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=29 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.4 y=0.4 w=0.5 h=0.4
+[INFER] seq=25 infer=8995 ms
+[RECYCLE] slot=4 seq=25 back-to-free
+[IN] seq=26 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=30 -> slot=4 @ 0x9073C000
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=30 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.61 x=0.2 y=0.6 w=0.5 h=0.3
+  [1] cls=1(person) conf=0.93 x=0.4 y=0.4 w=0.5 h=0.4
+[INFER] seq=26 infer=9005 ms
+[RECYCLE] slot=0 seq=26 back-to-free
+[IN] seq=27 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=31 -> slot=0 @ 0x90500000
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=31 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.62 x=0.2 y=0.6 w=0.4 h=0.3
+  [1] cls=1(person) conf=0.89 x=0.4 y=0.4 w=0.5 h=0.4
+[INFER] seq=27 infer=9002 ms
+[RECYCLE] slot=1 seq=27 back-to-free
+[IN] seq=28 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=32 -> slot=1 @ 0x9058F000
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=32 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+0 detection(s)
+[INFER] seq=28 infer=9036 ms
+[RECYCLE] slot=2 seq=28 back-to-free
+[IN] seq=29 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=33 -> slot=2 @ 0x9061E000
+[CAP] seq=33 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=33 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=33 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=33 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=33 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=33 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=33 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=33 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.61 x=0.2 y=0.6 w=0.4 h=0.3
+  [1] cls=1(person) conf=0.89 x=0.5 y=0.4 w=0.4 h=0.5
+[INFER] seq=29 infer=8991 ms
+[RECYCLE] slot=3 seq=29 back-to-free
+[IN] seq=30 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=34 -> slot=3 @ 0x906AD000
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=34 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.83 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=30 infer=9011 ms
+[RECYCLE] slot=4 seq=30 back-to-free
+[IN] seq=31 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=35 -> slot=4 @ 0x9073C000
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=35 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+3 detection(s)
+  [0] cls=64(laptop) conf=0.62 x=0.2 y=0.6 w=0.4 h=0.3
+  [1] cls=1(person) conf=0.82 x=0.5 y=0.3 w=0.4 h=0.4
+  [2] cls=1056023172(unknown) conf=0.74 x=0.4 y=0.4 w=0.5 h=0.0
+[INFER] seq=31 infer=9000 ms
+[RECYCLE] slot=0 seq=31 back-to-free
+[IN] seq=32 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=36 -> slot=0 @ 0x90500000
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=36 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+11 detection(s)
+  [0] cls=28 conf=INVALID(324466630689841378506870715612963799040.00) DROPPED
+  [1] cls=28 conf=INVALID(162260727540196900946587657699328.00) DROPPED
+  [2] cls=28 conf=INVALID(3302433311755442585600.00) DROPPED
+  [3] cls=28 conf=INVALID(3301999840291308175360.00) DROPPED
+  [4] cls=28 conf=INVALID(551169228800.00) DROPPED
+  [5] cls=28 conf=INVALID(538346112.00) DROPPED
+  [6] cls=28 conf=INVALID(538329344.00) DROPPED
+  [7] cls=28 conf=INVALID(924.05) DROPPED
+  [8] cls=28 conf=INVALID(661.78) DROPPED
+  [9] cls=28(tie) conf=0.50 x=0.6 y=0.4 w=0.1 h=0.2
+  [10] cls=1(person) conf=0.89 x=0.4 y=0.4 w=0.5 h=0.5
+[INFER] seq=32 infer=9028 ms
+[RECYCLE] slot=1 seq=32 back-to-free
+[IN] seq=33 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=37 -> slot=1 @ 0x9058F000
+[CAP] seq=37 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=37 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=37 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=37 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=37 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=37 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=37 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=37 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.4 y=0.4 w=0.6 h=0.5
+[INFER] seq=33 infer=8987 ms
+[RECYCLE] slot=2 seq=33 back-to-free
+[IN] seq=34 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=38 -> slot=2 @ 0x9061E000
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=38 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=1(person) conf=0.83 x=0.4 y=0.4 w=0.6 h=0.5
+  [1] cls=1058877516(unknown) conf=0.61 x=0.4 y=0.4 w=0.7 h=1.0
+[INFER] seq=34 infer=9003 ms
+[RECYCLE] slot=3 seq=34 back-to-free
+[IN] seq=35 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=39 -> slot=3 @ 0x906AD000
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=39 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.83 x=0.4 y=0.4 w=0.6 h=0.5
+[INFER] seq=35 infer=9008 ms
+[RECYCLE] slot=4 seq=35 back-to-free
+[IN] seq=36 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=40 -> slot=4 @ 0x9073C000
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=40 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.93 x=0.4 y=0.4 w=0.5 h=0.5
+[INFER] seq=36 infer=9026 ms
+[RECYCLE] slot=0 seq=36 back-to-free
+[IN] seq=37 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=41 -> slot=0 @ 0x90500000
+[CAP] seq=41 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=41 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=41 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=41 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=41 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=41 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=41 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=41 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.4 y=0.4 w=0.5 h=0.4
+[INFER] seq=37 infer=8984 ms
+[RECYCLE] slot=1 seq=37 back-to-free
+[IN] seq=38 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=42 -> slot=1 @ 0x9058F000
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=42 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+4 detection(s)
+  [0] cls=14 conf=INVALID(57349.25) DROPPED
+  [1] cls=14 conf=INVALID(11712.13) DROPPED
+  [2] cls=1(person) conf=0.89 x=0.4 y=0.4 w=0.5 h=0.5
+  [3] cls=1056113564(unknown) conf=0.74 x=0.4 y=0.4 w=0.6 h=0.0
+[INFER] seq=38 infer=9002 ms
+[RECYCLE] slot=2 seq=38 back-to-free
+[IN] seq=39 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=43 -> slot=2 @ 0x9061E000
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=43 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.74 x=0.4 y=0.4 w=0.6 h=0.5
+[INFER] seq=39 infer=9002 ms
+[RECYCLE] slot=3 seq=39 back-to-free
+[IN] seq=40 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=44 -> slot=3 @ 0x906AD000
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=44 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+4 detection(s)
+  [0] cls=64(laptop) conf=0.61 x=0.2 y=0.6 w=0.5 h=0.3
+  [1] cls=1 conf=INVALID(16.75) DROPPED
+  [2] cls=1(person) conf=0.93 x=0.5 y=0.4 w=0.4 h=0.5
+  [3] cls=1 conf=INVALID(137851043840.00) DROPPED
+[INFER] seq=40 infer=9021 ms
+[RECYCLE] slot=4 seq=40 back-to-free
+[IN] seq=41 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=45 -> slot=4 @ 0x9073C000
+[CAP] seq=45 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=45 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=45 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=45 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=45 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=45 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=45 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=45 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+3 detection(s)
+  [0] cls=55 conf=INVALID(2320.19) DROPPED
+  [1] cls=28 conf=INVALID(32.08) DROPPED
+  [2] cls=1(person) conf=0.96 x=0.5 y=0.4 w=0.4 h=0.5
+[INFER] seq=41 infer=8981 ms
+[RECYCLE] slot=0 seq=41 back-to-free
+[IN] seq=42 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=46 -> slot=0 @ 0x90500000
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=46 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.61 x=0.2 y=0.6 w=0.4 h=0.3
+  [1] cls=1(person) conf=0.93 x=0.5 y=0.4 w=0.4 h=0.5
+[INFER] seq=42 infer=9001 ms
+[RECYCLE] slot=1 seq=42 back-to-free
+[IN] seq=43 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=47 -> slot=1 @ 0x9058F000
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=47 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+3 detection(s)
+  [0] cls=55 conf=INVALID(12.00) DROPPED
+  [1] cls=28 conf=INVALID(8.02) DROPPED
+  [2] cls=1(person) conf=0.93 x=0.4 y=0.4 w=0.5 h=0.4
+[INFER] seq=43 infer=9002 ms
+[RECYCLE] slot=2 seq=43 back-to-free
+[IN] seq=44 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=48 -> slot=2 @ 0x9061E000
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=48 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.82 x=0.2 y=0.6 w=0.4 h=0.3
+  [1] cls=1(person) conf=0.93 x=0.5 y=0.4 w=0.5 h=0.5
+[INFER] seq=44 infer=9025 ms
+[RECYCLE] slot=3 seq=44 back-to-free
+[IN] seq=45 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=49 -> slot=3 @ 0x906AD000
+[CAP] seq=49 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=49 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=49 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=49 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=49 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=49 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=49 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=49 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.74 x=0.2 y=0.6 w=0.5 h=0.3
+  [1] cls=1(person) conf=0.89 x=0.5 y=0.4 w=0.5 h=0.5
+[INFER] seq=45 infer=8981 ms
+[RECYCLE] slot=4 seq=45 back-to-free
+[IN] seq=46 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=50 -> slot=4 @ 0x9073C000
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=50 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.62 x=0.2 y=0.6 w=0.4 h=0.3
+  [1] cls=1(person) conf=0.89 x=0.5 y=0.4 w=0.6 h=0.4
+[INFER] seq=46 infer=9002 ms
+[RECYCLE] slot=0 seq=46 back-to-free
+[IN] seq=47 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=51 -> slot=0 @ 0x90500000
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=51 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.6 y=0.3 w=0.7 h=0.5
+[INFER] seq=47 infer=9010 ms
+[RECYCLE] slot=1 seq=47 back-to-free
+[IN] seq=48 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=52 -> slot=1 @ 0x9058F000
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=52 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.80 x=0.6 y=0.4 w=0.4 h=0.2
+  [1] cls=1(person) conf=0.63 x=0.5 y=0.3 w=0.3 h=0.4
+[INFER] seq=48 infer=9031 ms
+[RECYCLE] slot=2 seq=48 back-to-free
+[IN] seq=49 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=53 -> slot=2 @ 0x9061E000
+[CAP] seq=53 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=53 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=53 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=53 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=53 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=53 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=53 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=53 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+3 detection(s)
+  [0] cls=64(laptop) conf=0.88 x=0.6 y=0.4 w=0.4 h=0.2
+  [1] cls=1046531152(unknown) conf=0.69 x=0.6 y=0.4 w=0.4 h=0.0
+  [2] cls=1(person) conf=0.74 x=0.5 y=0.3 w=0.4 h=0.4
+[INFER] seq=49 infer=8987 ms
+[RECYCLE] slot=3 seq=49 back-to-free
+[IN] seq=50 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=54 -> slot=3 @ 0x906AD000
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=54 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+3 detection(s)
+  [0] cls=64(laptop) conf=0.61 x=0.6 y=0.5 w=0.2 h=0.4
+  [1] cls=64(laptop) conf=0.61 x=0.6 y=0.5 w=0.4 h=0.2
+  [2] cls=1(person) conf=0.62 x=0.5 y=0.3 w=0.5 h=0.4
+[INFER] seq=50 infer=9003 ms
+[RECYCLE] slot=4 seq=50 back-to-free
+[IN] seq=51 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=55 -> slot=4 @ 0x9073C000
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=55 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.83 x=0.6 y=0.5 w=0.4 h=0.2
+  [1] cls=1(person) conf=0.63 x=0.5 y=0.3 w=0.4 h=0.4
+[INFER] seq=51 infer=8998 ms
+[RECYCLE] slot=0 seq=51 back-to-free
+[IN] seq=52 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=56 -> slot=0 @ 0x90500000
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=56 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.6 y=0.4 w=0.6 h=0.5
+[INFER] seq=52 infer=9028 ms
+[RECYCLE] slot=1 seq=52 back-to-free
+[IN] seq=53 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=57 -> slot=1 @ 0x9058F000
+[CAP] seq=57 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=57 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=57 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=57 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=57 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=57 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=57 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=57 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.83 x=0.5 y=0.4 w=0.5 h=0.4
+[INFER] seq=53 infer=8987 ms
+[RECYCLE] slot=2 seq=53 back-to-free
+[IN] seq=54 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=58 -> slot=2 @ 0x9061E000
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=58 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.5 y=0.4 w=0.5 h=0.5
+[INFER] seq=54 infer=9010 ms
+[RECYCLE] slot=3 seq=54 back-to-free
+[IN] seq=55 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=59 -> slot=3 @ 0x906AD000
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=59 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=55 infer=9004 ms
+[RECYCLE] slot=4 seq=55 back-to-free
+[IN] seq=56 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=60 -> slot=4 @ 0x9073C000
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=60 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.82 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=56 infer=9030 ms
+[RECYCLE] slot=0 seq=56 back-to-free
+[IN] seq=57 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=61 -> slot=0 @ 0x90500000
+[CAP] seq=61 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=61 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=61 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=61 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=61 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=61 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=61 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=61 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.62 x=0.2 y=0.7 w=0.4 h=0.3
+  [1] cls=1(person) conf=0.82 x=0.4 y=0.4 w=0.5 h=0.5
+[INFER] seq=57 infer=8997 ms
+[RECYCLE] slot=1 seq=57 back-to-free
+[IN] seq=58 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=62 -> slot=1 @ 0x9058F000
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=62 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+4 detection(s)
+  [0] cls=60(bed) conf=0.57 x=0.4 y=0.6 w=0.9 h=0.7
+  [1] cls=1(person) conf=0.83 x=0.4 y=0.4 w=0.5 h=0.5
+  [2] cls=1056063130(unknown) conf=0.62 x=0.4 y=0.4 w=0.6 h=0.0
+  [3] cls=55 conf=INVALID(2085.45) DROPPED
+[INFER] seq=58 infer=9013 ms
+[RECYCLE] slot=2 seq=58 back-to-free
+[IN] seq=59 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=63 -> slot=2 @ 0x9061E000
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=63 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.93 x=0.4 y=0.4 w=0.6 h=0.4
+[INFER] seq=59 infer=9000 ms
+[RECYCLE] slot=3 seq=59 back-to-free
+[IN] seq=60 src=0x9073C000 slot=4 in_size=585728 B
+[CAP] seq=64 -> slot=3 @ 0x906AD000
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+[CAP] seq=64 -> slot=3 @ 0x906AD000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.83 x=0.5 y=0.4 w=0.5 h=0.5
+[INFER] seq=60 infer=9027 ms
+[RECYCLE] slot=4 seq=60 back-to-free
+[IN] seq=61 src=0x90500000 slot=0 in_size=585728 B
+[CAP] seq=65 -> slot=4 @ 0x9073C000
+[CAP] seq=65 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=65 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=65 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=65 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=65 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=65 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=65 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+[CAP] seq=65 -> slot=4 @ 0x9073C000 (OVERRUN: no free slot)
+9 detection(s)
+  [0] cls=64(laptop) conf=0.62 x=0.2 y=0.7 w=0.5 h=0.3
+  [1] cls=57 conf=INVALID(137131360256.00) DROPPED
+  [2] cls=57 conf=INVALID(34419695616.00) DROPPED
+  [3] cls=57 conf=INVALID(2103124.75) DROPPED
+  [4] cls=57 conf=INVALID(2.01) DROPPED
+  [5] cls=1(person) conf=0.83 x=0.5 y=0.4 w=0.4 h=0.4
+  [6] cls=57 conf=INVALID(54602366961779900153856.00) DROPPED
+  [7] cls=57 conf=INVALID(770115536280354816.00) DROPPED
+  [8] cls=57 conf=INVALID(8800428883968.00) DROPPED
+[INFER] seq=61 infer=8984 ms
+[RECYCLE] slot=0 seq=61 back-to-free
+[IN] seq=62 src=0x9058F000 slot=1 in_size=585728 B
+[CAP] seq=66 -> slot=0 @ 0x90500000
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+[CAP] seq=66 -> slot=0 @ 0x90500000 (OVERRUN: no free slot)
+1 detection(s)
+  [0] cls=1(person) conf=0.89 x=0.5 y=0.4 w=0.4 h=0.4
+[INFER] seq=62 infer=9001 ms
+[RECYCLE] slot=1 seq=62 back-to-free
+[IN] seq=63 src=0x9061E000 slot=2 in_size=585728 B
+[CAP] seq=67 -> slot=1 @ 0x9058F000
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+[CAP] seq=67 -> slot=1 @ 0x9058F000 (OVERRUN: no free slot)
+2 detection(s)
+  [0] cls=64(laptop) conf=0.62 x=0.2 y=0.7 w=0.4 h=0.3
+  [1] cls=1(person) conf=0.83 x=0.5 y=0.4 w=0.4 h=0.5
+[INFER] seq=63 infer=9002 ms
+[RECYCLE] slot=2 seq=63 back-to-free
+[IN] seq=64 src=0x906AD000 slot=3 in_size=585728 B
+[CAP] seq=68 -> slot=2 @ 0x9061E000
+[CAP] seq=68 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=68 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=68 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=68 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=68 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)
+[CAP] seq=68 -> slot=2 @ 0x9061E000 (OVERRUN: no free slot)

@@ -1,0 +1,56 @@
+
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file    stm32_extmemloader_conf.h
+  * @author  MCD Application Team
+  * @brief   This file contains the device information.
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2026 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+
+#ifndef __EXTMEMLOADER_CONF_H_
+#define __EXTMEMLOADER_CONF_H_
+
+#include "extmemloader_init.h"
+#include "stm32_extmem_conf.h"
+
+/* This block is what STM32CubeProgrammer reads out of the .stldr (the
+ * StorageInfo structure) BEFORE it hands any data over. The address range
+ * declared here must cover the addresses present in the application ELF,
+ * otherwise the programmer rejects the download ("address out of the
+ * external loader range") even though the driver itself would work.
+ *
+ * This board has the NOR on XSPI2 (XSPIM port 2, PN1..PN6), i.e. inside the
+ * XSPI2 window 0x70000000.., NOT on XSPI1 (0x90000000 = HyperRAM, volatile and
+ * never programmed through a loader). CubeMX generated 0x90000000 because the
+ * .ioc declares two NOR memories and picked MEMORY_1 = XSPI1; that is wrong
+ * for this board and has to be corrected here.
+ *
+ * Device: MT25QL512ABB - 512 Mbit = 64 MB, 256 B page program,
+ *         4 KB subsector erase (opcode 0x20) / 64 KB sector erase.
+ *         If the fitted part turns out to be a 1 Gbit (128 MB) device,
+ *         set SIZE to 0x8000000 and SECTOR_NUMBERS to 0x8000. */
+#define STM32EXTLOADER_DEVICE_MEMORY_ID       EXTMEMORY_1
+#define	STM32EXTLOADER_DEVICE_NAME            "STM32N6+MT25QL512 (XSPI2)"
+#define STM32EXTLOADER_DEVICE_TYPE            NOR_FLASH
+#define	STM32EXTLOADER_DEVICE_ADDR            0x70000000
+#define	STM32EXTLOADER_DEVICE_SIZE            0x4000000
+#define	STM32EXTLOADER_DEVICE_SECTOR_NUMBERS  0x4000
+#define	STM32EXTLOADER_DEVICE_SECTOR_SIZE     0x1000
+#define	STM32EXTLOADER_DEVICE_PAGE_SIZE       0x100
+#define	STM32EXTLOADER_DEVICE_INITIAL_CONTENT 0xFF
+#define STM32EXTLOADER_DEVICE_PAGE_TIMEOUT    10000
+#define STM32EXTLOADER_DEVICE_SECTOR_TIMEOUT  6000
+
+#endif /* __EXTMEMLOADER_CONF_H_ */

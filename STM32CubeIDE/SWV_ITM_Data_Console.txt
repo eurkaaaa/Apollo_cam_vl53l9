@@ -1,0 +1,21 @@
+SWV ITM Data Console - ITM Port: 0
+HYPERRAM: ready, 8 MB @0x90000000, CK=66 MHz
+
+NPU network initialization
+NPU input  buffer @ 0x342E0000 (196608 B)
+NPU inference loop - 1 frame(s) @ HCLK=150000000 Hz
+[PP] scores min=-0.000 max=41528284728503415714968336596992.000  >=0.50 : 6812/552420
+[PP] first16 scores: 0.996 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+[PP] scores addr=0x9021B790 boxes addr=0x342FAA40 anchors addr=0x34200000
+[PP] raw32 scores: 3F7F0000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[PP] raw32 boxes: 3ED8C353 3F3B787F BD8C9A5F 3E8C9A5F 3ECD0BCB 3F09AC7D 3D3B787F BE0C9A5F
+[PP] raw32 anchors: BD255A83 BD255A83 3D844869 3D844869 BD677EB8 BCC66C9E 3DB5E390 3D466C9E
+[PP] FILL survivors: scores 0/552420 boxes 0/27280 anchors 0/27280
+1 detection(s) (raw=1, showing 1)
+  [0] cls=55 conf=44.25 x=0.7 y=0.9 w=0.2 h=0.5
+[PERF] f=1 pre=2348.578ms infer=9010.114ms post=13752.754ms total=25111.447ms
+[PERF] === summary over 1 frame(s), HCLK=150000000 Hz ===
+[PERF] pre   min/avg/max = 2348.578 / 2348.578 / 2348.578 ms
+[PERF] infer min/avg/max = 9010.114 / 9010.114 / 9010.114 ms
+[PERF] post  min/avg/max = 13752.754 / 13752.754 / 13752.754 ms
+1 frame(s) processed

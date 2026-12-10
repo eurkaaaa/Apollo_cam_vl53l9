@@ -1,0 +1,74 @@
+15:39:14 **** Incremental Build of configuration Debug for project Apollo_2_FSBL ****
+make -j8 all 
+arm-none-eabi-size  Apollo_2_FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+  83152	     12	   4084	  87248	  154d0	Apollo_2_FSBL.elf
+Finished building: default.size.stdout
+ 
+cd "D:/STM32/STM32CubeIDE/Apollo_2/STM32CubeIDE/FSBL/Debug"
+echo y | "E:/STM32CUBEPROGRAMMER/bin/STM32_SigningTool_CLI.exe" -bin "Apollo_2_FSBL.bin" -nk -of 0x80000000 -t fsbl -o "Apollo_2_FSBL-Trusted.bin" -hv 2.3 -dump "Apollo_2_FSBL-Trusted.bin" -align
+      -------------------------------------------------------------------
+                          STM32 Signing Tool v2.23.0                   
+      -------------------------------------------------------------------
+
+Do you want to replace this file: Apollo_2_FSBL-Trusted.bin ? (y/n)
+[Header v2.3] Align the payload to the 0x400 offset by adding padding bytes at the beginning of the payload.
+Adding head padding bytes for payload with header v2.3
+Header version 2.3 preparation... 
+Extracting Entry point value from the input file...
+Entry point value : 0x34182201
+The headred image file generated successfully: Apollo_2_FSBL-Trusted.bin
+
+Header description:
+
+    Magic: 0x53544d32
+    Signature: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+               00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+               00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+    Checksum: 0x8ce343
+    Header version: 0x20300
+    Size: 0x146a0
+    Load address: 0xffffffff
+    Entry point: 0x34182201
+    Image version: 0x0
+    Extension: 0x80000000
+
+Pad header detected:
+    Type: 0x5354ffff
+    Size: 0x1a0
+    Padding values: 35 09 5d ed 95 14 9f e2 72 82 2b 6c b3 b5 94 5e c5 3a b6 72 ba 84 83 5c a5 c6 0c 31 23 f1 7f 
+
+                    f2 db 41 99 f0 cb dc df b7 91 83 15 6e 1f 85 9c 38 ef 54 44 d1 a0 cc f9 8a a1 34 08 16 f7 91 
+
+                    6b b7 42 63 73 52 a0 2d e7 01 69 f6 fb e8 81 7e 1f 21 0d 9c 0f 2d 4a a1 de 40 88 22 64 97 c8 
+
+                    2f 64 5f 9d 58 1a 2b 6e 65 ec 61 b8 b6 62 3d fc 20 43 5a 3d 48 1a 0f 6c 79 bc 74 22 1e 9d af 
+
+                    2a 25 ec a9 7d 55 fe 17 2b 91 3d 94 f6 3a 0d 08 55 60 a4 15 71 bf ae 3a ab b0 02 19 eb 74 d8 
+
+                    97 b8 0c f4 e0 e1 ce 3f 0a 0e ed 00 bc f9 a5 8f d5 8a 4b 55 0f b7 45 48 54 e0 99 0a 90 02 9f 
+
+                    a5 32 89 9a fc 53 31 03 4b 10 5b af f5 65 dd 89 61 91 f8 cf 5a 26 97 ff f1 09 19 05 49 94 a7 
+
+                    64 63 ad 6c e9 29 82 61 65 71 3c ce cc e5 96 17 ea 2c 59 89 ab 80 fc 8a 7d 90 ce 93 4a fc 6c 
+
+                    33 18 6d 9d c7 3e 19 f7 39 2c c8 a0 cb c6 9f 8f f6 62 7b 4f 45 cc 3c b8 bd 13 12 85 62 79 04 
+
+                    c6 e4 97 53 92 34 89 d4 a3 31 61 b0 8e e8 68 df db 76 9a a5 1d 8a 67 36 77 10 7c b8 38 44 7e 
+
+                    8a 24 89 be ef 12 e6 b0 7b fc 6b 34 ce 07 ff 1f 34 52 35 e5 ec 09 f8 a1 75 41 b2 c5 8d 61 91 
+
+                    ff 1b a8 ee 30 e6 29 99 e9 3f 06 80 ad 2d 4d d5 3e 76 72 80 80 49 bc c7 ff 6e 78 41 94 26 49 
+
+                    60 81 85 14 21 fd 22 ef 
+
+Post header 2.3 information :
+    Binary type: 0x10
+    Non authenticated payload length: 0x0
+    Non authenticated payload hash: 0x0
+
+
+ 
+
+15:39:15 Build Finished. 0 errors, 0 warnings. (took 1s.74ms)
+

@@ -1,0 +1,32 @@
+{
+ "input": "D:\\pystudy\\pystudy\\senior\\pic.bin",
+ "input_layout": {
+  "path": "D:\\pystudy\\pystudy\\senior\\pic.bin",
+  "resized": true,
+  "layout": "raw 832x704x1",
+  "src_wh": [
+   832,
+   704
+  ]
+ },
+ "detections": [
+  {
+   "class_id": 15,
+   "class": "bench",
+   "score": 0.37109375,
+   "box_norm": [
+    0.04484042525291443,
+    0.424996018409729,
+    0.39928022027015686,
+    0.7682240009307861
+   ],
+   "box_px": [
+    109,
+    11,
+    197,
+    102
+   ],
+   "anchor": 5409
+  }
+ ]
+}

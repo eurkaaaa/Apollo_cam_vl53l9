@@ -1,0 +1,13 @@
+{
+ "input": "C:\\Users\\haoli\\Downloads\\pic.bin",
+ "input_layout": {
+  "path": "C:\\Users\\haoli\\Downloads\\pic.bin",
+  "resized": true,
+  "layout": "raw 832x704x1",
+  "src_wh": [
+   832,
+   704
+  ]
+ },
+ "detections": []
+}

@@ -1,0 +1,346 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * File Name          : app_freertos.c
+  * Description        : FreeRTOS applicative file
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2026 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+
+/* Includes ------------------------------------------------------------------*/
+#include "app_freertos.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include <stdio.h>
+#include "queue.h"
+#include "semphr.h"
+#include "cmw_camera.h"
+#include "dcmipp.h"
+#include "app_x-cube-ai.h"
+#include "network.h"
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+#define SLOT_N               5u
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+/* USER CODE BEGIN Variables */
+
+/* 队列 item：槽索引 + 全局帧序号（seq 仅日志诊断用） */
+typedef struct {
+  uint8_t  slot;
+  uint32_t seq;
+} frame_item_t;
+
+/* 槽池：5 个连续帧缓冲，落在 HyperRAM non-cacheable 区（frame_buffer0 之后）。
+ * FRAME_BYTES = 832*704 = 585728，是 32 字节倍数，连续放满足 DCMIPP 对齐。 */
+static uint8_t *slot_pool[SLOT_N];
+
+static QueueHandle_t freeQueue, readyQueue;
+
+static volatile uint32_t global_seq          = 0u;  /* 当前正在采集帧的全局序号 */
+
+/* 软件换址状态（VSYNC/FRAME 中断更新）：
+ *   cur_write_idx : 当前帧（正在被 DMA 写入）的槽
+ *   done_slot/done_seq : 刚写完、待入 readyQueue 的帧
+ *   done_valid    : 1=done_* 有效（确实有完整新帧），0=无（freeQueue 空，DMA 覆盖同一槽）
+ */
+static volatile uint8_t  cur_write_idx       = 0u;
+static volatile uint8_t  done_slot           = 0u;
+static volatile uint32_t done_seq            = 0u;
+static volatile uint8_t  done_valid          = 0u;
+
+/* USER CODE END Variables */
+/* Definitions for defaultTask */
+osThreadId_t defaultTaskHandle;
+const osThreadAttr_t defaultTask_attributes = {
+  .name = "defaultTask",
+  .priority = (osPriority_t) osPriorityNormal,
+  .stack_size = 256 * 4
+};
+
+osThreadId_t cameraTaskHandle;
+const osThreadAttr_t cameraTask_attributes = {
+  .name = "cameraTask",
+  .priority = (osPriority_t) osPriorityNormal,
+  .stack_size = 1024 * 4
+};
+
+osThreadId_t processTaskHandle;
+const osThreadAttr_t processTask_attributes = {
+  .name = "processTask",
+  .priority = (osPriority_t) osPriorityNormal,
+  .stack_size = 8192 * 4
+};
+
+/* Private function prototypes -----------------------------------------------*/
+/* USER CODE BEGIN FunctionPrototypes */
+
+/* USER CODE END FunctionPrototypes */
+
+/* USER CODE BEGIN 5 */
+void vApplicationMallocFailedHook(void)
+{
+}
+/* USER CODE END 5 */
+
+/* USER CODE BEGIN 4 */
+void vApplicationStackOverflowHook(xTaskHandle xTask, char *pcTaskName)
+{
+  /* 栈溢出：打印任务名并停在此处，便于定位（否则静默卡死） */
+  printf("[STACK OVERFLOW] task=%s\r\n", pcTaskName);
+  for (;;) {
+    __NOP();
+  }
+}
+/* USER CODE END 4 */
+
+/**
+  * @brief  帧完成通知（由 HAL_DCMIPP_PIPE_FrameEventCallback 调用，中断上下文）。
+  *         只在 done_valid 有效（确实有完整新帧）时入 readyQueue；否则 DMA 在重复
+  *         覆盖同一槽（freeQueue 空），无新帧可入队，跳过。满则丢弃，不阻塞。
+  */
+void NotifyFrameDone(void)
+{
+  BaseType_t xWoken = pdFALSE;
+
+  /* 防御：DCMIPP 中断在 MX_DCMIPP_Init 已使能，但 readyQueue 在 MX_FREERTOS_Init
+   * 才创建。若初始化期间有残留中断，队列仍为 NULL，直接返回避免空指针 HardFault。 */
+  if (readyQueue == NULL) {
+    return;
+  }
+
+  if (done_valid == 0u) {
+    /* freeQueue 空导致没有新帧：DMA 覆盖同一槽，跳过入队 */
+    return;
+  }
+
+  frame_item_t done;
+  done.slot = done_slot;
+  done.seq  = done_seq;
+  done_valid = 0u;   /* 消费掉该帧，防止重复入队 */
+
+  /* 入 readyQueue 供推理；满则丢弃该帧（推理背压，正常） */
+  if (xQueueSendFromISR(readyQueue, &done, &xWoken) != pdTRUE) {
+    /* readyQueue 满：丢弃最新帧 */
+  }
+
+  portYIELD_FROM_ISR(xWoken);
+}
+
+/**
+  * @brief  VSYNC 通知（由 HAL_DCMIPP_PIPE_VsyncEventCallback 调用，中断上下文）。
+  *         VSYNC = 新一帧开始。此时上一帧（cur_write_idx 指向的槽）已完整写满：
+  *           1) 把上一帧冻结到 done_slot/done_seq 并置 done_valid
+  *           2) 从 freeQueue 取新槽写 P1PPM0AR1 换址，cur_write_idx 指向新槽
+  *         无空闲槽时：不换址、不置 done_valid（DMA 继续覆盖 cur_write_idx，本帧丢弃）。
+  */
+void NotifyVsync(DCMIPP_HandleTypeDef *hdcmipp)
+{
+  BaseType_t xWoken = pdFALSE;
+  frame_item_t new_it;
+
+  /* 防御：freeQueue 未创建（初始化期间残留中断）时直接返回，避免空指针 HardFault */
+  if (freeQueue == NULL) {
+    return;
+  }
+
+  if (xQueueReceiveFromISR(freeQueue, &new_it, &xWoken) != pdTRUE) {
+    /* 无空闲槽：不换址、不冻结（本帧被覆盖丢弃，DMA 继续写 cur_write_idx） */
+    done_valid = 0u;
+    /* 采集完成但无空闲槽：打印覆盖情况（DMA 覆盖同一槽，本帧丢弃） */
+    printf("[CAP] seq=%lu -> slot=%u @ 0x%08lX (OVERRUN: no free slot)\r\n",
+           (unsigned long)global_seq, (unsigned)cur_write_idx,
+           (unsigned long)(uint32_t)slot_pool[cur_write_idx]);
+  } else {
+    /* 上一帧已写满，冻结供 FRAME 中断入队 */
+    done_slot = cur_write_idx;
+    done_seq  = global_seq;
+    done_valid = 1u;
+
+    new_it.seq = ++global_seq;   /* 新帧序号 */
+
+    /* 换址：单 buffer 模式写 P1PPM0AR1，硬件下一帧写入新槽 */
+    WRITE_REG(hdcmipp->Instance->P1PPM0AR1, (uint32_t)slot_pool[new_it.slot]);
+    cur_write_idx = new_it.slot;
+    /* 采集换址成功：打印本次换到的槽号，确认每帧都落在独立槽上 */
+    printf("[CAP] seq=%lu -> slot=%u @ 0x%08lX\r\n",
+           (unsigned long)new_it.seq, (unsigned)new_it.slot,
+           (unsigned long)(uint32_t)slot_pool[new_it.slot]);
+  }
+
+  portYIELD_FROM_ISR(xWoken);
+}
+
+/**
+ * @brief  采集任务：仅负责启动 DCMIPP 连续模式，之后采集、换址、入队全由
+ *         VSYNC/FRAME 中断自主完成，本任务无需参与（保留保活即可）。
+ */
+void CameraTask(void *argument)
+{
+  frame_item_t in1;
+
+  /* 首帧先取一个空闲槽启动 */
+  if (xQueueReceive(freeQueue, &in1, portMAX_DELAY) != pdTRUE) {
+    printf("[Camera] no free slot\r\n");
+    for (;;) osDelay(10);
+  }
+  in1.seq = ++global_seq;
+  cur_write_idx = in1.slot;
+
+  if (CMW_CAMERA_Start(DCMIPP_PIPE1, slot_pool[in1.slot], DCMIPP_MODE_CONTINUOUS) != CMW_ERROR_NONE) {
+    printf("[Camera] Start failed\r\n");
+  }
+  printf("[Camera] Started (slot %u @ 0x%08lX)\r\n",
+         (unsigned)in1.slot, (unsigned long)(uint32_t)slot_pool[in1.slot]);
+
+  for (;;) {
+    osDelay(10);   /* 保活：采集/入队由硬件 + 中断驱动，本任务不参与数据搬运 */
+  }
+}
+
+/**
+ * @brief  推理任务：取 readyQueue 槽 -> crop+推理+后处理，槽归还 freeQueue。
+ */
+void ProcessTask(void *argument)
+{
+  frame_item_t it;
+
+  for (;;) {
+    if (xQueueReceive(readyQueue, &it, portMAX_DELAY) != pdTRUE)
+      continue;
+
+    uint8_t *src = slot_pool[it.slot];
+    uint32_t infer_ms = 0u;
+
+    /* 打印推理输入地址（src 才是槽图像缓冲地址，供 core dump 抓图像） */
+    printf("[IN] seq=%lu src=0x%08lX slot=%u in_size=%u B\r\n",
+           (unsigned long)it.seq, (unsigned long)(uint32_t)src,
+           (unsigned)it.slot, (unsigned)FRAME_BYTES);
+
+    /* crop + NPU 推理 + 后处理 */
+    AI_RunInference(src, &infer_ms);
+
+    /* 打印推理时间 */
+    printf("[INFER] seq=%lu infer=%lu ms\r\n",
+           (unsigned long)it.seq, (unsigned long)infer_ms);
+
+    /* 槽归还空闲队列（非阻塞：若满说明 readyQueue 已空、采集未及时取走，直接丢弃防死锁） */
+    frame_item_t back = { .slot = it.slot, .seq = it.seq };
+    if (xQueueSend(freeQueue, &back, 0) != pdTRUE) {
+      printf("[FREE] full, drop slot=%u seq=%lu\r\n",
+             (unsigned)it.slot, (unsigned long)it.seq);
+    } else {
+      /* 槽成功归还空闲队列：打印归还动作，直观确认“垃圾回收”是否生效 */
+      printf("[RECYCLE] slot=%u seq=%lu back-to-free\r\n",
+             (unsigned)it.slot, (unsigned long)it.seq);
+    }
+  }
+}
+
+/**
+  * @brief  FreeRTOS initialization
+  * @param  None
+  * @retval None
+  */
+void MX_FREERTOS_Init(void) {
+  /* USER CODE BEGIN Init */
+
+  /* USER CODE END Init */
+
+  /* USER CODE BEGIN RTOS_MUTEX */
+  /* add mutexes, ... */
+  /* USER CODE END RTOS_MUTEX */
+
+  /* USER CODE BEGIN RTOS_SEMAPHORES */
+  /* add semaphores, ... */
+  /* USER CODE END RTOS_SEMAPHORES */
+
+  /* USER CODE BEGIN RTOS_TIMERS */
+  /* start timers, add new ones, ... */
+  /* USER CODE END RTOS_TIMERS */
+
+  /* USER CODE BEGIN RTOS_QUEUES */
+  /* add queues, ... */
+  freeQueue   = xQueueCreate(SLOT_N, sizeof(frame_item_t));
+  readyQueue  = xQueueCreate(SLOT_N, sizeof(frame_item_t));
+
+  /* 防御：队列创建失败（heap 不足）必须暴露，不能带 NULL 句柄继续运行，
+   * 否则后续中断回调 xQueueSendFromISR(NULL) 会 HardFault。
+   * 注意：此阶段调度器未启动，不能用 while 重试（xQueueCreate 失败不会自愈），
+   * 只能打印错误并停机。 */
+  if ((freeQueue == NULL) || (readyQueue == NULL)) {
+    printf("[FATAL] queue create failed: free=%p ready=%p\r\n",
+           (void *)freeQueue, (void *)readyQueue);
+    Error_Handler();
+  }
+
+  /* 槽池：frame_buffer0 起的 5 个连续帧缓冲 */
+  for (uint8_t i = 0; i < SLOT_N; i++) {
+    slot_pool[i] = frame_buffer0 + (uint32_t)i * FRAME_BYTES;
+    frame_item_t it = { .slot = i, .seq = 0 };
+    xQueueSend(freeQueue, &it, 0);
+  }
+
+  
+  /* USER CODE END RTOS_QUEUES */
+
+  /* creation of defaultTask */
+  // defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
+
+  /* USER CODE BEGIN RTOS_THREADS */
+  /* add threads, ... */
+  cameraTaskHandle  = osThreadNew(CameraTask,  NULL, &cameraTask_attributes);
+  processTaskHandle = osThreadNew(ProcessTask, NULL, &processTask_attributes);
+  /* USER CODE END RTOS_THREADS */
+
+  /* USER CODE BEGIN RTOS_EVENTS */
+  /* add events, ... */
+  /* USER CODE END RTOS_EVENTS */
+
+}
+/* USER CODE BEGIN Header_StartDefaultTask */
+/**
+* @brief Function implementing the defaultTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_StartDefaultTask */
+void StartDefaultTask(void *argument)
+{
+  /* USER CODE BEGIN defaultTask */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END defaultTask */
+}
+
+/* Private application code --------------------------------------------------*/
+/* USER CODE BEGIN Application */
+
+/* USER CODE END Application */
