@@ -1,8 +1,0 @@
-D:/STM32/STM32CubeIDE/Apollo_2/Appli/Core/Src/app_freertos.c:105:6:vApplicationMallocFailedHook	4	static
-D:/STM32/STM32CubeIDE/Apollo_2/Appli/Core/Src/app_freertos.c:111:6:vApplicationStackOverflowHook	16	static,ignoring_inline_asm
-D:/STM32/STM32CubeIDE/Apollo_2/Appli/Core/Src/app_freertos.c:126:6:NotifyFrameDone	24	static
-D:/STM32/STM32CubeIDE/Apollo_2/Appli/Core/Src/app_freertos.c:161:6:NotifyVsync	32	static
-D:/STM32/STM32CubeIDE/Apollo_2/Appli/Core/Src/app_freertos.c:202:6:CameraTask	24	static
-D:/STM32/STM32CubeIDE/Apollo_2/Appli/Core/Src/app_freertos.c:228:6:ProcessTask	48	static
-D:/STM32/STM32CubeIDE/Apollo_2/Appli/Core/Src/app_freertos.c:269:6:MX_FREERTOS_Init	24	static
-D:/STM32/STM32CubeIDE/Apollo_2/Appli/Core/Src/app_freertos.c:332:6:StartDefaultTask	16	static

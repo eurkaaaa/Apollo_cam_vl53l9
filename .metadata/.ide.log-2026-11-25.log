@@ -1,7 +1,0 @@
-2026-11-25 14:23:46,638 [INFO] Activator:176 - 
-
-
-2026-11-25 14:23:46,643 [INFO] Activator:177 - !SESSION log4j initialized
-2026-11-25 14:23:51,825 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
-2026-11-25 16:49:24,300 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] StartTraceHandler.execute(), success : Collect=true
-2026-11-25 16:49:26,130 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] StartTraceHandler.execute(), success : Collect=false
