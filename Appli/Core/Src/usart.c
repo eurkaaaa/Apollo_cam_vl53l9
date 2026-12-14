@@ -21,11 +21,17 @@
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */
-
+#include "stm32n6xx_hal_dma.h"
 /* USER CODE END 0 */
 
 UART_HandleTypeDef huart5;
 UART_HandleTypeDef huart7;
+
+/* USER CODE BEGIN PV */
+/* UART7 连接 Crazyflie：TX 用 GPDMA1 Channel0 (req 120)，RX 用 GPDMA1 Channel1 (req 119) */
+DMA_HandleTypeDef hdma_uart7_tx;
+DMA_HandleTypeDef hdma_uart7_rx;
+/* USER CODE END PV */
 
 /* UART5 init function */
 void MX_UART5_Init(void)
@@ -109,10 +115,72 @@ void MX_UART7_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN UART7_Init 2 */
-
+  MX_UART7_DMA_Init();
   /* USER CODE END UART7_Init 2 */
 
 }
+
+/* USER CODE BEGIN 1 */
+/**
+  * @brief  UART7 DMA 初始化（连接 Crazyflie）。
+  *         TX: GPDMA1 Channel0 (req 120)，RX: GPDMA1 Channel1 (req 119)。
+  *         配置完成后用 __HAL_LINKDMA 挂到 huart7，后续 HAL_UART_Transmit_DMA /
+  *         HAL_UARTEx_ReceiveToIdle_DMA 才能使用。
+  */
+void MX_UART7_DMA_Init(void)
+{
+  /* 使能 GPDMA1 时钟 */
+  __HAL_RCC_GPDMA1_CLK_ENABLE();
+
+  /* ---- TX 通道 ---- */
+  hdma_uart7_tx.Instance                     = GPDMA1_Channel0;
+  hdma_uart7_tx.Init.Request                 = GPDMA1_REQUEST_UART7_TX;
+  hdma_uart7_tx.Init.BlkHWRequest            = DMA_BREQ_SINGLE_BURST;
+  hdma_uart7_tx.Init.Direction               = DMA_MEMORY_TO_PERIPH;
+  hdma_uart7_tx.Init.SrcInc                  = DMA_SINC_INCREMENTED;   /* 内存地址自增 */
+  hdma_uart7_tx.Init.DestInc                 = DMA_DINC_FIXED;         /* 外设(TDR)地址固定 */
+  hdma_uart7_tx.Init.SrcDataWidth            = DMA_SRC_DATAWIDTH_BYTE;
+  hdma_uart7_tx.Init.DestDataWidth           = DMA_DEST_DATAWIDTH_BYTE;
+  hdma_uart7_tx.Init.Priority                = DMA_LOW_PRIORITY_LOW_WEIGHT;
+  hdma_uart7_tx.Init.SrcBurstLength          = 1;
+  hdma_uart7_tx.Init.DestBurstLength         = 1;
+  hdma_uart7_tx.Init.TransferAllocatedPort   = DMA_SRC_ALLOCATED_PORT0 | DMA_DEST_ALLOCATED_PORT1;
+  hdma_uart7_tx.Init.TransferEventMode       = DMA_TCEM_BLOCK_TRANSFER;
+  hdma_uart7_tx.Init.Mode                    = DMA_NORMAL;
+  if (HAL_DMA_Init(&hdma_uart7_tx) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  __HAL_LINKDMA(&huart7, hdmatx, hdma_uart7_tx);
+
+  /* ---- RX 通道 ---- */
+  hdma_uart7_rx.Instance                     = GPDMA1_Channel1;
+  hdma_uart7_rx.Init.Request                 = GPDMA1_REQUEST_UART7_RX;
+  hdma_uart7_rx.Init.BlkHWRequest            = DMA_BREQ_SINGLE_BURST;
+  hdma_uart7_rx.Init.Direction               = DMA_PERIPH_TO_MEMORY;
+  hdma_uart7_rx.Init.SrcInc                  = DMA_SINC_FIXED;         /* 外设(RDR)地址固定 */
+  hdma_uart7_rx.Init.DestInc                 = DMA_DINC_INCREMENTED;   /* 内存地址自增 */
+  hdma_uart7_rx.Init.SrcDataWidth            = DMA_SRC_DATAWIDTH_BYTE;
+  hdma_uart7_rx.Init.DestDataWidth           = DMA_DEST_DATAWIDTH_BYTE;
+  hdma_uart7_rx.Init.Priority                = DMA_LOW_PRIORITY_LOW_WEIGHT;
+  hdma_uart7_rx.Init.SrcBurstLength          = 1;
+  hdma_uart7_rx.Init.DestBurstLength         = 1;
+  hdma_uart7_rx.Init.TransferAllocatedPort   = DMA_SRC_ALLOCATED_PORT1 | DMA_DEST_ALLOCATED_PORT0;
+  hdma_uart7_rx.Init.TransferEventMode       = DMA_TCEM_BLOCK_TRANSFER;
+  hdma_uart7_rx.Init.Mode                    = DMA_NORMAL;
+  if (HAL_DMA_Init(&hdma_uart7_rx) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  __HAL_LINKDMA(&huart7, hdmarx, hdma_uart7_rx);
+
+  /* NVIC 使能 GPDMA1 Channel0/1 中断（TX 完成 / RX IDLE 需要） */
+  HAL_NVIC_SetPriority(GPDMA1_Channel0_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(GPDMA1_Channel0_IRQn);
+  HAL_NVIC_SetPriority(GPDMA1_Channel1_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(GPDMA1_Channel1_IRQn);
+}
+/* USER CODE END 1 */
 
 void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
 {

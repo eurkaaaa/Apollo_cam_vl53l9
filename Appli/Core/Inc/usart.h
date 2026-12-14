@@ -44,7 +44,7 @@ void MX_UART5_Init(void);
 void MX_UART7_Init(void);
 
 /* USER CODE BEGIN Prototypes */
-
+void MX_UART7_DMA_Init(void);
 /* USER CODE END Prototypes */
 
 #ifdef __cplusplus

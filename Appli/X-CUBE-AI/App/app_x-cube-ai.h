@@ -30,6 +30,10 @@ void MX_X_CUBE_AI_Init(void);
 void MX_X_CUBE_AI_Process(void);
 
 /* USER CODE BEGIN includes */
+/* NPU 运行时/OSAL 初始化：必须在 FreeRTOS 调度器启动后调用（内部创建 FreeRTOS
+ * 信号量）。由 app_freertos.c 的 AIInitTask 调用，完成后任务自删。 */
+void MX_X_CUBE_AI_OSAL_Init(void);
+
 /* 供 InferenceTask 调用：对一帧原始图像做 crop + NPU 推理 + 后处理。
  * frame    : 原始帧地址（M8G8, FRAME_W x FRAME_H, 1 B/px）
  * infer_ms : 输出 NPU 推理耗时(ms)。传 NULL 则不输出。

@@ -9,6 +9,8 @@ RM := rm -rf
 
 # All of the sources participating in the build are defined here
 -include sources.mk
+-include Middlewares/ST/AI/Npu/ll_aton/subdir.mk
+-include Middlewares/ST/AI/Npu/Devices/STM32N6XX/subdir.mk
 -include Middlewares/RTOS2/CMSIS/RTOS2/Heap/Heap_5/subdir.mk
 -include Middlewares/RTOS2/CMSIS/RTOS2/Core/TZ_Secure_Only/subdir.mk
 -include Drivers/STM32N6xx_HAL_Driver/subdir.mk

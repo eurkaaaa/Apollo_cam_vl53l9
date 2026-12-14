@@ -77,6 +77,13 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
 
   if(HAL_TIM_Base_Init(&htim1) == HAL_OK)
   {
+    /* TIM1 is an advanced-control timer: its counter only runs when the main
+     * output is enabled (BDTR.MOE). HAL_TIM_Base_Start_IT() does NOT set MOE
+     * (only HAL_TIM_PWM_Start() & friends do), so without this the CNT never
+     * increments, no update interrupt is generated, uwTick never advances and
+     * HAL_Delay()/HAL_GetTick() hang forever. */
+    __HAL_TIM_MOE_ENABLE(&htim1);
+
     /* Start the TIM time Base generation in interrupt mode */
     return HAL_TIM_Base_Start_IT(&htim1);
   }

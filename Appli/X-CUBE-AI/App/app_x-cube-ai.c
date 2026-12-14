@@ -193,35 +193,58 @@ void MX_X_CUBE_AI_Init(void)
     __HAL_RCC_NPU_RELEASE_RESET();
     npu_cache_init();
     /* USER CODE BEGIN 5 */
-  printf("\r\nNPU network initialization\r\n");
+  printf("\r\nNPU hardware initialization done\r\n");
 
   /* Capture the model input/output buffer addresses (reserved in the
-   * activation pools described by the apollo2 memory pool config). */
+   * activation pools described by the apollo2 memory pool config).
+   * 这些只读缓冲区描述符在硬件初始化后即可安全读取，与 OSAL 无关。 */
   const LL_Buffer_InfoTypeDef *ibuffersInfos = LL_ATON_Input_Buffers_Info(&NN_Instance_Default);
   const LL_Buffer_InfoTypeDef *obuffersInfos = LL_ATON_Output_Buffers_Info(&NN_Instance_Default);
   buffer_in  = (uint8_t *)LL_Buffer_addr_start(&ibuffersInfos[0]);
   buffer_out = (uint8_t *)LL_Buffer_addr_start(&obuffersInfos[0]);
   printf("NPU input  buffer @ 0x%08lX (%u B)\r\n", (unsigned long)buffer_in, LL_ATON_DEFAULT_IN_1_SIZE_BYTES);
 
-  LL_ATON_RT_RuntimeInit();
-  LL_ATON_RT_Init_Network(&NN_Instance_Default);
-  od_ssd_st_pp_reset(&ssd_params);
-
-  /* 关键修复：NPU 完成中断(NPU0)优先级必须 >= configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY(5)。
-   * BARE_METAL OSAL 下该中断用复位默认优先级 0（最高），在 FreeRTOS 下会破坏内核临界区，
-   * 导致 __WFE() 忙等无法被 NPU 完成事件及时唤醒 —— 推理被拖慢到 ~9 秒/帧。 */
+  /* NPU 完成中断(NPU0)优先级必须 >= configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY(5)，
+   * 否则会破坏 FreeRTOS 内核临界区。这里【只设优先级、不使能】——
+   * 中断的使能必须延后到推理真正开始(AI_RunInference)时，见下方注释。
+   * 若在裸机初始化阶段就 NVIC_EnableIRQ(NPU0_IRQn)，NPU 一旦有完成事件，
+   * NPU0_IRQHandler 会在 owner=NULL 时走 IrqErr 分支，把 CPU 拖进异常/卡死，
+   * 饿死最低优先级的 TIM1 1ms 时间基准中断 → HAL_Delay 卡死。 */
   NVIC_SetPriority(NPU0_IRQn, 5);
-  /* 关键修复2：使能 NPU 完成中断。此前缺失 EnableIRQ，导致 NPU 完成时中断根本不触发，
-   * __WFE() 只能靠 DCMIPP 帧中断(3fps,333ms)顺带唤醒，推理被拖到 ~9 秒(约28个周期)。
-   * 使能后，NPU 完成触发中断，中断返回即可唤醒 WFE，推理应回到几十~几百 ms。 */
-  NVIC_EnableIRQ(NPU0_IRQn);
 
   /* 使能 DWT 周期计数器（供 task 内 AI_RunInference 计时） */
   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
   DWT->CYCCNT = 0UL;
   DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+
+  /* 注意：LL_ATON_RT_RuntimeInit() / LL_ATON_RT_Init_Network() 已从这里移除，
+   * 移入 MX_X_CUBE_AI_OSAL_Init()，由 FreeRTOS 调度器启动后的 AIInitTask 调用。
+   * 原因：FreeRTOS 版 NPU 库的 LL_ATON_OSAL_INIT() 会调用 xSemaphoreCreate*Static
+   * 等 API，这些在调度器启动前调用会导致 configASSERT 失败 ->
+   * taskDISABLE_INTERRUPTS() + for(;;) 死锁，永久屏蔽 TIM1 中断，HAL_Delay 卡死。 */
     /* USER CODE END 5 */
 }
+
+/* USER CODE BEGIN 6A */
+/**
+ * @brief  NPU 运行时/OSAL 初始化（必须在 FreeRTOS 调度器启动后调用）。
+ *
+ * 把原先 MX_X_CUBE_AI_Init() 里依赖 FreeRTOS 的部分拆到这里：
+ *   - LL_ATON_RT_RuntimeInit()：内部 LL_ATON_OSAL_INIT() 会创建 FreeRTOS
+ *     信号量/互斥量（xSemaphoreCreate*Static），必须在调度器启动后；
+ *   - LL_ATON_RT_Init_Network()：模型网络实例初始化。
+ *
+ * 由 app_freertos.c 的 AIInitTask（高优先级，先于 camera/process 任务）调用，
+ * 完成后该任务自行删除。
+ */
+void MX_X_CUBE_AI_OSAL_Init(void)
+{
+  LL_ATON_RT_RuntimeInit();
+  LL_ATON_RT_Init_Network(&NN_Instance_Default);
+  od_ssd_st_pp_reset(&ssd_params);
+  printf("NPU OSAL / network runtime initialized\r\n");
+}
+/* USER CODE END 6A */
 
 void MX_X_CUBE_AI_Process(void)
 {
@@ -389,14 +412,19 @@ int AI_RunInference(uint8_t *frame, uint32_t *infer_ms)
   if (acquire_and_process_data(frame) != 0)
     return -1;
 
-  /* 2 - NPU 推理（当前 BARE_METAL OSAL：WFE 忙等；后续可切 FREERTOS 阻塞等待） */
+  /* 2 - NPU 推理（FREERTOS OSAL：LL_ATON_OSAL_WFE() = aton_osal_freertos_wfe()，
+   *     阻塞在计数信号量上，让出 CPU 给调度器；NPU 完成中断里 GiveFromISR 唤醒） */
+  /* 这里才使能 NPU 完成中断：此时 RTOS OSAL 已初始化(_wfe_sem 信号量就绪)、
+   * 且 LL_ATON_OSAL_LOCK_ATON 会建立 owner，NPU0_IRQHandler 才能正确走
+   * signal_event 唤醒 WFE，而不是 owner=NULL 的 IrqErr 异常分支。 */
+  NVIC_EnableIRQ(NPU0_IRQn);
+
   t0 = DWT->CYCCNT;
   LL_ATON_RT_Reset_Network(&NN_Instance_Default);
   do {
     ret = LL_ATON_RT_RunEpochBlock(&NN_Instance_Default);
     if (ret == LL_ATON_RT_WFE)
-      // LL_ATON_OSAL_WFE();
-      __NOP();
+      LL_ATON_OSAL_WFE();
   } while (ret != LL_ATON_RT_DONE);
   t1 = DWT->CYCCNT;
 

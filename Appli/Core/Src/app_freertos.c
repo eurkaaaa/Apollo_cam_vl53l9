@@ -31,6 +31,10 @@
 #include "network.h"
 /* USER CODE END Includes */
 
+/* USER CODE BEGIN PrivateIncludes */
+void ManualDemoTask(void *argument);
+/* USER CODE END PrivateIncludes */
+
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
 
@@ -94,6 +98,20 @@ const osThreadAttr_t processTask_attributes = {
   .name = "processTask",
   .priority = (osPriority_t) osPriorityNormal,
   .stack_size = 8192 * 4
+};
+
+osThreadId_t aiInitTaskHandle;
+const osThreadAttr_t aiInitTask_attributes = {
+  .name = "aiInitTask",
+  .priority = (osPriority_t) osPriorityAboveNormal,   /* 高于 camera/process，确保最先完成 NPU OSAL 初始化 */
+  .stack_size = 2048 * 4
+};
+
+osThreadId_t manualDemoTaskHandle;
+const osThreadAttr_t manualDemoTask_attributes = {
+  .name = "manualDemoTask",
+  .priority = (osPriority_t) osPriorityNormal,
+  .stack_size = 1024 * 4
 };
 
 /* Private function prototypes -----------------------------------------------*/
@@ -193,6 +211,25 @@ void NotifyVsync(DCMIPP_HandleTypeDef *hdcmipp)
   }
 
   portYIELD_FROM_ISR(xWoken);
+}
+
+/**
+ * @brief  NPU 运行时/OSAL 初始化任务：在调度器启动后、camera/process 任务
+ *         运行前，完成 LL_ATON_OSAL_INIT()（创建 FreeRTOS 信号量）与网络
+ *         实例初始化。完成后自行删除，只运行一次。
+ *
+ * 背景：FreeRTOS 版 NPU 库的 OSAL 初始化调用 xSemaphoreCreate*Static 等 API，
+ * 若在 main() 裸机阶段（osKernelStart 之前）调用会触发 configASSERT 失败 ->
+ * taskDISABLE_INTERRUPTS() 死锁，永久屏蔽 TIM1 中断导致 HAL_Delay 卡死。
+ */
+void AIInitTask(void *argument)
+{
+  (void)argument;
+
+  MX_X_CUBE_AI_OSAL_Init();
+
+  /* 初始化完成，删除本任务（osThreadExit 会让调度器回收资源） */
+  osThreadExit();
 }
 
 /**
@@ -313,8 +350,13 @@ void MX_FREERTOS_Init(void) {
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
+  /* AIInitTask 优先创建：虽然 osThreadNew 只是注册任务、真正调度在 osKernelStart
+   * 之后，但其优先级高于 camera/process，调度器一启动就会最先执行 NPU OSAL 初始化，
+   * 确保后续推理任务（ProcessTask -> AI_RunInference）在 OSAL 就绪后才跑。 */
+  aiInitTaskHandle  = osThreadNew(AIInitTask,   NULL, &aiInitTask_attributes);
   cameraTaskHandle  = osThreadNew(CameraTask,  NULL, &cameraTask_attributes);
   processTaskHandle = osThreadNew(ProcessTask, NULL, &processTask_attributes);
+  // manualDemoTaskHandle = osThreadNew(ManualDemoTask, NULL, &manualDemoTask_attributes);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */

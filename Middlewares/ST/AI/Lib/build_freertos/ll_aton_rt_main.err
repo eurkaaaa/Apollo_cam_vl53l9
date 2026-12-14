@@ -1,0 +1,7 @@
+In file included from D:/STM32/STM32CubeIDE/Apollo_2/Middlewares/ST/AI/Npu/ll_aton/ll_aton_osal.h:114,
+                 from D:/STM32/STM32CubeIDE/Apollo_2/Middlewares/ST/AI/Npu/ll_aton/ll_aton_caches_interface.h:30,
+                 from D:/STM32/STM32CubeIDE/Apollo_2/Middlewares/ST/AI/Npu/ll_aton/ll_aton_rt_user_api.h:29,
+                 from D:/STM32/STM32CubeIDE/Apollo_2/Middlewares/ST/AI/Npu/ll_aton/ll_aton_rt_main.c:24:
+D:/STM32/STM32CubeIDE/Apollo_2/Middlewares/ST/AI/Npu/ll_aton/ll_aton_osal_freertos.h:29:2: warning: #warning Using default value `1` for macro `APP_HAS_PARALLEL_NETWORKS`. [-Wcpp]
+   29 | #warning Using default value `1` for macro `APP_HAS_PARALLEL_NETWORKS`.
+      |  ^~~~~~~

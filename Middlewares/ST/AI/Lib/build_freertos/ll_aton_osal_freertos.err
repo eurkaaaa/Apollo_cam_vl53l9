@@ -1,0 +1,4 @@
+In file included from D:/STM32/STM32CubeIDE/Apollo_2/Middlewares/ST/AI/Npu/ll_aton/ll_aton_osal_freertos.c:28:
+D:/STM32/STM32CubeIDE/Apollo_2/Middlewares/ST/AI/Npu/ll_aton/ll_aton_osal_freertos.h:29:2: warning: #warning Using default value `1` for macro `APP_HAS_PARALLEL_NETWORKS`. [-Wcpp]
+   29 | #warning Using default value `1` for macro `APP_HAS_PARALLEL_NETWORKS`.
+      |  ^~~~~~~

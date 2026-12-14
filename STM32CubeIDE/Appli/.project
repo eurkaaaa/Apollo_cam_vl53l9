@@ -226,6 +226,16 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/usart.c</locationURI>
 		</link>
 		<link>
+			<name>Application/User/Core/crazyflie_link.c</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/crazyflie_link.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/Core/manual_demo_task.c</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/manual_demo_task.c</locationURI>
+		</link>
+		<link>
 			<name>Application/User/Core/xspi.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/xspi.c</locationURI>
