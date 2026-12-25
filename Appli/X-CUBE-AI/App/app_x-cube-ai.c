@@ -71,6 +71,12 @@
 #define AI_MS(cyc, hz)      ((uint32_t)(((uint64_t)(cyc) * 1000ULL) / (uint64_t)(hz)))
 #define AI_MS_FRAC(cyc, hz) ((uint32_t)((((uint64_t)(cyc) * 1000000ULL) / (uint64_t)(hz)) % 1000ULL))
 
+/* CPU core clock (CPUCLK = IC1 = PLL1 div1) in Hz. DWT->CYCCNT counts at this
+ * rate, so AI_MS() must divide by this value — NOT by SYSCLK/HCLK which are
+ * independent (100 MHz / 50 MHz) on STM32N6. Fixed at 600 MHz under 0.81 V
+ * (no overdrive). */
+#define AI_CPU_CLK_HZ          (600000000U)
+
 /* Model geometry: ssd_mobilenet_v2_fpnlite_100_256, coco 2017 (80 classes + background) */
 #define AI_MODEL_INPUT_W         (256U)
 #define AI_MODEL_INPUT_H         (256U)
@@ -429,7 +435,7 @@ int AI_RunInference(uint8_t *frame, uint32_t *infer_ms)
   t1 = DWT->CYCCNT;
 
   if (infer_ms != NULL)
-    *infer_ms = AI_MS(t1 - t0, HAL_RCC_GetHCLKFreq());
+    *infer_ms = AI_MS(t1 - t0, AI_CPU_CLK_HZ);
 
   /* 3 - 后处理 */
   if (ret == LL_ATON_RT_DONE)

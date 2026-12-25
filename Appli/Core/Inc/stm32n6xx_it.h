@@ -67,6 +67,7 @@ void SPI5_IRQHandler(void);
 void XSPI1_IRQHandler(void);
 void XSPI2_IRQHandler(void);
 void CSI_IRQHandler(void);
+void UART7_IRQHandler(void);
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */

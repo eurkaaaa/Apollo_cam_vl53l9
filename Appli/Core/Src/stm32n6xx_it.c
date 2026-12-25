@@ -76,6 +76,7 @@ extern XSPI_HandleTypeDef hxspi2;
 extern TIM_HandleTypeDef htim1;
 extern DMA_HandleTypeDef hdma_uart7_tx;
 extern DMA_HandleTypeDef hdma_uart7_rx;
+extern UART_HandleTypeDef huart7;
 
 /* USER CODE BEGIN EV */
 
@@ -446,6 +447,25 @@ void GPDMA1_Channel1_IRQHandler(void)
   /* USER CODE BEGIN GPDMA1_Channel1_IRQn 1 */
 
   /* USER CODE END GPDMA1_Channel1_IRQn 1 */
+}
+
+/**
+  * @brief  UART7 全局中断（IDLE 检测）
+  * @note   ReceiveToIdle_DMA 收短帧填不满缓冲区，
+  *         必须靠 IDLE 中断触发 HAL_UARTEx_RxEventCallback。
+  *         注意：中断内禁止 printf/阻塞打印（ITM 输出耗时远超 576000 下的字符时间，
+  *         会拉长 HAL 已停掉 RX DMA 到重挂之间的空窗，导致后续字节丢失），
+  *         调试观测请用 crazyflie_link.c 里的 s_rx_evt_count / s_rx_snap 等变量。
+  */
+void UART7_IRQHandler(void)
+{
+  /* USER CODE BEGIN UART7_IRQn 0 */
+
+  /* USER CODE END UART7_IRQn 0 */
+  HAL_UART_IRQHandler(&huart7);
+  /* USER CODE BEGIN UART7_IRQn 1 */
+
+  /* USER CODE END UART7_IRQn 1 */
 }
 
 /* USER CODE END 1 */

@@ -67,7 +67,7 @@ void MX_UART5_Init(void)
   {
     Error_Handler();
   }
-  if (HAL_UARTEx_DisableFifoMode(&huart5) != HAL_OK)
+  if (HAL_UARTEx_EnableFifoMode(&huart5) != HAL_OK)
   {
     Error_Handler();
   }
@@ -88,7 +88,7 @@ void MX_UART7_Init(void)
 
   /* USER CODE END UART7_Init 1 */
   huart7.Instance = UART7;
-  huart7.Init.BaudRate = 115200;
+  huart7.Init.BaudRate = 576000;
   huart7.Init.WordLength = UART_WORDLENGTH_8B;
   huart7.Init.StopBits = UART_STOPBITS_1;
   huart7.Init.Parity = UART_PARITY_NONE;
@@ -110,11 +110,13 @@ void MX_UART7_Init(void)
   {
     Error_Handler();
   }
-  if (HAL_UARTEx_DisableFifoMode(&huart7) != HAL_OK)
+  if (HAL_UARTEx_EnableFifoMode(&huart7) != HAL_OK)
   {
     Error_Handler();
   }
   /* USER CODE BEGIN UART7_Init 2 */
+  /* 启用 UART7 DMA 模式（TX=GPDMA1 Channel0 / RX=GPDMA1 Channel1）。
+   * MX_UART7_DMA_Init 内部已使能 GPDMA1 时钟、通道 NVIC 以及 UART7 NVIC。 */
   MX_UART7_DMA_Init();
   /* USER CODE END UART7_Init 2 */
 
@@ -152,6 +154,14 @@ void MX_UART7_DMA_Init(void)
     Error_Handler();
   }
   __HAL_LINKDMA(&huart7, hdmatx, hdma_uart7_tx);
+  /* 通道级安全/特权属性：工程 -mcmse（安全态），不配置 SECCFGR/PRIVCFGR 会
+   * 因默认隔离属性阻断 DMA 对 SRAM/外设的访问，导致数据搬不动（IDLE 时计数器
+   * 不减，回调 size=0）。通道 + 源 + 目的三者都要设 secure。 */
+  if (HAL_DMA_ConfigChannelAttributes(&hdma_uart7_tx,
+      DMA_CHANNEL_SEC | DMA_CHANNEL_PRIV | DMA_CHANNEL_SRC_SEC | DMA_CHANNEL_DEST_SEC) != HAL_OK)
+  {
+    Error_Handler();
+  }
 
   /* ---- RX 通道 ---- */
   hdma_uart7_rx.Instance                     = GPDMA1_Channel1;
@@ -173,12 +183,23 @@ void MX_UART7_DMA_Init(void)
     Error_Handler();
   }
   __HAL_LINKDMA(&huart7, hdmarx, hdma_uart7_rx);
+  /* 通道级安全/特权属性（同 TX，见上方注释） */
+  if (HAL_DMA_ConfigChannelAttributes(&hdma_uart7_rx,
+      DMA_CHANNEL_SEC | DMA_CHANNEL_PRIV | DMA_CHANNEL_SRC_SEC | DMA_CHANNEL_DEST_SEC) != HAL_OK)
+  {
+    Error_Handler();
+  }
 
   /* NVIC 使能 GPDMA1 Channel0/1 中断（TX 完成 / RX IDLE 需要） */
   HAL_NVIC_SetPriority(GPDMA1_Channel0_IRQn, 5, 0);
   HAL_NVIC_EnableIRQ(GPDMA1_Channel0_IRQn);
   HAL_NVIC_SetPriority(GPDMA1_Channel1_IRQn, 5, 0);
   HAL_NVIC_EnableIRQ(GPDMA1_Channel1_IRQn);
+
+  /* UART7 IDLE 中断：ReceiveToIdle_DMA 收短帧（如 FF 00）依赖它触发
+   * HAL_UARTEx_RxEventCallback，缺失则 RX 回调永远不进。 */
+  HAL_NVIC_SetPriority(UART7_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(UART7_IRQn);
 }
 /* USER CODE END 1 */
 

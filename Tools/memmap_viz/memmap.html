@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apollo2 内存占用可视化</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --card: #f7f8fa;
+    --fg: #1a1d21;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --blue: #2563eb;
+    --teal: #0d9488;
+    --coral: #e11d48;
+    --purple: #7c3aed;
+    --amber: #d97706;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #1a1d23;
+      --fg: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #2a2e35;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    padding: 24px;
+  }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 24px 0 12px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    margin-bottom: 20px;
+  }
+  .toolbar input[type=file] { display: none; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border: 0.5px solid var(--border);
+    border-radius: 8px; background: var(--card); color: var(--fg);
+    cursor: pointer; font-size: 13px;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .hint { color: var(--muted); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .pool-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .pool-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .pool-name { font-weight: 600; font-size: 14px; }
+  .pool-addr { font-size: 12px; color: var(--muted); font-family: "SF Mono", Consolas, monospace; }
+  .pool-pct { font-weight: 600; font-size: 18px; }
+  .pool-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .bar { height: 10px; border-radius: 5px; background: var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 5px; transition: width .3s; }
+  .pool-nums { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0; font-size: 12px; color: var(--muted); }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .metric { background: var(--card); border-radius: 10px; padding: 14px; }
+  .metric .lbl { font-size: 12px; color: var(--muted); }
+  .metric .val { font-size: 22px; font-weight: 600; }
+  .chart-wrap { position: relative; width: 100%; height: 320px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 0.5px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  td.mono { font-family: "SF Mono", Consolas, monospace; font-size: 12px; }
+  .tab { display: inline-flex; gap: 4px; margin-bottom: 16px; }
+  .tab-btn { padding: 6px 14px; border-radius: 8px; border: 0.5px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; }
+  .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h2 class="sr-only" style="position:absolute;left:-9999px">Apollo2 内存占用可视化工具，展示链接分区与 AI 内存池的实际使用情况</h2>
+
+<h1>Apollo2 内存占用可视化</h1>
+<p class="sub">基于链接分区(ROM/RAM/EXTRAM/HYPERRAM)与 AI 内存池(memoryPool)的实际占用分析</p>
+
+<div class="toolbar">
+  <label class="btn">加载解析结果 JSON<input type="file" id="jsonFile" accept=".json"></label>
+  <label class="btn">加载 ELF<input type="file" id="elfFile" accept=".elf,.out"></label>
+  <label class="btn">加载 .map<input type="file" id="mapFile" accept=".map"></label>
+  <label class="btn">加载 .raw<input type="file" id="rawFile" accept=".raw" multiple></label>
+  <span class="hint" id="statusHint">当前显示内置示例数据(可加载新文件覆盖)</span>
+</div>
+
+<div class="summary" id="summary"></div>
+
+<div class="tab">
+  <button class="tab-btn active" onclick="switchTab('regions')">链接分区</button>
+  <button class="tab-btn" onclick="switchTab('pools')">AI 内存池</button>
+</div>
+
+<div id="regionsView">
+  <div class="legend" id="regionsLegend"></div>
+  <div class="grid" id="regionsGrid"></div>
+  <div class="chart-wrap"><canvas id="regionsChart" role="img" aria-label="链接分区的内存占用柱状图">内存占用图</canvas></div>
+</div>
+
+<div id="poolsView" class="hidden">
+  <div class="grid" id="poolsGrid"></div>
+  <div class="chart-wrap"><canvas id="poolsChart" role="img" aria-label="AI内存池的占用饼图">内存池饼图</canvas></div>
+</div>
+
+<h2>Section 明细</h2>
+<div style="overflow-x:auto;">
+  <table id="sectionTable"></table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const fmtB = (n) => {
+  if (n >= 1024*1024) return (n/1024/1024).toFixed(2) + ' MB';
+  if (n >= 1024) return (n/1024).toFixed(1) + ' KB';
+  return n + ' B';
+};
+const readColor = (name) => {
+  const p = document.createElement('span');
+  p.style.color = 'var(' + name + ')';
+  p.style.display = 'none';
+  document.body.appendChild(p);
+  const v = getComputedStyle(p).color;
+  p.remove();
+  return v;
+};
+
+let DATA = null;
+
+const COLORS = ['#2563eb','#0d9488','#e11d48','#7c3aed','#d97706','#16a34a','#dc2626','#0891b2','#6b7280'];
+const colorFor = (i) => COLORS[i % COLORS.length];
+
+function loadJSON(text) {
+  try {
+    const d = JSON.parse(text);
+    if (d.regions || d.pools) {
+      DATA = d;
+      render();
+      document.getElementById('statusHint').textContent = '已加载: ' + (d.elf || 'JSON 数据');
+      return true;
+    }
+  } catch(e) {}
+  return false;
+}
+
+function render() {
+  if (!DATA) return;
+  renderRegions();
+  renderPools();
+  renderSummary();
+  renderSectionTable();
+  paintCharts();
+}
+
+function renderSummary() {
+  const r = DATA.regions || [];
+  const used = r.reduce((a,x)=>a+(x.used||0),0);
+  const total = r.reduce((a,x)=>a+(x.size||0),0);
+  const pools = DATA.pools || [];
+  const aiUsed = pools.reduce((a,x)=>a+(x.used_bytes||0),0);
+  document.getElementById('summary').innerHTML = `
+    <div class="metric"><div class="lbl">链接分区已用</div><div class="val">${fmtB(used)}</div></div>
+    <div class="metric"><div class="lbl">链接分区总量</div><div class="val">${fmtB(total)}</div></div>
+    <div class="metric"><div class="lbl">AI 内存池规划用量</div><div class="val">${fmtB(aiUsed)}</div></div>
+    <div class="metric"><div class="lbl">内存池数量</div><div class="val">${pools.length}</div></div>
+  `;
+}
+
+function renderRegions() {
+  const r = DATA.regions || [];
+  const grid = document.getElementById('regionsGrid');
+  const legend = document.getElementById('regionsLegend');
+  grid.innerHTML = '';
+  legend.innerHTML = '';
+  r.forEach((rg, i) => {
+    const pct = rg.size > 0 ? (rg.used / rg.size * 100) : 0;
+    const c = colorFor(i);
+    legend.innerHTML += `<span><span class="sw" style="background:${c}"></span>${rg.name}</span>`;
+    grid.innerHTML += `
+      <div class="pool-card">
+        <div class="pool-head">
+          <span class="pool-name">${rg.name}</span>
+          <span class="pool-addr">0x${rg.start.toString(16).padStart(8,'0')}</span>
+        </div>
+        <div class="pool-desc">${rg.desc || ''}</div>
+        <div class="pool-head"><span class="pool-pct" style="color:${c}">${pct.toFixed(1)}%</span><span class="pool-addr">${fmtB(rg.used)} / ${fmtB(rg.size)}</span></div>
+        <div class="bar"><div class="bar-fill" style="width:${Math.min(pct,100)}%;background:${c}"></div></div>
+        <div class="pool-nums"><span>已用 ${fmtB(rg.used)}</span><span>剩余 ${fmtB(rg.size-rg.used)}</span></div>
+      </div>`;
+  });
+}
+
+function renderPools() {
+  const pools = DATA.pools || [];
+  const grid = document.getElementById('poolsGrid');
+  grid.innerHTML = '';
+  pools.forEach((p, i) => {
+    const sizeBytes = p.size_kb * 1024;
+    const used = p.used_bytes || 0;
+    const pct = sizeBytes > 0 ? (used / sizeBytes * 100) : 0;
+    const c = colorFor(i);
+    grid.innerHTML += `
+      <div class="pool-card">
+        <div class="pool-head">
+          <span class="pool-name">${p.name}</span>
+          <span class="pool-addr">0x${p.start.toString(16).padStart(8,'0')}</span>
+        </div>
+        <div class="pool-desc">${p.size_kb} KB · 规划用量 ${fmtB(used)}</div>
+        <div class="pool-head"><span class="pool-pct" style="color:${c}">${pct.toFixed(1)}%</span><span class="pool-addr">${fmtB(used)} / ${fmtB(sizeBytes)}</span></div>
+        <div class="bar"><div class="bar-fill" style="width:${Math.min(pct,100)}%;background:${c}"></div></div>
+        <div class="pool-nums"><span>已用 ${fmtB(used)}</span><span>剩余 ${fmtB(Math.max(sizeBytes-used,0))}</span></div>
+      </div>`;
+  });
+}
+
+function renderSectionTable() {
+  const r = DATA.regions || [];
+  let rows = [];
+  r.forEach(rg => {
+    (rg.sections || []).forEach(s => {
+      rows.push({ region: rg.name, name: s.name, addr: s.addr, size: s.size });
+    });
+  });
+  rows.sort((a,b) => b.size - a.size);
+  const tb = document.getElementById('sectionTable');
+  tb.innerHTML = `<tr><th>分区</th><th>Section</th><th>地址</th><th>大小</th></tr>` +
+    rows.map(s => `<tr>
+      <td>${s.region}</td>
+      <td class="mono">${s.name}</td>
+      <td class="mono">0x${s.addr.toString(16).padStart(8,'0')}</td>
+      <td class="mono">${fmtB(s.size)}</td>
+    </tr>`).join('');
+}
+
+let regionsChart = null, poolsChart = null;
+function paintCharts() {
+  const r = DATA.regions || [];
+  const pools = DATA.pools || [];
+
+  const regionLabels = r.map(x=>x.name);
+  const regionUsed = r.map(x=>x.used||0);
+
+  if (regionsChart) regionsChart.destroy();
+  regionsChart = new Chart(document.getElementById('regionsChart'), {
+    type: 'bar',
+    data: { labels: regionLabels, datasets: [{
+      label: '已用', data: regionUsed,
+      backgroundColor: regionLabels.map((_,i)=>colorFor(i)),
+      borderRadius: 4
+    }]},
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: (c)=>' '+fmtB(c.parsed.y) } } },
+      scales: {
+        y: { ticks: { color: readColor('--muted'), callback: v=>fmtB(v) }, grid: { color: readColor('--border') } },
+        x: { ticks: { color: readColor('--muted') }, grid: { display: false } }
+      }
+    }
+  });
+
+  const poolLabels = pools.map(x=>x.name);
+  const poolUsed = pools.map(x=>x.used_bytes||0);
+  const poolSize = pools.map(x=>x.size_kb*1024);
+
+  if (poolsChart) poolsChart.destroy();
+  poolsChart = new Chart(document.getElementById('poolsChart'), {
+    type: 'doughnut',
+    data: { labels: poolLabels, datasets: [{
+      data: poolUsed, backgroundColor: poolLabels.map((_,i)=>colorFor(i)), borderWidth: 1
+    }]},
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'right', labels: { color: readColor('--muted') } },
+        tooltip: { callbacks: { label: (c)=>` ${c.label}: ${fmtB(c.parsed)}` } } }
+    }
+  });
+
+  window.addEventListener('widget:themechange', paintCharts);
+}
+
+function switchTab(t) {
+  document.getElementById('regionsView').classList.toggle('hidden', t!=='regions');
+  document.getElementById('poolsView').classList.toggle('hidden', t!=='pools');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.textContent.includes(t==='regions'?'链接':'AI')));
+}
+
+document.getElementById('jsonFile').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  f.text().then(t=>{ if(!loadJSON(t)) alert('无效的 JSON 文件'); });
+});
+document.getElementById('elfFile').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  document.getElementById('statusHint').textContent = 'ELF 需要 Python 解析脚本处理, 已记录: ' + f.name;
+});
+document.getElementById('mapFile').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  document.getElementById('statusHint').textContent = '.map 需要 Python 解析脚本处理, 已记录: ' + f.name;
+});
+document.getElementById('rawFile').addEventListener('change', e=>{
+  const fs = e.target.files; if(!fs.length) return;
+  document.getElementById('statusHint').textContent = '.raw 需要 Python 解析脚本处理, 已记录 ' + fs.length + ' 个文件';
+});
+
+// 加载内置示例数据(与解析脚本输出同构)
+const BUILTIN = {
+  regions: [
+    { name:"ROM", desc:"内部 Flash(代码+rodata)", start:0x34000400, size:0x7fc00, used:418900, sections:[
+      {name:".text",addr:0x34000750,size:211336},{name:".rodata",addr:0x340340d8,size:206672},{name:".isr_vector",addr:0x34000400,size:844}]},
+    { name:"RAM", desc:"内部 SRAM(data+bss)", start:0x34080000, size:0x180000, used:126656, sections:[
+      {name:".bss",addr:0x340803a8,size:107184},{name:"._user_heap_stack",addr:0x3409a658,size:18432},{name:".data",addr:0x34080020,size:904}]},
+    { name:"EXTRAM", desc:"octoFlash 权重", start:0x71000000, size:0x3000000, used:4417569, sections:[
+      {name:".ai_weights",addr:0x71000000,size:3289592}]},
+    { name:"HYPERRAM", desc:"hyperRAM 激活值(运行时)", start:0x90000000, size:0x4000000, used:4419360, sections:[]}
+  ],
+  pools: [
+    { id:0, name:"flexMEM", start:0x34000000, size_kb:0, used_bytes:0 },
+    { id:1, name:"cpuRAM1", start:0x34064000, size_kb:0, used_bytes:0 },
+    { id:2, name:"cpuRAM2", start:0x34100000, size_kb:1024, used_bytes:589824 },
+    { id:3, name:"npuRAM3", start:0x34200000, size_kb:448, used_bytes:458752 },
+    { id:4, name:"npuRAM4", start:0x34270000, size_kb:448, used_bytes:458752 },
+    { id:5, name:"npuRAM5", start:0x342e0000, size_kb:448, used_bytes:458048 },
+    { id:6, name:"npuRAM6", start:0x34350000, size_kb:448, used_bytes:0 },
+    { id:7, name:"hyperRAM", start:0x90000000, size_kb:8192, used_bytes:4419360 },
+    { id:8, name:"octoFlash", start:0x71000000, size_kb:65536, used_bytes:4417569 }
+  ]
+};
+DATA = BUILTIN;
+render();
+</script>
+</body>
+</html>

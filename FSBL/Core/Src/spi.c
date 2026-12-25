@@ -85,7 +85,7 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle)
     PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_SPI5;
     PeriphClkInitStruct.Spi5ClockSelection = RCC_SPI5CLKSOURCE_IC9;
     PeriphClkInitStruct.ICSelection[RCC_IC9].ClockSelection = RCC_ICCLKSOURCE_PLL2;
-    PeriphClkInitStruct.ICSelection[RCC_IC9].ClockDivider = 6;
+    PeriphClkInitStruct.ICSelection[RCC_IC9].ClockDivider = 8;
     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
     {
       Error_Handler();

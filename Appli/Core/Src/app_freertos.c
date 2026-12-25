@@ -354,9 +354,9 @@ void MX_FREERTOS_Init(void) {
    * 之后，但其优先级高于 camera/process，调度器一启动就会最先执行 NPU OSAL 初始化，
    * 确保后续推理任务（ProcessTask -> AI_RunInference）在 OSAL 就绪后才跑。 */
   aiInitTaskHandle  = osThreadNew(AIInitTask,   NULL, &aiInitTask_attributes);
-  cameraTaskHandle  = osThreadNew(CameraTask,  NULL, &cameraTask_attributes);
-  processTaskHandle = osThreadNew(ProcessTask, NULL, &processTask_attributes);
-  // manualDemoTaskHandle = osThreadNew(ManualDemoTask, NULL, &manualDemoTask_attributes);
+  // cameraTaskHandle  = osThreadNew(CameraTask,  NULL, &cameraTask_attributes);
+  // processTaskHandle = osThreadNew(ProcessTask, NULL, &processTask_attributes);
+  manualDemoTaskHandle = osThreadNew(ManualDemoTask, NULL, &manualDemoTask_attributes);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
