@@ -27,8 +27,11 @@
 #include "semphr.h"
 #include "cmw_camera.h"
 #include "dcmipp.h"
+#include "main.h"
 #include "app_x-cube-ai.h"
 #include "network.h"
+#include "app_log.h"
+#include "app_jpeg.h"
 /* USER CODE END Includes */
 
 /* USER CODE BEGIN PrivateIncludes */
@@ -189,10 +192,15 @@ void NotifyVsync(DCMIPP_HandleTypeDef *hdcmipp)
   if (xQueueReceiveFromISR(freeQueue, &new_it, &xWoken) != pdTRUE) {
     /* 无空闲槽：不换址、不冻结（本帧被覆盖丢弃，DMA 继续写 cur_write_idx） */
     done_valid = 0u;
-    /* 采集完成但无空闲槽：打印覆盖情况（DMA 覆盖同一槽，本帧丢弃） */
-    printf("[CAP] seq=%lu -> slot=%u @ 0x%08lX (OVERRUN: no free slot)\r\n",
-           (unsigned long)global_seq, (unsigned)cur_write_idx,
-           (unsigned long)(uint32_t)slot_pool[cur_write_idx]);
+    /* 覆盖统计只打印第一次，避免每帧刷屏 */
+//    static uint32_t overrun_logged = 0u;
+//    if (overrun_logged == 0u) {
+//      overrun_logged = 1u;
+//      printf("[CAP] overrun: no free slot, first at seq=%lu (further silent)\r\n",
+//             (unsigned long)global_seq);
+//    }
+    printf("[CAP] overrun: no free slot, first at seq=%lu (further silent)\r\n",
+           (unsigned long)global_seq);
   } else {
     /* 上一帧已写满，冻结供 FRAME 中断入队 */
     done_slot = cur_write_idx;
@@ -204,8 +212,15 @@ void NotifyVsync(DCMIPP_HandleTypeDef *hdcmipp)
     /* 换址：单 buffer 模式写 P1PPM0AR1，硬件下一帧写入新槽 */
     WRITE_REG(hdcmipp->Instance->P1PPM0AR1, (uint32_t)slot_pool[new_it.slot]);
     cur_write_idx = new_it.slot;
-    /* 采集换址成功：打印本次换到的槽号，确认每帧都落在独立槽上 */
-    printf("[CAP] seq=%lu -> slot=%u @ 0x%08lX\r\n",
+    /* 仅第一次打印换址结果，确认采集链路工作后静默 */
+//    static uint32_t capture_logged = 0u;
+//    if (capture_logged == 0u) {
+//      capture_logged = 1u;
+//      printf("[CAP] first frame seq=%lu -> slot=%u @ 0x%08lX\r\n",
+//             (unsigned long)new_it.seq, (unsigned)new_it.slot,
+//             (unsigned long)(uint32_t)slot_pool[new_it.slot]);
+//    }
+    printf("[CAP] first frame seq=%lu -> slot=%u @ 0x%08lX\r\n",
            (unsigned long)new_it.seq, (unsigned)new_it.slot,
            (unsigned long)(uint32_t)slot_pool[new_it.slot]);
   }
@@ -250,6 +265,7 @@ void CameraTask(void *argument)
 
   if (CMW_CAMERA_Start(DCMIPP_PIPE1, slot_pool[in1.slot], DCMIPP_MODE_CONTINUOUS) != CMW_ERROR_NONE) {
     printf("[Camera] Start failed\r\n");
+    osDelay(10);
   }
   printf("[Camera] Started (slot %u @ 0x%08lX)\r\n",
          (unsigned)in1.slot, (unsigned long)(uint32_t)slot_pool[in1.slot]);
@@ -265,6 +281,8 @@ void CameraTask(void *argument)
 void ProcessTask(void *argument)
 {
   frame_item_t it;
+  uint32_t frames = 0u;
+  bool prev_has = false;
 
   for (;;) {
     if (xQueueReceive(readyQueue, &it, portMAX_DELAY) != pdTRUE)
@@ -273,27 +291,43 @@ void ProcessTask(void *argument)
     uint8_t *src = slot_pool[it.slot];
     uint32_t infer_ms = 0u;
 
-    /* 打印推理输入地址（src 才是槽图像缓冲地址，供 core dump 抓图像） */
-    printf("[IN] seq=%lu src=0x%08lX slot=%u in_size=%u B\r\n",
-           (unsigned long)it.seq, (unsigned long)(uint32_t)src,
-           (unsigned)it.slot, (unsigned)FRAME_BYTES);
+#if APP_JPEG_PROBE_ENABLE
+    /* 一次性探测：第一帧走一遍硬件 JPEG 灰度编码到内部 SRAM，打印压缩后大小，
+     * 用于回放/存储容量规划。结果同时留在 g_jpeg_probe_* 供调试器查看。 */
+    (void)app_jpeg_probe_frame(src, it.seq);
+#endif
 
     /* crop + NPU 推理 + 后处理 */
-    AI_RunInference(src, &infer_ms);
+    int rc = AI_RunInference(src, &infer_ms);
+    frames++;
 
-    /* 打印推理时间 */
-    printf("[INFER] seq=%lu infer=%lu ms\r\n",
-           (unsigned long)it.seq, (unsigned long)infer_ms);
+    od_pp_outBuffer_t best;
+    uint32_t det_ts = 0u;
+    bool has = (rc == 0) && AI_GetBestDetection(&best, &det_ts, 0.5f);
+    uint32_t ndet = AI_GetDetectionCount();
+
+    /* 日志节流：前 5 帧 + 每 10 帧 + 检测有无切换时，避免刷屏拖慢帧率 */
+    if ((frames <= 5u) || ((frames % 10u) == 0u) || (has != prev_has)) {
+      if (has) {
+        printf("[INFER] #%lu seq=%lu infer=%lums det=%lu best=cls%ld conf=%d cx=%d w=%d\r\n",
+               (unsigned long)frames, (unsigned long)it.seq,
+               (unsigned long)infer_ms, (unsigned long)ndet,
+               (long)best.class_index, (int)(best.conf * 100.0f),
+               (int)(best.x_center * 100.0f), (int)(best.width * 100.0f));
+      } else {
+        printf("[INFER] #%lu seq=%lu infer=%lums det=%lu\r\n",
+               (unsigned long)frames, (unsigned long)it.seq,
+               (unsigned long)infer_ms, (unsigned long)ndet);
+      }
+    }
+    prev_has = has;
 
     /* 槽归还空闲队列（非阻塞：若满说明 readyQueue 已空、采集未及时取走，直接丢弃防死锁） */
     frame_item_t back = { .slot = it.slot, .seq = it.seq };
     if (xQueueSend(freeQueue, &back, 0) != pdTRUE) {
       printf("[FREE] full, drop slot=%u seq=%lu\r\n",
              (unsigned)it.slot, (unsigned long)it.seq);
-    } else {
-      /* 槽成功归还空闲队列：打印归还动作，直观确认“垃圾回收”是否生效 */
-      printf("[RECYCLE] slot=%u seq=%lu back-to-free\r\n",
-             (unsigned)it.slot, (unsigned long)it.seq);
+      osDelay(10);
     }
   }
 }
@@ -354,9 +388,11 @@ void MX_FREERTOS_Init(void) {
    * 之后，但其优先级高于 camera/process，调度器一启动就会最先执行 NPU OSAL 初始化，
    * 确保后续推理任务（ProcessTask -> AI_RunInference）在 OSAL 就绪后才跑。 */
   aiInitTaskHandle  = osThreadNew(AIInitTask,   NULL, &aiInitTask_attributes);
-  // cameraTaskHandle  = osThreadNew(CameraTask,  NULL, &cameraTask_attributes);
-  // processTaskHandle = osThreadNew(ProcessTask, NULL, &processTask_attributes);
-  manualDemoTaskHandle = osThreadNew(ManualDemoTask, NULL, &manualDemoTask_attributes);
+  /* 视觉链路：CameraTask 启动 DCMIPP 采集，ProcessTask 做 SSD 推理 + 后处理
+   * （推理结果经 AI_GetBestDetection 供反应式避障规划器读取）。 */
+  cameraTaskHandle  = osThreadNew(CameraTask,  NULL, &cameraTask_attributes);
+  processTaskHandle = osThreadNew(ProcessTask, NULL, &processTask_attributes);
+//  manualDemoTaskHandle = osThreadNew(ManualDemoTask, NULL, &manualDemoTask_attributes);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */

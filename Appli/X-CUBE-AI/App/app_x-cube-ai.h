@@ -23,8 +23,10 @@ extern "C" {
   ******************************************************************************
   */
 /* Includes ------------------------------------------------------------------*/
+#include <stdbool.h>
 #include "npu_cache.h"
 #include "ll_aton_runtime.h"
+#include "od_pp_output_if.h"
 
 void MX_X_CUBE_AI_Init(void);
 void MX_X_CUBE_AI_Process(void);
@@ -39,6 +41,20 @@ void MX_X_CUBE_AI_OSAL_Init(void);
  * infer_ms : 输出 NPU 推理耗时(ms)。传 NULL 则不输出。
  * 返回 0 成功，负值失败。 */
 int AI_RunInference(uint8_t *frame, uint32_t *infer_ms);
+
+/* 读取最近一帧推理结果中置信度最高的检测（论文 Algorithm 1）。
+ * 对每个 conf 在 [conf_threshold, 1.0] 且宽高 > 0 的检测取 conf 最大者。
+ * out            : 输出检测（可为 NULL）
+ * timestamp_ms   : 输出该帧推理完成时刻 HAL_GetTick（可为 NULL）
+ * 返回 true 表示存在满足阈值的检测。 */
+bool AI_GetBestDetection(od_pp_outBuffer_t *out, uint32_t *timestamp_ms, float conf_threshold);
+
+/* 最近一帧推理的检测总数（NMS 后、截断到 SSD_MAX_BOXES）。 */
+uint32_t AI_GetDetectionCount(void);
+
+/* 最近一帧推理成功完成时刻 HAL_GetTick（无完成帧时为 0）。
+ * 规划器用于判断视觉链路是否停滞（单帧推理约 3s）。 */
+uint32_t AI_GetLastFrameTick(void);
 
 /* 模型输入 buffer 地址（256x256x3 int8），供打印/core dump 使用 */
 extern uint8_t *buffer_in;

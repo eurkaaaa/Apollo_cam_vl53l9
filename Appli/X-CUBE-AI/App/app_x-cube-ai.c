@@ -55,6 +55,7 @@
 #include "ll_aton_NN_interface.h"
 #include "od_pp_output_if.h"
 #include "od_ssd_st_pp_if.h"
+#include "app_log.h"
 
 /* Number of inference iterations before leaving MX_X_CUBE_AI_Process().
  * Set to 0 to loop forever (template behaviour - blocks osKernelStart). */
@@ -342,6 +343,13 @@ static int acquire_and_process_data(uint8_t *frame)
 /* Max number of detections to print. SWV/ITM is slow: printing thousands of
  * lines both floods the console and blocks the inference loop. */
 #define SSD_PRINT_LIMIT        (16)
+/* 每帧检测明细打印开关：默认 0，日志由 ProcessTask 按节流统一打印，
+ * 避免在推理热路径里 printf 拖慢帧率。调试检测框时可改为 1。 */
+#define AI_VERBOSE_PRINT       (0)
+
+/* 最近一帧推理结果（供避障规划器读取，见 AI_GetBestDetection） */
+static volatile uint32_t s_det_count = 0u;
+static volatile uint32_t s_det_tick  = 0u;
 
 static int post_process(void)
 {
@@ -377,6 +385,12 @@ static int post_process(void)
   /* Copy the clamped results into the fixed-size array the caller inspects. */
   for (int32_t i = 0; i < nb; ++i) detections[i] = pp_out.pOutBuff[i];
 
+  /* 发布给避障规划器（写完全部行之后再更新计数/时间戳） */
+  s_det_count = (uint32_t)nb;
+  s_det_tick  = HAL_GetTick();
+
+#if AI_VERBOSE_PRINT
+  (void)coco_labels;
   printf("%ld detection(s)\r\n", (long)nb);
   const int32_t nshow = (nb < SSD_PRINT_LIMIT) ? nb : SSD_PRINT_LIMIT;
   for (int32_t i = 0; i < nshow; i++) {
@@ -400,6 +414,9 @@ static int post_process(void)
            (double)detections[i].x_center, (double)detections[i].y_center,
            (double)detections[i].width, (double)detections[i].height);
   }
+#else
+  (void)coco_labels;
+#endif
   return 0;
 }
 
@@ -442,6 +459,53 @@ int AI_RunInference(uint8_t *frame, uint32_t *infer_ms)
     return post_process();
 
   return -1;
+}
+
+uint32_t AI_GetDetectionCount(void)
+{
+  uint32_t n = s_det_count;
+  return (n > SSD_MAX_BOXES) ? SSD_MAX_BOXES : n;
+}
+
+uint32_t AI_GetLastFrameTick(void)
+{
+  /* 最近一帧推理成功（post_process 完成）的时刻；0 = 尚未完成任何一帧 */
+  return s_det_tick;
+}
+
+bool AI_GetBestDetection(od_pp_outBuffer_t *out, uint32_t *timestamp_ms, float conf_threshold)
+{
+  uint32_t n = s_det_count;
+  if (n > SSD_MAX_BOXES) {
+    n = SSD_MAX_BOXES;
+  }
+
+  bool found = false;
+  od_pp_outBuffer_t best;
+  for (uint32_t i = 0u; i < n; i++) {
+    od_pp_outBuffer_t d = detections[i];
+    /* 与论文 Algorithm 1 一致：置信度须在 [threshold, 1]，写坏的值直接丢弃 */
+    if (!(d.conf >= conf_threshold && d.conf <= 1.0f)) {
+      continue;
+    }
+    if (!(d.width > 0.0f) || !(d.height > 0.0f)) {
+      continue;
+    }
+    if (!found || (d.conf > best.conf)) {
+      best = d;
+      found = true;
+    }
+  }
+
+  if (found) {
+    if (out != NULL) {
+      *out = best;
+    }
+    if (timestamp_ms != NULL) {
+      *timestamp_ms = s_det_tick;
+    }
+  }
+  return found;
 }
 
 /* USER CODE END 4 */

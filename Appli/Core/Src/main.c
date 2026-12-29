@@ -47,6 +47,7 @@
 #include "network_config.h"
 #include "app_hyperram.h"
 #include <stdio.h>
+#include "app_log.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/

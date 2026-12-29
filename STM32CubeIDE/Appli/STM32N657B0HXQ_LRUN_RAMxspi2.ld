@@ -242,7 +242,14 @@ SECTIONS
     . = . + _Min_Heap_Size;
     . = . + _Min_Stack_Size;
     . = ALIGN(8);
+    __ram_app_end = .;
   } >RAM
+
+  /* Guard: App RAM (.data/.bss/heap/stack, incl. the JPEG SRAM output buffer)
+   * must stay below the NPU cpuRAM2 activation pool at 0x34100000. The 1536K
+   * RAM region itself extends to 0x34200000, so without this assert the linker
+   * would happily place app data on top of NPU activations (0x34100000-0x34190000). */
+  ASSERT(__ram_app_end <= 0x34100000, "App RAM overflows into NPU cpuRAM2 pool at 0x34100000")
 
   /* Remove information from the compiler libraries */
   /DISCARD/ :

@@ -2,57 +2,64 @@
 /**
   ******************************************************************************
   * @file    manual_demo_task.c
-  * @brief   CPX 链路任务 + N6 外环闭环位置控制 + 方向验证序列 + 安全降落
+  * @brief   CPX 链路任务 + N6 外环闭环 + 视觉反应式避障（复现论文 Algorithm 2）
   *
-  * 外环结构（同前）：
-  *   1) CF 以 20Hz 回传 stateEstimate 位姿（x,y,z,vx,vy,vz,roll,pitch,yaw
-  *      + armed/canFly/flying），见 crazyflie_get_pose()；
-  *   2) N6 对目标 (x, y, z, yaw) 做 P/PD 外环，算出机体系速度；
-  *   3) 经 CPX-UART 以 Hover (ID=5) 每 100ms 下发给 CF（持续喂看门狗）。
-  *
-  * 坐标系（对齐 CF position_controller_pid.c）：
-  *   - stateEstimate：世界系，x 前、y 左、z 上（上电时朝向为 x 轴），
-  *     yaw 逆时针为正（deg）；
-  *   - hover vx/vy：机体系（velocity_body），x 前、y 左；
-  *   - hover yawrate：CF 的 legacyHoverDecoder 取了负号
-  *     （attitudeRate.yaw = -yawrate），所以下发时乘 s_yaw_sign（默认 -1）。
-  *
-  * 自动验证序列（控制使能 + Arm/canFly 后自动运行一次，约 15~20s）：
-  *   settle       悬停 (0,0,0.5m, yaw=0) 1s
-  *   1 FWD  +x    ( 0.30, 0.00)
-  *   2 LEFT +y    ( 0.30, 0.30)
-  *   3 BACK -x    ( 0.00, 0.30)
-  *   4 RIGHT -y   ( 0.00, 0.00)   ← 绕正方形回原点
-  *   5 YAW +90°                    ← 带方向自适应（符号反了自动翻转）
-  *   6 YAW  0°
-  *   7 LAND       z 0.50 -> 0 @ 0.20 m/s 斜坡，触地后停发
-  *   每步到位（位置容差 5cm / 偏航 6°）立即进入下一步，超时则打印并继续。
-  *
-  * 安全策略：
-  *   - 未收到控制使能（cfclient 下发）→ 不发任何飞行命令；
-  *   - 遥测超时（>300ms）/ 未解锁(armed=0) / 不可飞(canFly=0)
-  *     → 速度与偏航速度清零（原地悬停 / 等解锁）；
-  *   - 安全越界：|x|或|y| > 0.70m 或 z > 1.20m
-  *     → 目标锁定为当前位姿，零速度悬停，中止序列；
-  *   - 控制使能被撤销 → 5 帧零速度制动，中止序列。
-  ******************************************************************************
-  */
+ * 任务（MS_TAKEOFF -> MS_NAV -> MS_HOLD -> MS_LAND）：
+ *   1) 等待 cfclient 控制使能 + Arm/canFly + 遥测；先垂直起飞到 0.5m 并稳定 0.5s；
+ *   2) 反应式导航：目标点 (x=+5m, y=0, z=0.5m)——上电朝向为 +x 正前方；
+ *      依据 SSD 检测结果按论文 "AI and Vision based Autonomous Navigation of
+ *      Nano-Drones in Partially-Known Environments" Algorithm 2 计算
+ *        vd       纵向(机头前向)速度指令 [m/s]
+ *        yaw_rate 偏航角速度指令 [deg/s，逆时针为正]
+ *      经 CPX-UART Hover (ID=5) 每 100ms 下发给 CF（持续喂看门狗）。
+ *      规划器以 200ms 周期更新（论文 dt=0.2s）；
+ *      注意：本机单帧 SSD 推理约 3s（检测延迟≈3s），因此 vmax 已降到 0.15m/s
+ *      （一帧周期内最多前进约 45cm）、偏航角速度上限 30°/s，检测结果有效期
+ *      放宽到 4s；若视觉流超过 6s 无新帧则原地悬停等待（不盲飞）。
+ *   3) 到达目标 20cm 内 -> MS_HOLD：切回位置 P/PD 闭环定点悬停 1s；
+ *   4) MS_LAND：自动安全降落——以 0.20m/s 斜坡把高度指令从 0.5m 降到 0，
+ *      期间继续位置闭环保持 xy；z=0 后等 CF 报 flying=0 或高度 <3cm
+ *      （最长 8s 超时）即打印 landed 并停止下发 hover。
+ *
+ * 论文算法要素（参数宏见下）：
+ *   障碍物 = 图像中置信度最高且 >0.5 的检测（SSD MobileNetV2，归一化坐标；
+ *            任意 COCO 类别都算障碍，未检出目标不处理）；
+ *   BB 水平各膨胀 20px/320px=0.0625；膨胀后 BB 必须与图像中心竖线相交才触发；
+ *   collision_risk = clamp((w - 0.20)/(0.80 - 0.20), 0, 1)（按 BB 归一化宽）；
+ *   St_raw = (collision_risk - 1)^2，α=0.5 低通；
+ *   vrep_raw = ±kvel * WoI / 0.5（向障碍物占得少的一半图像转；WoI=该半平面内
+ *             障碍膨胀 BB 的宽度，归一化），β=0.5 低通；
+ *   vd = min(vmax, dist * St * (1 - |psi_r|/180°))；
+ *   psi_rep = atan2(vrep, vd)；
+ *   yaw_rate = clamp((psi_r*St + psi_rep)/dt, ±30°/s)。
+ *   注：论文公式写作 |psi_r/180 - 1|，对带符号 psi_r 不对称；此处按对称形式
+ *   1 - |psi_r|/180（psi_r=0 时系数 1，±180° 时 0）实现，见交付说明。
+ *
+ * 安全策略：
+ *   - 未使能/遥测超时/未 arm/不可飞：零速度（hold_z=0.5），不前进；
+ *   - 越界保护：x<-1m 或 x>6m 或 |y|>2m 或 z>1.2m -> MS_ABORT 就地悬停保持；
+ *   - 控制使能撤销：5 帧零速度制动并停止下发；
+ *   - 绕过障碍后重新指向目标（psi_r 项始终存在，St 恢复后前向速度回升）。
+ ******************************************************************************
+ */
 /* USER CODE END Header */
 
 /* Includes ------------------------------------------------------------------*/
 #include "cmsis_os2.h"
 #include "crazyflie_link.h"
+#include "app_x-cube-ai.h"
 #include "main.h"
 #include "usart.h"       /* huart7：轮询调试用 */
 #include <math.h>
 #include <stdio.h>
+#include "app_log.h"
 
 /* Private define ------------------------------------------------------------*/
 /* ---- 周期与超时 ---- */
-#define DEMO_SEND_PERIOD_MS    100u     /* 下发周期 10Hz（CF 看门狗 2s，遥测 20Hz） */
+#define DEMO_SEND_PERIOD_MS    100u     /* 控制/下发周期 10Hz（CF 看门狗 2s，遥测 20Hz） */
 #define DEMO_TELEM_TIMEOUT_MS  300u     /* 遥测超时阈值（ms） */
 
-/* ---- 外环参数 ---- */
+/* ---- 位置保持外环（起飞/到点悬停/安全中止用，已在验证序列中调好）---- */
 #define DEMO_POS_KP            1.0f     /* 位置 -> 速度 比例 [1/s] */
 #define DEMO_POS_KD            0.30f    /* 速度阻尼（抑制超调） */
 #define DEMO_VEL_MAX_MPS       0.25f    /* 水平速度限幅 [m/s] */
@@ -61,360 +68,336 @@
 #define DEMO_YAW_RATE_MAX_DPS  45.0f    /* 偏航角速度限幅 [deg/s] */
 #define DEMO_YAW_DEADBAND_DEG  2.0f     /* 偏航到位死区 [deg] */
 
-/* ---- 验证序列参数 ---- */
-#define SEQ_HOLD_ALT_M         0.50f    /* 悬停高度（绝对高度，CF 用 ToF 保持） */
-#define SEQ_STEP_M             0.30f    /* 每个方向平移距离 [m] */
-#define SEQ_POS_TOL_M          0.05f    /* 到位判定：位置容差 [m] */
-#define SEQ_YAW_TOL_DEG        6.0f     /* 到位判定：偏航容差 [deg] */
-#define SEQ_MOVE_TIMEOUT_MS    3000u    /* 单段平移最长耗时 */
-#define SEQ_YAW_STEP_DEG       90.0f    /* 验证旋转角度（逆时针为正） */
-#define SEQ_YAW_TIMEOUT_MS     4000u    /* 旋转段最长耗时 */
-#define SEQ_SETTLE_MS          1000u    /* 开始前稳定等待 */
-#define SEQ_LAND_RATE_MPS      0.20f    /* 降落斜坡下降速率 [m/s] */
-#define SEQ_LAND_TIMEOUT_MS    8000u    /* 触地等待超时 */
-#define SEQ_SAFE_XY_M          0.70f    /* 安全边界：水平越界 [m] */
-#define SEQ_SAFE_Z_MAX_M       1.20f    /* 安全边界：高度越界 [m] */
+/* ---- 飞行任务 ---- */
+#define NAV_TARGET_X_M         3.0f     /* 目标点：起飞点正前方 5m（世界系，上电朝向为 +x） */
+#define NAV_TARGET_Y_M         0.0f
+#define NAV_ALT_M              0.50f    /* 绝对高度（CF 用 ToF 保持） */
+#define NAV_REACH_R_M          0.20f    /* 到达判定半径 [m] */
+#define NAV_TAKEOFF_Z_TOL_M    0.08f    /* 起飞到位：高度容差 */
+#define NAV_TAKEOFF_XY_TOL_M   0.15f    /* 起飞到位：水平容差 */
+#define NAV_TAKEOFF_SETTLE_MS  500u     /* 到位后稳定持续时间 */
+#define NAV_HOLD_SETTLE_MS     1000u    /* 到点后悬停稳定时间，随后自动降落 */
+#define NAV_LAND_RATE_MPS      0.20f    /* 自动降落斜坡速度 [m/s] */
+#define NAV_LAND_TOUCH_Z_M     0.03f    /* 判定已落地的估计高度 [m] */
+#define NAV_LAND_TOUCH_TIMEOUT_MS 8000u /* z 指令到 0 后等待落地的超时 */
+#define NAV_SAFE_X_MIN_M       (-1.0f)  /* 安全边界 */
+#define NAV_SAFE_X_MAX_M       (NAV_TARGET_X_M + 1.0f)
+#define NAV_SAFE_Y_MAX_M       2.0f
+#define NAV_SAFE_Z_MAX_M       1.20f
+#define NAV_LOG_PERIOD_MS      1000u    /* 导航状态日志周期（节流） */
 
-#define DEMO_RAD_PER_DEG       0.017453292519943295f
+/* ---- 反应式规划器（论文参数，见文件头注释）---- */
+#define RP_KVEL                1.5f     /* 斥力强度（论文实验最优 kvel=1.5） */
+#define RP_ALPHA               0.5f     /* 安全因子低通系数（论文 α=0.5） */
+#define RP_BETA                0.5f     /* 斥力速度低通系数（论文 β=0.5） */
+#define RP_DT_S                0.2f     /* 论文 dt=0.2s（命令更新周期） */
+#define RP_VMAX_MPS            0.15f    /* 最大前向速度：论文 1.0m/s；本机单帧推理约 3s，
+                                         * 取 0.15m/s（一帧周期约前进 45cm） */
+#define RP_YAW_RATE_MAX_DPS    30.0f    /* 偏航角速度限幅：论文 60°/s，3s 延迟下减半 */
+#define RP_MARGIN_NORM         (20.0f / 320.0f)  /* 20px/320px 膨胀边距（归一化） */
+#define RP_W_MIN_NORM          0.20f    /* 参与风险计算的宽度下限（20% W） */
+#define RP_W_MAX_NORM          0.80f    /* 参与风险计算的宽度上限（80% W） */
+#define RP_CONF_THRESH         0.50f    /* 检测置信度阈值（论文 0.5） */
+#define RP_DET_MAX_AGE_MS      4000u    /* 检测结果有效期：覆盖单帧推理约 3s + 余量 */
+#define RP_VISION_TIMEOUT_MS   6000u    /* 视觉流超过此时间无新帧 -> 悬停等待（不盲飞） */
+#define RP_PERIOD_MS           200u     /* 规划器更新周期（= 论文 dt） */
+#define RP_PI_F                3.14159265358979f
+#define RP_RAD2DEG             57.29577951308232f
+#define RP_DEG2RAD             0.017453292519943295f
+
+/* Private typedef -----------------------------------------------------------*/
+typedef enum {
+    MS_TAKEOFF = 0,
+    MS_NAV,
+    MS_HOLD,      /* 到点悬停稳定，随后自动降落 */
+    MS_LAND,      /* 自动斜坡降落 + 触地判定 */
+    MS_ABORT      /* 越界保护：就地悬停 */
+} mission_state_t;
+
+typedef struct {
+    float vd;                 /* 纵向速度指令 [m/s]（机头前向） */
+    float yawrate_ccw_dps;    /* 偏航角速度指令 [deg/s]（逆时针为正） */
+    float st;                 /* 平滑后的安全因子 */
+    float vrep;               /* 平滑后的斥力速度 */
+    float psi_r_deg;          /* 目标方位相对机头角 [deg]（左正） */
+    float dist_m;             /* 到目标距离 [m] */
+    bool  obstacle;           /* 有满足阈值且未过期的检测 */
+    bool  critical;           /* 该障碍落入临界 FOV */
+    bool  vision_ok;          /* 视觉流未超时（有新帧） */
+    int   cls;                /* 障碍类别 */
+    int   conf;               /* 置信度 x100 */
+    int   cx;                 /* 中心 x x100（归一化 0..1） */
+    int   w;                  /* 宽 x100 */
+} rp_out_t;
 
 /* Private variables ---------------------------------------------------------*/
-/* 当前闭环控制目标（世界系） */
-static float s_tgt_x = 0.0f;
-static float s_tgt_y = 0.0f;
-static float s_tgt_z = SEQ_HOLD_ALT_M;
-static float s_tgt_yaw = 0.0f;
+static float s_yaw_sign = -1.0f;   /* hover yawrate = s_yaw_sign * yaw_rate_ccw（CF 解码取负，默认 -1） */
 
-/* 偏航下发符号：hover yawrate = s_yaw_sign * yaw_rate_ccw。
- * CF legacyHoverDecoder 对 yawrate 取负，故默认 -1；验证时若检测到方向相反
- * 会自动翻转本符号。 */
-static float s_yaw_sign = -1.0f;
-
-/* 最近一次控制步的状态快照（供序列状态机判定到位/越界） */
+/* 最近一次轮询的状态快照 */
 static crazyflie_pose_t s_pose;
 static bool s_telem_ok = false;
 static bool s_active = false;
-static bool s_safety_abort = false;
+
+/* 任务状态机 */
+static mission_state_t s_state = MS_TAKEOFF;
+static float s_hold_x = 0.0f;
+static float s_hold_y = 0.0f;
+static float s_hold_z = NAV_ALT_M;
+static float s_hold_yaw = 0.0f;
+
+/* 规划器低通状态 */
+static float rp_safety = 1.0f;
+static float rp_vrep = 0.0f;
+static rp_out_t s_plan;
 
 /* Private function prototypes ----------------------------------------------*/
-static void  demo_control_step(void);
-static void  demo_send_hover(float vx, float vy, float yawrate);
+static void  poll_state(void);
+static void  demo_send_hover(float vx, float vy, float yawrate, float z_cmd);
+static void  hold_step(float tx, float ty, float tz, float tyaw);
 static float demo_clampf(float v, float lo, float hi);
 static float demo_wrap180(float deg);
-
-static bool  seq_verify_run(void);
-static void  seq_wait_hold(const char *name, uint32_t ms);
-static bool  seq_step_move(const char *name, float tx, float ty, float tyaw, uint32_t timeout_ms);
-static bool  seq_step_yaw(const char *name, float tyaw, uint32_t timeout_ms);
-static bool  seq_land(void);
-static bool  seq_control_lost(void);
+static float demo_minf(float a, float b);
+static float demo_maxf(float a, float b);
+static void  rp_reset(void);
+static void  rp_step(float px, float py, float pyaw_deg, float tx, float ty, rp_out_t *out);
+static bool  nav_out_of_bounds(void);
 
 /**
-  * @brief  任务入口：等控制使能 -> 等待 Arm/遥测 -> 自动验证序列 -> 停止。
+  * @brief  任务入口：等控制使能 -> 起飞 -> 反应式避障导航到 5m 目标 -> 悬停保持。
   */
 void ManualDemoTask(void *argument)
 {
   (void)argument;
 
-  printf("[DEMO] ManualDemoTask start\r\n");
+  printf("[NAV] ManualDemoTask start\r\n");
 
   /* 初始化通信层：启动 UART7 DMA 接收 + TX 服务任务。
    * FF 00 同步握手、CTR 回令、控制位 ACK 都由通信层内部任务自动处理。 */
   crazyflie_link_init();
 
   /* ---- 等待控制使能位：GUI(cfclient) 下发前不飞 ---- */
-  printf("[DEMO] waiting for control enable from cfclient...\r\n");
+  printf("[NAV] waiting for control enable from cfclient...\r\n");
   bool synced_printed = false;
   while (!crazyflie_control_enabled()) {
     if (!synced_printed && crazyflie_link_synced()) {
-      printf("[DEMO] CPX-UART synced with CF (FF 00 handshake done)\r\n");
+      printf("[NAV] CPX-UART synced with CF (FF 00 handshake done)\r\n");
       synced_printed = true;
     }
     osDelay(20);
   }
-  printf("[DEMO] control enabled\r\n");
+  printf("[NAV] control enabled\r\n");
 
-  /* ---- 自动方向验证序列（含降落），只跑一次 ---- */
-  bool ok = seq_verify_run();
-  if (ok) {
-    printf("[SEQ] verification sequence COMPLETE\r\n");
-  } else {
-    printf("[SEQ] verification sequence ABORTED\r\n");
-  }
+  osDelay(300);
 
-  /* 序列结束后不再下发 hover（已落地 / 或已中止悬停等待人工处理） */
-  for (;;) {
-    osDelay(1000);
-  }
-}
+  s_state = MS_TAKEOFF;
+  s_hold_x = 0.0f;
+  s_hold_y = 0.0f;
+  s_hold_z = NAV_ALT_M;
+  s_hold_yaw = 0.0f;
+  rp_reset();
 
-/**
-  * @brief  自动验证序列：稳定 -> 前/左/后/右 -> 旋转 -> 旋转回 -> 降落。
-  * @return true 全部完成；false 被安全/使能撤销中止。
-  */
-static bool seq_verify_run(void)
-{
-  uint32_t t_start = HAL_GetTick();
-  const float d = SEQ_STEP_M;
+  printf("[NAV] mission: target (%d,%d)cm alt=%dcm vmax=%dcm/s kvel=%d/%d\r\n",
+         (int)(NAV_TARGET_X_M * 100.0f), (int)(NAV_TARGET_Y_M * 100.0f),
+         (int)(NAV_ALT_M * 100.0f), (int)(RP_VMAX_MPS * 100.0f),
+         (int)(RP_KVEL * 10.0f), 10);
 
-  printf("[SEQ] waiting for ARM & telemetry (cfclient Arm / canFly)...\r\n");
-  for (;;) {
-    if (seq_control_lost()) {
-      return false;
-    }
-    demo_control_step();
-    if (s_safety_abort) {
-      return false;
-    }
-    if (s_active && s_telem_ok) {
-      break;
-    }
-    osDelay(DEMO_SEND_PERIOD_MS);
-  }
-
-  printf("[SEQ] start: alt=%dcm step=%dcm yaw=%ddeg\r\n",
-         (int)(SEQ_HOLD_ALT_M * 100.0f), (int)(d * 100.0f), (int)SEQ_YAW_STEP_DEG);
-
-  /* 0) 稳定悬停 */
-  seq_wait_hold("SETTLE", SEQ_SETTLE_MS);
-  if (s_safety_abort) {
-    return false;
-  }
-
-  /* 1~4) 绕正方形：前 -> 左 -> 后 -> 右，单轴 30cm，最后回原点 */
-  if (!seq_step_move("FWD +x",  d,     0.0f, 0.0f, SEQ_MOVE_TIMEOUT_MS)) { return false; }
-  if (!seq_step_move("LEFT +y", d,     d,    0.0f, SEQ_MOVE_TIMEOUT_MS)) { return false; }
-  if (!seq_step_move("BACK -x", 0.0f,  d,    0.0f, SEQ_MOVE_TIMEOUT_MS)) { return false; }
-  if (!seq_step_move("RIGHT -y", 0.0f, 0.0f, 0.0f, SEQ_MOVE_TIMEOUT_MS)) { return false; }
-
-  /* 5~6) 旋转 +90° 再回 0°（自动检测旋转方向符号） */
-  if (!seq_step_yaw("YAW +90", SEQ_YAW_STEP_DEG, SEQ_YAW_TIMEOUT_MS)) { return false; }
-  if (!seq_step_yaw("YAW 0",   0.0f,             SEQ_YAW_TIMEOUT_MS)) { return false; }
-
-  /* 7) 斜坡降落 */
-  if (!seq_land()) {
-    return false;
-  }
-
-  printf("[SEQ] done in %u ms\r\n", (unsigned)(HAL_GetTick() - t_start));
-  return true;
-}
-
-/**
-  * @brief  保持当前目标悬停等待 ms 毫秒（每 100ms 一步闭环）。
-  */
-static void seq_wait_hold(const char *name, uint32_t ms)
-{
-  uint32_t t0 = HAL_GetTick();
-  printf("[SEQ] %s (%u ms)\r\n", name, (unsigned)ms);
-  while ((HAL_GetTick() - t0) < ms) {
-    if (seq_control_lost()) {
-      return;
-    }
-    demo_control_step();
-    if (s_safety_abort) {
-      return;
-    }
-    osDelay(DEMO_SEND_PERIOD_MS);
-  }
-}
-
-/**
-  * @brief  平移一步：设置目标 (tx,ty,SEQ_HOLD_ALT,tyaw)，到位或超时返回。
-  * @return false 表示被中止（越界/使能撤销）。
-  */
-static bool seq_step_move(const char *name, float tx, float ty, float tyaw, uint32_t timeout_ms)
-{
-  uint32_t t0 = HAL_GetTick();
-
-  s_tgt_x = tx;
-  s_tgt_y = ty;
-  s_tgt_z = SEQ_HOLD_ALT_M;
-  s_tgt_yaw = tyaw;
-
-  printf("[SEQ] %s target x=%dcm y=%dcm\r\n",
-         name, (int)(tx * 100.0f), (int)(ty * 100.0f));
+  uint32_t last_planner_ms = 0u;
+  uint32_t last_log_ms = 0u;
+  uint32_t takeoff_ok_ms = 0u;
+  bool takeoff_stable = false;
+  bool have_plan = false;
+  uint32_t hold_ms = 0u;          /* 进入 MS_HOLD 的时刻 */
+  float    land_z = NAV_ALT_M;    /* 自动降落中的高度指令（逐拍斜坡下降） */
+  uint32_t land_zero_ms = 0u;     /* land_z 降到 0 的时刻（触地超时基准） */
 
   for (;;) {
-    if (seq_control_lost()) {
-      return false;
-    }
-    demo_control_step();
-    if (s_safety_abort) {
-      return false;
-    }
-
-    if (s_telem_ok && s_active) {
-      float ex = fabsf(tx - s_pose.x);
-      float ey = fabsf(ty - s_pose.y);
-      float eyaw = fabsf(demo_wrap180(tyaw - s_pose.yaw));
-      if ((ex < SEQ_POS_TOL_M) && (ey < SEQ_POS_TOL_M) && (eyaw < SEQ_YAW_TOL_DEG)) {
-        printf("[SEQ] %s reached %ums (x=%d y=%d cm)\r\n",
-               name, (unsigned)(HAL_GetTick() - t0),
-               (int)(s_pose.x * 100.0f), (int)(s_pose.y * 100.0f));
-        return true;
+    /* 控制位被撤销：先短促发零速度刹停，再停止下发 */
+    if (!crazyflie_control_enabled()) {
+      float z_brake = NAV_ALT_M;
+      if (s_state == MS_LAND) {
+        z_brake = land_z;          /* 降落中撤销：保持当前高度指令，不要拉回 0.5m */
+      } else if (s_state == MS_ABORT) {
+        z_brake = s_hold_z;
+      }
+      printf("[NAV] control disabled -> brake and stop\r\n");
+      for (int i = 0; i < 5; i++) {
+        poll_state();
+        demo_send_hover(0.0f, 0.0f, 0.0f, z_brake);
+        osDelay(DEMO_SEND_PERIOD_MS);
+      }
+      for (;;) {
+        osDelay(1000);
       }
     }
 
-    if ((HAL_GetTick() - t0) >= timeout_ms) {
-      printf("[SEQ] %s TIMEOUT %ums (x=%d y=%d cm), continue\r\n",
-             name, (unsigned)timeout_ms,
-             (int)(s_pose.x * 100.0f), (int)(s_pose.y * 100.0f));
-      return true;
-    }
-
     osDelay(DEMO_SEND_PERIOD_MS);
-  }
-}
+    uint32_t now = HAL_GetTick();
+    poll_state();
 
-/**
-  * @brief  旋转一步（位置保持原点）：目标 yaw=tyaw，到位或超时返回。
-  *         前 500ms 内检测误差是否在减小；若误差反而增大说明旋转方向符号
-  *         相反，自动翻转 s_yaw_sign 并打印。
-  * @return false 表示被中止。
-  */
-static bool seq_step_yaw(const char *name, float tyaw, uint32_t timeout_ms)
-{
-  uint32_t t0 = HAL_GetTick();
-  bool have_ref = false;
-  bool sign_checked = false;
-  float err0 = 0.0f;
-
-  s_tgt_x = 0.0f;
-  s_tgt_y = 0.0f;
-  s_tgt_z = SEQ_HOLD_ALT_M;
-  s_tgt_yaw = tyaw;
-
-  printf("[SEQ] %s target yaw=%ddeg\r\n", name, (int)tyaw);
-
-  for (;;) {
-    if (seq_control_lost()) {
-      return false;
-    }
-    demo_control_step();
-    if (s_safety_abort) {
-      return false;
-    }
-
-    if (s_telem_ok && s_active) {
-      float err = demo_wrap180(tyaw - s_pose.yaw);
-      float aerr = fabsf(err);
-
-      if (!have_ref) {
-        have_ref = true;
-        err0 = aerr;
-      }
-
-      /* 500ms 后做一次方向判断（误差反向增大 -> 符号反了） */
-      if (!sign_checked && ((HAL_GetTick() - t0) >= 500u)) {
-        sign_checked = true;
-        if (aerr > err0 + 3.0f) {
-          s_yaw_sign = -s_yaw_sign;
-          printf("[SEQ] yaw direction inverted -> flip sign to %d\r\n", (int)s_yaw_sign);
+    switch (s_state) {
+      /* ------------------------------------------------------------ */
+      case MS_TAKEOFF:
+        /* 垂直起飞并稳定在 0.5m 悬停（位置 P/PD 闭环 + CF 高度环） */
+        hold_step(0.0f, 0.0f, NAV_ALT_M, 0.0f);
+        if (s_active && s_telem_ok) {
+          bool ok = (fabsf(s_pose.z - NAV_ALT_M) < NAV_TAKEOFF_Z_TOL_M) &&
+                    (fabsf(s_pose.x) < NAV_TAKEOFF_XY_TOL_M) &&
+                    (fabsf(s_pose.y) < NAV_TAKEOFF_XY_TOL_M);
+          if (ok) {
+            if (!takeoff_stable) {
+              takeoff_stable = true;
+              takeoff_ok_ms = now;
+            }
+            if ((now - takeoff_ok_ms) >= NAV_TAKEOFF_SETTLE_MS) {
+              s_state = MS_NAV;
+              rp_reset();
+              have_plan = false;
+              last_planner_ms = now - RP_PERIOD_MS;  /* 下一拍立刻规划 */
+              last_log_ms = now;
+              printf("[NAV] takeoff done -> reactive navigation\r\n");
+            }
+          } else {
+            takeoff_stable = false;
+          }
+        } else {
+          takeoff_stable = false;
         }
-      }
+        break;
 
-      if (aerr < SEQ_YAW_TOL_DEG) {
-        printf("[SEQ] %s reached %ums (yaw=%d deg)\r\n",
-               name, (unsigned)(HAL_GetTick() - t0), (int)s_pose.yaw);
-        return true;
-      }
+      /* ------------------------------------------------------------ */
+      case MS_NAV:
+        if (!s_active || !s_telem_ok) {
+          demo_send_hover(0.0f, 0.0f, 0.0f, NAV_ALT_M);
+          break;
+        }
+
+        if (nav_out_of_bounds()) {
+          s_hold_x = s_pose.x;
+          s_hold_y = s_pose.y;
+          s_hold_z = s_pose.z;
+          s_hold_yaw = s_pose.yaw;
+          s_state = MS_ABORT;
+          printf("[NAV] SAFETY ABORT out of bounds (x=%d y=%d z=%d cm) -> hold\r\n",
+                 (int)(s_pose.x * 100.0f), (int)(s_pose.y * 100.0f),
+                 (int)(s_pose.z * 100.0f));
+          hold_step(s_hold_x, s_hold_y, s_hold_z, s_hold_yaw);
+          break;
+        }
+
+        {
+          float ddx = NAV_TARGET_X_M - s_pose.x;
+          float ddy = NAV_TARGET_Y_M - s_pose.y;
+          float dist = sqrtf(ddx * ddx + ddy * ddy);
+          if (dist < NAV_REACH_R_M) {
+            s_hold_x = NAV_TARGET_X_M;
+            s_hold_y = NAV_TARGET_Y_M;
+            s_hold_z = NAV_ALT_M;
+            s_hold_yaw = s_pose.yaw;
+            s_state = MS_HOLD;
+            hold_ms = now;
+            printf("[NAV] TARGET REACHED x=%d y=%d z=%d cm -> hover 1s then auto land\r\n",
+                   (int)(s_pose.x * 100.0f), (int)(s_pose.y * 100.0f),
+                   (int)(s_pose.z * 100.0f));
+            hold_step(s_hold_x, s_hold_y, s_hold_z, s_hold_yaw);
+            break;
+          }
+        }
+
+        if ((now - last_planner_ms) >= RP_PERIOD_MS) {
+          rp_step(s_pose.x, s_pose.y, s_pose.yaw,
+                  NAV_TARGET_X_M, NAV_TARGET_Y_M, &s_plan);
+          last_planner_ms = now;
+          have_plan = true;
+        }
+
+        if (have_plan) {
+          /* 纵向速度=vd（vy=0），偏航角速度带符号下发 */
+          demo_send_hover(s_plan.vd, 0.0f,
+                          s_yaw_sign * s_plan.yawrate_ccw_dps, NAV_ALT_M);
+        } else {
+          demo_send_hover(0.0f, 0.0f, 0.0f, NAV_ALT_M);
+        }
+
+        if ((now - last_log_ms) >= NAV_LOG_PERIOD_MS) {
+          last_log_ms = now;
+          printf("[NAV] x=%d y=%d z=%d d=%dcm vd=%dcm/s w=%d St=%d vrep=%d "
+                 "obs=%d(cl%d c%d cx%d w%d) crit=%d vis=%d\r\n",
+                 (int)(s_pose.x * 100.0f), (int)(s_pose.y * 100.0f),
+                 (int)(s_pose.z * 100.0f),
+                 (int)(s_plan.dist_m * 100.0f),
+                 (int)(s_plan.vd * 100.0f),
+                 (int)(s_plan.yawrate_ccw_dps),
+                 (int)(s_plan.st * 100.0f),
+                 (int)(s_plan.vrep * 10.0f),
+                 (int)s_plan.obstacle, s_plan.cls, s_plan.conf,
+                 s_plan.cx, s_plan.w, (int)s_plan.critical,
+                 (int)s_plan.vision_ok);
+        }
+        break;
+
+      /* ------------------------------------------------------------ */
+      case MS_HOLD:
+        /* 到点后先稳定悬停 NAV_HOLD_SETTLE_MS，再进入自动安全降落 */
+        hold_step(s_hold_x, s_hold_y, NAV_ALT_M, s_hold_yaw);
+        if ((now - hold_ms) >= NAV_HOLD_SETTLE_MS) {
+          s_state = MS_LAND;
+          land_z = NAV_ALT_M;
+          land_zero_ms = 0u;
+          last_log_ms = now;
+          printf("[NAV] auto landing: ramp down %dcm/s from %dcm\r\n",
+                 (int)(NAV_LAND_RATE_MPS * 100.0f), (int)(NAV_ALT_M * 100.0f));
+        }
+        break;
+
+      /* ------------------------------------------------------------ */
+      case MS_LAND:
+        /* 斜坡下降：每 100ms 高度指令降低 2cm（0.20m/s）；期间 xy 继续位置闭环 */
+        if (s_active && s_telem_ok) {
+          if (land_z > 0.0f) {
+            land_z -= NAV_LAND_RATE_MPS * ((float)DEMO_SEND_PERIOD_MS / 1000.0f);
+            if (land_z < 0.0f) {
+              land_z = 0.0f;
+            }
+          } else if (land_zero_ms == 0u) {
+            land_zero_ms = now;
+          }
+        }
+        hold_step(s_hold_x, s_hold_y, land_z, s_hold_yaw);
+
+        if (land_z <= 0.0f) {
+          bool touched  = s_telem_ok && ((s_pose.flying == 0u) || (s_pose.z < NAV_LAND_TOUCH_Z_M));
+          bool timeout  = (land_zero_ms != 0u) &&
+                          ((now - land_zero_ms) >= NAV_LAND_TOUCH_TIMEOUT_MS);
+          if (touched || timeout) {
+            printf("[NAV] landed z=%dcm flying=%d (%s) -> stop hover\r\n",
+                   (int)(s_pose.z * 100.0f), (int)s_pose.flying,
+                   timeout ? "touch timeout" : "touchdown");
+            for (;;) {
+              osDelay(1000);   /* 已落地：停止下发 hover，任务空转 */
+            }
+          }
+        }
+        if ((now - last_log_ms) >= NAV_LOG_PERIOD_MS) {
+          last_log_ms = now;
+          printf("[NAV] landing zcmd=%dcm z=%dcm flying=%d\r\n",
+                 (int)(land_z * 100.0f), (int)(s_pose.z * 100.0f),
+                 (int)s_pose.flying);
+        }
+        break;
+
+      /* ------------------------------------------------------------ */
+      case MS_ABORT:
+      default:
+        hold_step(s_hold_x, s_hold_y, s_hold_z, s_hold_yaw);
+        break;
     }
-
-    if ((HAL_GetTick() - t0) >= timeout_ms) {
-      printf("[SEQ] %s TIMEOUT %ums (yaw=%d deg), continue\r\n",
-             name, (unsigned)timeout_ms, (int)s_pose.yaw);
-      return true;
-    }
-
-    osDelay(DEMO_SEND_PERIOD_MS);
   }
 }
 
 /**
-  * @brief  斜坡降落：目标高度 0.50 -> 0 @ 0.20 m/s，接近地面后保持 z=0，
-  *         直到 CF 报 flying=0 或 z<3cm 或超时，然后停止下发。
-  * @return false 表示被中止。
+  * @brief  轮询遥测与解锁状态（每 100ms 一次），状态变化时打印一次。
   */
-static bool seq_land(void)
-{
-  uint32_t t_land = HAL_GetTick();
-  float z_cmd = SEQ_HOLD_ALT_M;
-
-  s_tgt_x = 0.0f;
-  s_tgt_y = 0.0f;
-  s_tgt_yaw = 0.0f;
-
-  printf("[SEQ] LAND ramp z=%dcm -> 0 @ %dcm/s\r\n",
-         (int)(SEQ_HOLD_ALT_M * 100.0f), (int)(SEQ_LAND_RATE_MPS * 100.0f));
-
-  /* 1) 斜坡下降（每周期降 0.02m = 0.2m/s） */
-  while (z_cmd > 0.0f) {
-    if (seq_control_lost()) {
-      return false;
-    }
-    s_tgt_z = z_cmd;
-    demo_control_step();
-    if (s_safety_abort) {
-      return false;
-    }
-    z_cmd -= SEQ_LAND_RATE_MPS * ((float)DEMO_SEND_PERIOD_MS / 1000.0f);
-    osDelay(DEMO_SEND_PERIOD_MS);
-  }
-  s_tgt_z = 0.0f;
-
-  /* 2) 等触地 */
-  t_land = HAL_GetTick();
-  for (;;) {
-    if (seq_control_lost()) {
-      return false;
-    }
-    demo_control_step();
-    if (s_safety_abort) {
-      return false;
-    }
-
-    if (s_telem_ok && ((s_pose.flying == 0u) || (fabsf(s_pose.z) < 0.03f))) {
-      printf("[SEQ] landed z=%dcm flying=%d\r\n",
-             (int)(s_pose.z * 100.0f), (int)s_pose.flying);
-      break;
-    }
-
-    if ((HAL_GetTick() - t_land) >= SEQ_LAND_TIMEOUT_MS) {
-      printf("[SEQ] land wait TIMEOUT (z=%dcm flying=%d)\r\n",
-             (int)(s_pose.z * 100.0f), (int)s_pose.flying);
-      break;
-    }
-
-    osDelay(DEMO_SEND_PERIOD_MS);
-  }
-
-  printf("[SEQ] stop sending hover\r\n");
-  return true;
-}
-
-/**
-  * @brief  检查控制使能是否被撤销；若撤销则发 5 帧零速度制动并返回 true。
-  */
-static bool seq_control_lost(void)
-{
-  if (crazyflie_control_enabled()) {
-    return false;
-  }
-  printf("[SEQ] control disabled -> brake and abort\r\n");
-  for (int i = 0; i < 5; i++) {
-    demo_send_hover(0.0f, 0.0f, 0.0f);
-    osDelay(DEMO_SEND_PERIOD_MS);
-  }
-  return true;
-}
-
-/**
-  * @brief  一步外环闭环控制：读位姿 -> 算机体系速度 -> 下发 Hover。
-  *
-  *   遥测超时 / 未解锁 / 不可飞时输出零速度（保持目标高度 z）。
-  *   只在状态变化时打印，避免每周期刷串口。
-  */
-static void demo_control_step(void)
+static void poll_state(void)
 {
   static bool was_telem_ok = false;
   static bool was_active = false;
@@ -431,43 +414,35 @@ static void demo_control_step(void)
 
   if (telem_ok != was_telem_ok) {
     if (telem_ok) {
-      printf("[DEMO] telemetry OK\r\n");
+      printf("[NAV] telemetry OK\r\n");
     } else {
-      printf("[DEMO] telemetry timeout -> zero velocity (hold z)\r\n");
+      printf("[NAV] telemetry timeout -> zero velocity (hold z)\r\n");
     }
     was_telem_ok = telem_ok;
   }
   if (active != was_active) {
     if (active) {
-      printf("[DEMO] closed-loop active (armed & canFly)\r\n");
+      printf("[NAV] closed-loop active (armed & canFly)\r\n");
     } else {
-      printf("[DEMO] closed-loop paused: wait arm/canFly -> zero velocity\r\n");
+      printf("[NAV] closed-loop paused: wait arm/canFly -> zero velocity\r\n");
     }
     was_active = active;
   }
+}
 
+/**
+  * @brief  位置保持一步（P + 速度阻尼，世界系->机体系），用于起飞/到点/中止。
+  */
+static void hold_step(float tx, float ty, float tz, float tyaw)
+{
   float vx_body = 0.0f;
   float vy_body = 0.0f;
   float yawrate_send = 0.0f;
 
-  if (active) {
-    /* 安全越界检查：越界后目标锁定为当前位姿，零速度悬停并中止序列 */
-    if ((fabsf(pose.x) > SEQ_SAFE_XY_M) || (fabsf(pose.y) > SEQ_SAFE_XY_M) ||
-        (pose.z > SEQ_SAFE_Z_MAX_M)) {
-      if (!s_safety_abort) {
-        s_safety_abort = true;
-        s_tgt_x = pose.x;
-        s_tgt_y = pose.y;
-        s_tgt_z = pose.z;
-        s_tgt_yaw = pose.yaw;
-        printf("[SEQ] SAFETY ABORT out of bounds (x=%d y=%d z=%d cm) -> hold hover\r\n",
-               (int)(pose.x * 100.0f), (int)(pose.y * 100.0f), (int)(pose.z * 100.0f));
-      }
-    }
-
-    /* 1) 世界系位置误差（到位死区内清零，防抖） */
-    float ex = s_tgt_x - pose.x;
-    float ey = s_tgt_y - pose.y;
+  if (s_active && s_telem_ok) {
+    /* 1) 世界系位置误差（到位死区内清零） */
+    float ex = tx - s_pose.x;
+    float ey = ty - s_pose.y;
     if (fabsf(ex) < DEMO_POS_DEADBAND_M) {
       ex = 0.0f;
     }
@@ -475,11 +450,11 @@ static void demo_control_step(void)
       ey = 0.0f;
     }
 
-    /* 2) P + 速度阻尼：vx_w / vy_w [m/s]（世界系） */
-    float vx_w = DEMO_POS_KP * ex - DEMO_POS_KD * pose.vx;
-    float vy_w = DEMO_POS_KP * ey - DEMO_POS_KD * pose.vy;
+    /* 2) P + 速度阻尼 */
+    float vx_w = DEMO_POS_KP * ex - DEMO_POS_KD * s_pose.vx;
+    float vy_w = DEMO_POS_KP * ey - DEMO_POS_KD * s_pose.vy;
 
-    /* 合速度限幅（保持方向） */
+    /* 合速度限幅 */
     float speed = sqrtf(vx_w * vx_w + vy_w * vy_w);
     if (speed > DEMO_VEL_MAX_MPS) {
       float s = DEMO_VEL_MAX_MPS / speed;
@@ -487,47 +462,207 @@ static void demo_control_step(void)
       vy_w *= s;
     }
 
-    /* 3) 偏航角闭环：误差 [-180,180]，输出逆时针为正的角速度（deg/s） */
-    float yaw_err = demo_wrap180(s_tgt_yaw - pose.yaw);
+    /* 3) 偏航闭环 */
+    float yaw_err = demo_wrap180(tyaw - s_pose.yaw);
     if (fabsf(yaw_err) < DEMO_YAW_DEADBAND_DEG) {
       yaw_err = 0.0f;
     }
     float yaw_rate_ccw = demo_clampf(DEMO_YAW_KP * yaw_err,
                                      -DEMO_YAW_RATE_MAX_DPS, DEMO_YAW_RATE_MAX_DPS);
 
-    /* 4) 世界系 -> 机体系（与 CF 的 !velocity_body 分支同款公式）
-     *    body_x =  cos(yaw)*vx_w + sin(yaw)*vy_w
-     *    body_y = -sin(yaw)*vx_w + cos(yaw)*vy_w                              */
-    float yaw_rad = pose.yaw * DEMO_RAD_PER_DEG;
+    /* 4) 世界系 -> 机体系 */
+    float yaw_rad = s_pose.yaw * RP_DEG2RAD;
     float cy = cosf(yaw_rad);
     float sy = sinf(yaw_rad);
     vx_body =  cy * vx_w + sy * vy_w;
     vy_body = -sy * vx_w + cy * vy_w;
 
-    /* 5) CF legacyHoverDecoder 对 yawrate 取负：下发值 = sign * 期望角速度(CCW) */
+    /* 5) yawrate 下发符号 */
     yawrate_send = s_yaw_sign * yaw_rate_ccw;
   }
 
-  demo_send_hover(vx_body, vy_body, yawrate_send);
+  demo_send_hover(vx_body, vy_body, yawrate_send, tz);
 }
 
 /**
-  * @brief  发送一个 Hover 命令（高度取当前目标 s_tgt_z）。
+  * @brief  发送一个 Hover 命令（高度为 z_cmd 绝对高度）。
   */
-static void demo_send_hover(float vx, float vy, float yawrate)
+static void demo_send_hover(float vx, float vy, float yawrate, float z_cmd)
 {
   static bool was_failed = false;
-  cf_link_status_t st = crazyflie_send_hover(vx, vy, yawrate, s_tgt_z);
+  cf_link_status_t st = crazyflie_send_hover(vx, vy, yawrate, z_cmd);
   if (st != CF_LINK_OK) {
     /* 只在第一次失败时打印，避免 10Hz 刷串口拖慢系统 */
     if (!was_failed) {
       was_failed = true;
-      printf("[DEMO] send hover failed: %d (further failures silenced)\r\n", (int)st);
+      printf("[NAV] send hover failed: %d (further failures silenced)\r\n", (int)st);
     }
   } else if (was_failed) {
     was_failed = false;
-    printf("[DEMO] send hover recovered\r\n");
+    printf("[NAV] send hover recovered\r\n");
   }
+}
+
+/* ========================================================================== */
+/* 反应式规划器（论文 Algorithm 2）                                            */
+/* ========================================================================== */
+
+static void rp_reset(void)
+{
+  rp_safety = 1.0f;
+  rp_vrep = 0.0f;
+}
+
+/**
+  * @brief  运行一步反应式规划（每 200ms 调用一次）。
+  * @param  px,py     无人机估计位置 [m]（世界系）
+  * @param  pyaw_deg  无人机估计偏航角 [deg]，逆时针为正
+  * @param  tx,ty     目标点 [m]（世界系）
+  * @param  out       规划输出 + 诊断快照
+  */
+static void rp_step(float px, float py, float pyaw_deg, float tx, float ty, rp_out_t *out)
+{
+  uint32_t now = HAL_GetTick();
+
+  /* ---- 0) 视觉链路活性：超过 RP_VISION_TIMEOUT_MS 无新推理帧 -> 原地悬停 ----
+   * 单帧推理约 3s；若 ProcessTask/NPU 卡死，不能带着过期检测盲飞。 */
+  static bool vision_was_ok = true;
+  uint32_t last_frame = AI_GetLastFrameTick();
+  bool vision_ok = (last_frame != 0u) && ((now - last_frame) <= RP_VISION_TIMEOUT_MS);
+  if (vision_ok != vision_was_ok) {
+    vision_was_ok = vision_ok;
+    if (vision_ok) {
+      printf("[NAV] vision stream recovered\r\n");
+    } else {
+      printf("[NAV] vision stream stalled (>%dms no frame) -> hover\r\n",
+             (int)RP_VISION_TIMEOUT_MS);
+    }
+  }
+  if (!vision_ok) {
+    float dx0 = tx - px;
+    float dy0 = ty - py;
+    out->vd = 0.0f;
+    out->yawrate_ccw_dps = 0.0f;
+    out->st = rp_safety;
+    out->vrep = rp_vrep;
+    out->psi_r_deg = 0.0f;
+    out->dist_m = sqrtf(dx0 * dx0 + dy0 * dy0);
+    out->obstacle = false;
+    out->critical = false;
+    out->vision_ok = false;
+    out->cls = 0;
+    out->conf = 0;
+    out->cx = 0;
+    out->w = 0;
+    return;
+  }
+
+  /* ---- 1) 取最高置信度检测（论文 Algorithm 1，任意类别都算障碍）---- */
+  od_pp_outBuffer_t det;
+  uint32_t det_ts = 0u;
+  bool det_ok = AI_GetBestDetection(&det, &det_ts, RP_CONF_THRESH);
+  if (det_ok && ((now - det_ts) > RP_DET_MAX_AGE_MS)) {
+    det_ok = false;   /* 视觉结果过期：按无障碍处理 */
+  }
+
+  /* ---- 2) 碰撞风险 + 斥力（仅当膨胀 BB 与中心竖线相交）---- */
+  float coll = 0.0f;       /* collrisk in [0,1] */
+  float vrep_raw = 0.0f;   /* repulsive velocity（带方向：左正右负） */
+  bool crit = false;
+
+  if (det_ok) {
+    float halfw = det.width * 0.5f;
+    float xmin = det.x_center - halfw;
+    float xmax = det.x_center + halfw;
+
+    /* 水平各膨胀 20px（归一化为 20/320）：膨胀后 BB 是否跨过图像中心竖线 */
+    float xmin_i = xmin - RP_MARGIN_NORM;
+    float xmax_i = xmax + RP_MARGIN_NORM;
+    if ((xmin_i <= 0.5f) && (xmax_i >= 0.5f)) {
+      crit = true;
+
+      /* 碰撞风险：宽度 20%W -> 0，80%W -> 1 */
+      coll = (det.width - RP_W_MIN_NORM) / (RP_W_MAX_NORM - RP_W_MIN_NORM);
+      coll = demo_clampf(coll, 0.0f, 1.0f);
+
+      /* 膨胀 BB 落在左右半平面的宽度 */
+      float left_w  = demo_minf(xmax_i, 0.5f) - xmin_i;
+      float right_w = xmax_i - demo_maxf(xmin_i, 0.5f);
+      left_w  = demo_clampf(left_w,  0.0f, 0.5f);
+      right_w = demo_clampf(right_w, 0.0f, 0.5f);
+
+      /* 转向障碍物占得更少（自由空间更多）的一半：
+       * 左半障碍少 -> 向左转（+yaw）；右半障碍少 -> 向右转（-yaw）。
+       * 斥力大小 = kvel * WoI / (W/2)。 */
+      if (left_w <= right_w) {
+        vrep_raw =  RP_KVEL * (left_w  / 0.5f);
+      } else {
+        vrep_raw = -RP_KVEL * (right_w / 0.5f);
+      }
+    }
+  }
+
+  /* ---- 3) 低通：安全因子 St、斥力 vrep（论文 α=0.5，β=0.5）---- */
+  float st_raw = (coll - 1.0f) * (coll - 1.0f);           /* (collrisk - 1)^2 */
+  rp_safety = RP_ALPHA * st_raw + (1.0f - RP_ALPHA) * rp_safety;
+  rp_vrep   = RP_BETA * vrep_raw + (1.0f - RP_BETA) * rp_vrep;
+
+  /* ---- 4) 目标方向相对机头角 psi_r 与距离 ---- */
+  float dx = tx - px;
+  float dy = ty - py;
+  float dist = sqrtf(dx * dx + dy * dy);
+  float psi_r = atan2f(dy, dx) - (pyaw_deg * RP_DEG2RAD);
+  while (psi_r >  RP_PI_F) psi_r -= 2.0f * RP_PI_F;
+  while (psi_r <= -RP_PI_F) psi_r += 2.0f * RP_PI_F;
+
+  /* 朝向因子：1 - |psi_r|/180（0..1，机头正对目标=1，背对=0） */
+  float hf = 1.0f - (fabsf(psi_r) * RP_RAD2DEG) / 180.0f;
+  hf = demo_clampf(hf, 0.0f, 1.0f);
+
+  /* ---- 5) 期望纵向速度 vd ---- */
+  float vd = dist * rp_safety * hf;
+  vd = demo_clampf(vd, 0.0f, RP_VMAX_MPS);
+
+  /* ---- 6) 斥力偏航 psi_rep 与期望偏航角速度 ---- */
+  float psi_rep = atan2f(rp_vrep, vd);
+  float yawrate = (psi_r * rp_safety + psi_rep) / RP_DT_S * RP_RAD2DEG;
+  yawrate = demo_clampf(yawrate, -RP_YAW_RATE_MAX_DPS, RP_YAW_RATE_MAX_DPS);
+
+  /* ---- 7) 输出 ---- */
+  out->vd = vd;
+  out->yawrate_ccw_dps = yawrate;
+  out->st = rp_safety;
+  out->vrep = rp_vrep;
+  out->psi_r_deg = psi_r * RP_RAD2DEG;
+  out->dist_m = dist;
+  out->obstacle = det_ok;
+  out->critical = crit;
+  out->vision_ok = true;
+  if (det_ok) {
+    out->cls  = (int)det.class_index;
+    out->conf = (int)(det.conf * 100.0f);
+    out->cx   = (int)(det.x_center * 100.0f);
+    out->w    = (int)(det.width * 100.0f);
+  } else {
+    out->cls = 0;
+    out->conf = 0;
+    out->cx = 0;
+    out->w = 0;
+  }
+}
+
+static bool nav_out_of_bounds(void)
+{
+  if (s_pose.x < NAV_SAFE_X_MIN_M || s_pose.x > NAV_SAFE_X_MAX_M) {
+    return true;
+  }
+  if (fabsf(s_pose.y) > NAV_SAFE_Y_MAX_M) {
+    return true;
+  }
+  if (s_pose.z > NAV_SAFE_Z_MAX_M) {
+    return true;
+  }
+  return false;
 }
 
 static float demo_clampf(float v, float lo, float hi)
@@ -550,4 +685,14 @@ static float demo_wrap180(float deg)
     deg += 360.0f;
   }
   return deg;
+}
+
+static float demo_minf(float a, float b)
+{
+  return (a < b) ? a : b;
+}
+
+static float demo_maxf(float a, float b)
+{
+  return (a > b) ? a : b;
 }

@@ -26,6 +26,7 @@
 #include <limits.h>
 #include <math.h>
 #include <inttypes.h>
+#include "app_log.h"   /* 全局 printf 开关（飞行时静默，避免 ITM 阻塞） */
 
 /* Private types -------------------------------------------------------------*/
 /* ISP algorithms identifier */

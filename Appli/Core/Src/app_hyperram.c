@@ -23,6 +23,7 @@
 
 #include "app_hyperram.h"
 #include "xspi.h"
+#include "app_log.h"
 
 /* -------------------------------------------------------------------------- */
 /* Device / controller constants                                              */
