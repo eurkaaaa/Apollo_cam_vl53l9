@@ -52,6 +52,12 @@ bool AI_GetBestDetection(od_pp_outBuffer_t *out, uint32_t *timestamp_ms, float c
 /* 最近一帧推理的检测总数（NMS 后、截断到 SSD_MAX_BOXES）。 */
 uint32_t AI_GetDetectionCount(void);
 
+/* 最近一帧推理的检测快照（供日志/回放使用）。
+ * 过滤规则：conf ∈ [conf_threshold, 1]、w/h > 0、class_index ∈ [1, SSD_NB_CLASSES-1]、
+ * 坐标有限；按置信度降序最多返回 max_out 个（不做坐标裁剪）。
+ * out / max_out : 输出数组与容量；返回实际写入个数。 */
+uint32_t AI_GetDetections(od_pp_outBuffer_t *out, uint32_t max_out, float conf_threshold);
+
 /* 最近一帧推理成功完成时刻 HAL_GetTick（无完成帧时为 0）。
  * 规划器用于判断视觉链路是否停滞（单帧推理约 3s）。 */
 uint32_t AI_GetLastFrameTick(void);

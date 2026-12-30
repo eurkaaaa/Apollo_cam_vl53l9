@@ -6,6 +6,7 @@ Usage:
 Prints the byte size, checks SOI/EOI markers, decodes with Pillow to report
 dimensions/mode, and writes a decoded PNG next to the JPEG for viewing.
 """
+import io
 import os
 import sys
 
@@ -24,17 +25,28 @@ def main() -> int:
         data = f.read()
 
     ok_soi = data[:2] == b"\xff\xd8"
-    ok_eoi = data[-2:] == b"\xff\xd9"
+    # The STM32 JPEG codec emits output in 32-bit words, so the reported
+    # OutDataLength is padded with 0..3 zero bytes after the real EOI (FFD9).
+    # Locate the EOI marker instead of assuming it sits exactly at the tail.
+    eoi_pos = data.rfind(b"\xff\xd9")
+    ok_eoi = eoi_pos >= 2
+    padding = data[eoi_pos + 2:] if ok_eoi else b""
     print(f"[check] file : {path}")
     print(f"[check] bytes: {len(data)} B ({len(data) / 1024.0:.2f} KB)")
     print(f"[check] SOI  : {data[:2].hex().upper()} {'OK' if ok_soi else 'BAD'}")
-    print(f"[check] EOI  : {data[-2:].hex().upper()} {'OK' if ok_eoi else 'BAD'}")
+    if ok_eoi:
+        print(f"[check] EOI  : FFD9 @ {eoi_pos} OK "
+              f"(word padding: {len(padding)} B {padding.hex().upper()})")
+    else:
+        print(f"[check] EOI  : {data[-2:].hex().upper()} BAD")
 
     if not (ok_soi and ok_eoi):
         print("[check] not a complete JPEG stream")
         return 2
 
-    im = Image.open(path)
+    # Decode only up to EOI so trailing word padding cannot upset decoders.
+    stream = data[:eoi_pos + 2]
+    im = Image.open(io.BytesIO(stream))
     im.load()
     print(f"[check] decode: {im.size[0]}x{im.size[1]} mode={im.mode}")
 

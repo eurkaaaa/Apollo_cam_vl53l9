@@ -32,6 +32,7 @@
 #include "network.h"
 #include "app_log.h"
 #include "app_jpeg.h"
+#include "app_ring.h"
 /* USER CODE END Includes */
 
 /* USER CODE BEGIN PrivateIncludes */
@@ -45,7 +46,9 @@ void ManualDemoTask(void *argument);
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define SLOT_N               5u
+/* 采集帧槽数量：3 个槽占 0x90500000..0x906AD000，把 0x906AD000 起的 1.3 MB
+ * HyperRAM 尾部留给环形日志（见 app_ring.h）。 */
+#define SLOT_N               3u
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -56,14 +59,19 @@ void ManualDemoTask(void *argument);
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
 
-/* 队列 item：槽索引 + 全局帧序号（seq 仅日志诊断用） */
+/* 队列 item：槽索引 + 全局帧序号 + 采集时间戳 */
 typedef struct {
   uint8_t  slot;
   uint32_t seq;
+  uint32_t ts_ms;   /* frame boundary timestamp (HAL_GetTick ms) */
 } frame_item_t;
 
-/* 槽池：5 个连续帧缓冲，落在 HyperRAM non-cacheable 区（frame_buffer0 之后）。
- * FRAME_BYTES = 832*704 = 585728，是 32 字节倍数，连续放满足 DCMIPP 对齐。 */
+/* 槽池：SLOT_N 个连续帧缓冲，落在 HyperRAM non-cacheable 区（frame_buffer0 之后）。
+ * FRAME_BYTES = 832*704 = 585728，是 32 字节倍数，连续放满足 DCMIPP 对齐。
+ * 环形日志紧跟在槽之后，编译期校验二者不重叠。 */
+#if (APP_RING_BASE_ADDR < (0x90500000UL + SLOT_N * FRAME_BYTES))
+#error "APP_RING_BASE_ADDR overlaps frame slots; check SLOT_N / app_ring.h"
+#endif
 static uint8_t *slot_pool[SLOT_N];
 
 static QueueHandle_t freeQueue, readyQueue;
@@ -78,6 +86,7 @@ static volatile uint32_t global_seq          = 0u;  /* 当前正在采集帧的�
 static volatile uint8_t  cur_write_idx       = 0u;
 static volatile uint8_t  done_slot           = 0u;
 static volatile uint32_t done_seq            = 0u;
+static volatile uint32_t done_ts             = 0u;
 static volatile uint8_t  done_valid          = 0u;
 
 /* USER CODE END Variables */
@@ -160,8 +169,9 @@ void NotifyFrameDone(void)
   }
 
   frame_item_t done;
-  done.slot = done_slot;
-  done.seq  = done_seq;
+  done.slot  = done_slot;
+  done.seq   = done_seq;
+  done.ts_ms = done_ts;
   done_valid = 0u;   /* 消费掉该帧，防止重复入队 */
 
   /* 入 readyQueue 供推理；满则丢弃该帧（推理背压，正常） */
@@ -199,12 +209,13 @@ void NotifyVsync(DCMIPP_HandleTypeDef *hdcmipp)
 //      printf("[CAP] overrun: no free slot, first at seq=%lu (further silent)\r\n",
 //             (unsigned long)global_seq);
 //    }
-    printf("[CAP] overrun: no free slot, first at seq=%lu (further silent)\r\n",
-           (unsigned long)global_seq);
+//    printf("[CAP] overrun: no free slot, first at seq=%lu (further silent)\r\n",
+//           (unsigned long)global_seq);
   } else {
-    /* 上一帧已写满，冻结供 FRAME 中断入队 */
+    /* 上一帧已写满，冻结供 FRAME 中断入队；采集时间戳在此刻取（帧边界） */
     done_slot = cur_write_idx;
     done_seq  = global_seq;
+    done_ts   = HAL_GetTick();
     done_valid = 1u;
 
     new_it.seq = ++global_seq;   /* 新帧序号 */
@@ -220,9 +231,9 @@ void NotifyVsync(DCMIPP_HandleTypeDef *hdcmipp)
 //             (unsigned long)new_it.seq, (unsigned)new_it.slot,
 //             (unsigned long)(uint32_t)slot_pool[new_it.slot]);
 //    }
-    printf("[CAP] first frame seq=%lu -> slot=%u @ 0x%08lX\r\n",
-           (unsigned long)new_it.seq, (unsigned)new_it.slot,
-           (unsigned long)(uint32_t)slot_pool[new_it.slot]);
+//    printf("[CAP] first frame seq=%lu -> slot=%u @ 0x%08lX\r\n",
+//           (unsigned long)new_it.seq, (unsigned)new_it.slot,
+//           (unsigned long)(uint32_t)slot_pool[new_it.slot]);
   }
 
   portYIELD_FROM_ISR(xWoken);
@@ -292,9 +303,10 @@ void ProcessTask(void *argument)
     uint32_t infer_ms = 0u;
 
 #if APP_JPEG_PROBE_ENABLE
-    /* 一次性探测：第一帧走一遍硬件 JPEG 灰度编码到内部 SRAM，打印压缩后大小，
-     * 用于回放/存储容量规划。结果同时留在 g_jpeg_probe_* 供调试器查看。 */
-    (void)app_jpeg_probe_frame(src, it.seq);
+    /* 硬件 JPEG 编码当前帧到内部 SRAM（s_out_buf），成功后再写入环形日志 */
+    int jrc = app_jpeg_probe_frame(src, it.seq);
+#else
+    int jrc = APP_JPEG_ERR_PARAM;
 #endif
 
     /* crop + NPU 推理 + 后处理 */
@@ -322,8 +334,45 @@ void ProcessTask(void *argument)
     }
     prev_has = has;
 
+    /* 帧日志：JPEG 关键帧 + 检测列表 -> HyperRAM 环形缓冲（app_ring，最多 5 框、阈值 0.5） */
+    if (jrc == APP_JPEG_OK) {
+      od_pp_outBuffer_t det_src[APP_RING_MAX_DET];
+      app_ring_det_t    det_pack[APP_RING_MAX_DET];
+      uint32_t nd = 0u;
+
+      if (rc == 0) {
+        nd = AI_GetDetections(det_src, APP_RING_MAX_DET, 0.5f);
+      }
+      nd = app_ring_pack_dets(det_src, nd, det_pack, APP_RING_MAX_DET);
+
+      uint32_t prev_evicted = app_ring_ctrl()->total_evicted;
+      uint32_t roff = 0u, rlen = 0u;
+      int rrc = app_ring_append_jpeg(it.seq, it.ts_ms, det_pack, nd,
+                                     app_jpeg_out_buf(), g_jpeg_probe_size,
+                                     &roff, &rlen);
+      const app_ring_ctrl_t *c = app_ring_ctrl();
+
+      if (rrc == APP_RING_OK) {
+        /* 日志节流：前 5 条 + 每 10 条 + 发生覆盖回收时打印 */
+        if ((c->total_records <= 5u) || ((c->total_records % 10u) == 0u) ||
+            (c->total_evicted != prev_evicted)) {
+          printf("[RING] #%lu seq=%lu ts=%lu jpeg=%lu det=%lu off=%lu len=%lu used=%lu/%lu cnt=%lu evict=%lu wrap=%lu\r\n",
+                 (unsigned long)c->total_records, (unsigned long)it.seq,
+                 (unsigned long)it.ts_ms, (unsigned long)g_jpeg_probe_size,
+                 (unsigned long)nd, (unsigned long)roff, (unsigned long)rlen,
+                 (unsigned long)c->used, (unsigned long)APP_RING_DATA_SIZE,
+                 (unsigned long)c->count, (unsigned long)c->total_evicted,
+                 (unsigned long)c->wrapped);
+        }
+      } else {
+        printf("[RING] append FAIL rc=%d seq=%lu jpeg=%lu dropped=%lu\r\n",
+               rrc, (unsigned long)it.seq, (unsigned long)g_jpeg_probe_size,
+               (unsigned long)c->total_dropped);
+      }
+    }
+
     /* 槽归还空闲队列（非阻塞：若满说明 readyQueue 已空、采集未及时取走，直接丢弃防死锁） */
-    frame_item_t back = { .slot = it.slot, .seq = it.seq };
+    frame_item_t back = { .slot = it.slot, .seq = it.seq, .ts_ms = it.ts_ms };
     if (xQueueSend(freeQueue, &back, 0) != pdTRUE) {
       printf("[FREE] full, drop slot=%u seq=%lu\r\n",
              (unsigned)it.slot, (unsigned long)it.seq);
@@ -369,14 +418,17 @@ void MX_FREERTOS_Init(void) {
     Error_Handler();
   }
 
-  /* 槽池：frame_buffer0 起的 5 个连续帧缓冲 */
+  /* 槽池：frame_buffer0 起的 SLOT_N 个连续帧缓冲 */
   for (uint8_t i = 0; i < SLOT_N; i++) {
     slot_pool[i] = frame_buffer0 + (uint32_t)i * FRAME_BYTES;
-    frame_item_t it = { .slot = i, .seq = 0 };
+    frame_item_t it = { .slot = i, .seq = 0u, .ts_ms = 0u };
     xQueueSend(freeQueue, &it, 0);
   }
 
-  
+  /* HyperRAM 环形日志：紧随帧槽之后的 1.3 MB 区域（见 app_ring.h） */
+  if (app_ring_init() != APP_RING_OK) {
+    printf("[RING] init failed\r\n");
+  }
   /* USER CODE END RTOS_QUEUES */
 
   /* creation of defaultTask */

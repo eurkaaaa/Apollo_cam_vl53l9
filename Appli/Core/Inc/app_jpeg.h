@@ -23,7 +23,7 @@
 
 /* One-shot probe hook in ProcessTask (encode the first captured frame once) */
 #ifndef APP_JPEG_PROBE_ENABLE
-#define APP_JPEG_PROBE_ENABLE 0
+#define APP_JPEG_PROBE_ENABLE 1
 #endif
 
 /* JPEG quality 1..100 used by the probe */
@@ -71,7 +71,7 @@ uint8_t *app_jpeg_out_buf(void);
 uint32_t app_jpeg_out_cap(void);
 
 /* Probe results (readable from debugger even when printf is compiled out) */
-extern volatile uint32_t g_jpeg_probe_size;  /* JPEG bytes, 0 = not done / failed */
+extern volatile uint32_t g_jpeg_probe_size;  /* true JPEG bytes (trimmed at EOI), 0 = not done / failed */
 extern volatile uint32_t g_jpeg_probe_ms;    /* encoding time in ms */
 extern volatile uint32_t g_jpeg_probe_seq;   /* frame seq the probe ran on */
 extern volatile int32_t  g_jpeg_probe_rc;    /* APP_JPEG_xxx */

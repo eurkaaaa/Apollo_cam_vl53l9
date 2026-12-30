@@ -128,6 +128,21 @@ static void jpeg_pack_strip(const uint8_t *src, uint32_t pitch, uint32_t width,
   }
 }
 
+/* The JPEG codec writes output in 32-bit words, so HAL's OutDataLength can
+ * carry 0..3 zero padding bytes after the real EOI (FF D9). Return the true
+ * stream length (index just past the EOI byte) by looking at the last 4 bytes
+ * (max padding = 3 bytes to reach a 4-byte boundary). */
+static uint32_t jpeg_trim_eoi_len(const uint8_t *buf, uint32_t len)
+{
+  for (uint32_t i = 0u; (i < 4u) && ((len - i) >= 2u); i++) {
+    uint32_t p = len - 1u - i;   /* index of candidate 2nd EOI byte (0xD9) */
+    if ((buf[p - 1u] == 0xFFu) && (buf[p] == 0xD9u)) {
+      return p + 1u;
+    }
+  }
+  return len;
+}
+
 /* Public API ----------------------------------------------------------------*/
 
 uint8_t *app_jpeg_out_buf(void)
@@ -289,7 +304,10 @@ int app_jpeg_encode_gray(const uint8_t *src, uint32_t width, uint32_t height,
   /* CPU (JPEG IRQ handler) wrote the output buffer through the data cache:
    * clean = write back dirty lines to SRAM. Do NOT invalidate here. */
   SCB_CleanDCache_by_Addr((uint32_t *)out, (int32_t)((s_out_len + 31u) & ~31u));
-  *out_len = s_out_len;
+  /* Report the true JPEG stream length: drop the 0..3 word-alignment pad
+   * bytes after EOI so record payload_len/CRC and the PC parser see only the
+   * complete SOI..EOI stream. */
+  *out_len = jpeg_trim_eoi_len(out, s_out_len);
   return APP_JPEG_OK;
 }
 
@@ -340,7 +358,7 @@ int app_jpeg_probe_frame(const uint8_t *src, uint32_t seq)
            (unsigned long)(kb10 / 10u), (unsigned long)(kb10 % 10u),
            (unsigned long)ms, (unsigned)APP_JPEG_QUALITY,
            (unsigned)FRAME_W, (unsigned)FRAME_H,
-           (unsigned long)sof_w, (unsigned long)sof_h,
+           (unsigned)sof_w, (unsigned)sof_h,
            soi0, soi1, eoi0, eoi1);
   } else {
     g_jpeg_probe_size = 0u;

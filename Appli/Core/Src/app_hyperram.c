@@ -33,7 +33,7 @@
 #define HR_CS_HIGH_TIME         2U
 #define HR_FIFO_THRESHOLD       1U
 #define HR_MAXTRAN              128U          /* DCR3 prefetch length          */
-#define HR_MM_TIMEOUT_CK        0x34U         /* LPTR: release CS on FIFO stall*/
+#define HR_MM_TIMEOUT_CK        0xFFFFU       /* LPTR: max wait before releasing CS */
 #define HR_REFRESH_CK           190UL
 #define HR_XFER_TIMEOUT_MS      1000U
 #define HR_ALIGN_MASK           1U            /* array access is 16-bit wide   */
@@ -509,10 +509,10 @@ static int selftest(uint32_t *fail_addr)
 
 static int bringup(void)
 {
-    /* 100 MHz first (reference-validated); fall back to 50 MHz.
-     * 200 MHz is the rated edge of both the device and the controller and
-     * does not survive this board's signal integrity. */
-    static const uint32_t prescalers[] = {2U, 3U};
+    /* Debug run speed sweep: start well below the 66 MHz setting so we can
+     * tell whether memory-mapped write corruption is a timing-margin issue.
+     *   kernel 200 MHz: prescaler 3 -> 50 MHz, prescaler 4 -> 40 MHz */
+    static const uint32_t prescalers[] = {3U, 4U};
     uint16_t id0 = 0U;
     uint16_t id1 = 0U;
     uint16_t cr0 = 0U;

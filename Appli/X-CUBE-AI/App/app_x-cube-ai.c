@@ -467,6 +467,54 @@ uint32_t AI_GetDetectionCount(void)
   return (n > SSD_MAX_BOXES) ? SSD_MAX_BOXES : n;
 }
 
+uint32_t AI_GetDetections(od_pp_outBuffer_t *out, uint32_t max_out, float conf_threshold)
+{
+  uint32_t n = s_det_count;
+  uint32_t found = 0u;
+
+  if ((out == NULL) || (max_out == 0u)) {
+    return 0u;
+  }
+  if (n > SSD_MAX_BOXES) {
+    n = SSD_MAX_BOXES;
+  }
+
+  /* Keep the max_out highest-confidence valid detections, sorted descending. */
+  for (uint32_t i = 0u; i < n; i++) {
+    od_pp_outBuffer_t d = detections[i];
+    uint32_t pos;
+
+    if (!(d.conf >= conf_threshold && d.conf <= 1.0f)) {
+      continue;
+    }
+    if (!(d.width > 0.0f) || !(d.height > 0.0f)) {
+      continue;
+    }
+    if (d.class_index < 1 || d.class_index >= SSD_NB_CLASSES) {
+      continue;
+    }
+    if (!isfinite(d.x_center) || !isfinite(d.y_center) ||
+        !isfinite(d.width) || !isfinite(d.height)) {
+      continue;
+    }
+
+    if (found < max_out) {
+      pos = found;
+      found++;
+    } else if (d.conf > out[max_out - 1u].conf) {
+      pos = max_out - 1u;
+    } else {
+      continue;
+    }
+    while ((pos > 0u) && (d.conf > out[pos - 1u].conf)) {
+      out[pos] = out[pos - 1u];
+      pos--;
+    }
+    out[pos] = d;
+  }
+  return found;
+}
+
 uint32_t AI_GetLastFrameTick(void)
 {
   /* 最近一帧推理成功（post_process 完成）的时刻；0 = 尚未完成任何一帧 */
