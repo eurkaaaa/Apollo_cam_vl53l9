@@ -67,6 +67,14 @@ int app_jpeg_encode_gray(const uint8_t *src, uint32_t width, uint32_t height,
  * g_jpeg_probe_*. Returns APP_JPEG_OK on success. */
 int app_jpeg_probe_frame(const uint8_t *src, uint32_t seq);
 
+/* Encode one frame into the module's internal SRAM scratch buffer, trim to the
+ * true EOI length and copy the JPEG stream into caller's dst (e.g. a HyperRAM
+ * log-buffer pool slot).  dst must be 32-byte aligned, dst_cap >= stream size.
+ * Blocking, task context only (JPEG hardware is a single instance).
+ * Returns APP_JPEG_OK or a negative APP_JPEG_ERR_xxx code. */
+int app_jpeg_encode_frame(const uint8_t *src, uint32_t seq,
+                          uint8_t *dst, uint32_t dst_cap, uint32_t *out_len);
+
 uint8_t *app_jpeg_out_buf(void);
 uint32_t app_jpeg_out_cap(void);
 

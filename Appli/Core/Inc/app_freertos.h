@@ -56,12 +56,16 @@ extern "C" {
 /* USER CODE END EM */
 extern osThreadId_t defaultTaskHandle;
 extern osThreadId_t cameraTaskHandle;
-extern osThreadId_t processTaskHandle;
+extern osThreadId_t compressTaskHandle;
+extern osThreadId_t inferTaskHandle;
+extern osThreadId_t logTaskHandle;
 
 /* Exported function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
 void CameraTask(void *argument);
-void ProcessTask(void *argument);
+void CompressTask(void *argument);
+void InferTask(void *argument);
+void LogTask(void *argument);
 /* 供 main.c 的 DCMIPP 回调调用 */
 void NotifyFrameDone(void);
 void NotifyVsync(DCMIPP_HandleTypeDef *hdcmipp);

@@ -36,6 +36,7 @@
  ******************************************************************************
  */
 
+#include <string.h>
 #include "app_jpeg.h"
 #include "main.h"
 #include "FreeRTOS.h"
@@ -366,6 +367,50 @@ int app_jpeg_probe_frame(const uint8_t *src, uint32_t seq)
            (unsigned long)seq, rc,
            (int)HAL_JPEG_GetState(&s_hjpeg),
            (unsigned long)HAL_JPEG_GetError(&s_hjpeg),
+           (unsigned long)ms);
+  }
+  return rc;
+}
+
+/* 异步日志链路用：编码到内部 SRAM 的 s_out_buf（JPEG IP 走 CPU/IT 模式，
+ * 输出由 CPU 写入，放 SRAM 最快且缓存语义不变），再把 SOI..EOI 裁剪后的
+ * 真实字节 memcpy 到调用方的日志缓冲（例如 HyperRAM 缓冲池）。
+ * 这样 task2 编码完即可释放 s_out_buf，不需要第二块 256 KB 的内部 SRAM。 */
+int app_jpeg_encode_frame(const uint8_t *src, uint32_t seq,
+                          uint8_t *dst, uint32_t dst_cap, uint32_t *out_len)
+{
+  uint32_t len = 0u;
+  uint32_t ms  = 0u;
+  int rc = app_jpeg_encode_gray(src, FRAME_W, FRAME_H, FRAME_PITCH, APP_JPEG_QUALITY,
+                                s_out_buf, (uint32_t)sizeof(s_out_buf), &len, &ms);
+
+  g_jpeg_probe_seq = seq;
+  g_jpeg_probe_rc  = (int32_t)rc;
+  g_jpeg_probe_ms  = ms;
+
+  if (rc == APP_JPEG_OK) {
+    if ((dst == NULL) || (len > dst_cap)) {
+      g_jpeg_probe_size = 0u;
+      rc = APP_JPEG_ERR_OVERFLOW;
+    } else {
+      memcpy(dst, s_out_buf, len);
+      __DSB();   /* dst 可能位于 HyperRAM(non-cacheable)，保证写入对后续 Flash 读可见 */
+      g_jpeg_probe_size = len;
+      if (out_len != NULL) {
+        *out_len = len;
+      }
+    }
+  } else {
+    g_jpeg_probe_size = 0u;
+  }
+
+  /* 节流打印：前 5 帧 + 每 20 帧 + 失败必打（printf 慢，不能每帧都打） */
+  if ((seq <= 5u) || ((seq % 20u) == 0u) || (rc != APP_JPEG_OK)) {
+    const uint32_t kb10 = ((g_jpeg_probe_size * 10u) + 512u) / 1024u;
+    printf("[JPEG] seq=%lu %s size=%lu B (%lu.%lu KB) time=%lums\r\n",
+           (unsigned long)seq, (rc == APP_JPEG_OK) ? "OK" : "FAIL",
+           (unsigned long)g_jpeg_probe_size,
+           (unsigned long)(kb10 / 10u), (unsigned long)(kb10 % 10u),
            (unsigned long)ms);
   }
   return rc;

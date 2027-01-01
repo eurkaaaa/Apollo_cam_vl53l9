@@ -431,6 +431,11 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/app_ring.c</locationURI>
 		</link>
 		<link>
+			<name>Application/User/Core/app_flash.c</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/app_flash.c</locationURI>
+		</link>
+		<link>
 			<name>Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_jpeg.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_jpeg.c</locationURI>
