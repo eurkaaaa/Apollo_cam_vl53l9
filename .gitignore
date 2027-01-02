@@ -40,3 +40,16 @@ Release/
 *.bak
 *.orig
 *~
+
+# ---- 本地工具与脚本（Tools/ 只留在本机，不进仓库）----
+Tools/
+
+# ---- 回放 / 采集图像数据（体积大，只留在本机，不进仓库）----
+core_dumps/
+flash_replay/
+flash_replay_01_02_1/
+ring_replay/
+
+# ---- Python 缓存 ----
+__pycache__/
+*.pyc

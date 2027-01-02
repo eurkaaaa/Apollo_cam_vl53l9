@@ -164,7 +164,7 @@ int main(void)
   CMW_CameraInit_t camera_init = {
     .width = FRAME_W,
     .height = FRAME_H,
-    .fps = 3,
+    .fps = 10,
     .pixel_format = 1,
     .mirror_flip = 0
   };

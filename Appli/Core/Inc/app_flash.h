@@ -1,13 +1,19 @@
 /**
   ******************************************************************************
   * @file    app_flash.h
-  * @brief   Stage 2: NOR flash image log (32 MB region on XSPI2).
+  * @brief   Stage 2: NOR flash image log (224 MB region on XSPI2).
   *
-  * Layout (Flash memory-mapped window starts at 0x70000000, flash offset 0):
-  *   0x70000000 .. 0x70100000   FSBL / boot header
-  *   0x70100000 .. 0x71000000   LRUN application slot
-  *   0x71000000 .. 0x71436830   AI weights (XIP, read-only, NPU)
-  *   0x72000000 .. 0x74000000   image log ring (this module, 32 MB)
+  * Layout (XSPI2 memory-mapped window 0x70000000..0x7FFFFFFF = 256 MB, the
+  * whole MT25QU02G 2 Gbit chip; SEGGER STM32N657xx map: QSPI flash base
+  * 0x70000000, max size 256 MB):
+  *   0x70000000 .. 0x70100000   FSBL / boot header        (1 MB reserved, ~84 KB used)
+  *   0x70100000 .. 0x71000000   LRUN application slot     (15 MB reserved, ~0.5 MB used)
+  *   0x71000000 .. 0x72000000   AI weights window         (16 MB reserved, ~4.4 MB used)
+  *   0x72000000 .. 0x80000000   image log ring (this module, 224 MB = 57344 sectors)
+  *
+  * The ring used to be 32 MB (0x72000000..0x74000000); records already on
+  * flash stay valid when growing because the base and the 4 KB sector grid
+  * are unchanged (sector numbers are just 0..57343 now).
   *
   * Records are self-describing, 4 KB aligned (one record = N whole sectors):
   *   sector 0 offset 0..63    app_flash_rec_hdr_t (header, programmed last)
@@ -33,13 +39,13 @@
 #include <stdint.h>
 #include "app_ring.h"   /* app_ring_det_t (same 12 B layout as stage 1) */
 
-/* ---- region configuration (must stay inside 0x70000000..0x74000000 flash) -- */
+/* ---- region configuration (must stay inside 0x70000000..0x80000000 flash) -- */
 #define APP_FLASH_MEM_BASE       0x72000000UL   /* CPU memory-mapped address */
 #define APP_FLASH_DEV_OFFSET     0x02000000UL   /* device address = mem - 0x70000000 */
-#define APP_FLASH_SIZE           (32UL * 1024UL * 1024UL)
+#define APP_FLASH_SIZE           (224UL * 1024UL * 1024UL)   /* 0x0E000000, to 0x80000000 */
 #define APP_FLASH_SECTOR_SIZE    4096UL
 #define APP_FLASH_PAGE_SIZE      256UL
-#define APP_FLASH_SECTORS        (APP_FLASH_SIZE / APP_FLASH_SECTOR_SIZE) /* 8192 */
+#define APP_FLASH_SECTORS        (APP_FLASH_SIZE / APP_FLASH_SECTOR_SIZE) /* 57344 */
 #define APP_FLASH_MEM_END        (APP_FLASH_MEM_BASE + APP_FLASH_SIZE)
 
 /* ---- record format constants ---------------------------------------------- */

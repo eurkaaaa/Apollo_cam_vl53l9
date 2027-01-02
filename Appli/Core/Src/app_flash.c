@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file    app_flash.c
-  * @brief   Stage 2: NOR flash image log on XSPI2 (32 MB @ 0x72000000). See app_flash.h.
+  * @brief   Stage 2: NOR flash image log on XSPI2 (224 MB @ 0x72000000). See app_flash.h.
   *
   * XSPI2 is shared with the NPU weight XIP window (0x71000000).  This module
   * therefore runs strictly between inference calls:

@@ -74,6 +74,35 @@ void ManualDemoTask(void *argument);
 #error "APP_FLASH_LOG_EVERY_N must be 1..10 (keep small for real-time)"
 #endif
 
+/* ---- 推理开关：采集-only 模式 -----------------------------------------------
+ *   1 = 正常四任务链路（采集 + JPEG + NPU 推理 + 日志），飞行/避障用
+ *   0 = 只采集 + JPEG + 日志：不建 InferTask，不向 inferQueue 投递，job 只等
+ *       task2 一个完成者。日志记录 det_count = 0，payload 只有 JPEG——
+ *       PC 侧 replay_flash.py 对 det_count = 0 已兼容（det_bytes = 0 时从
+ *       offset 0 直接读 JPEG）。
+ *   除了省 CPU/SRAM，真正的红利是 XSPI2：InferTask 不再持 s_xspi2_mutex 让
+ *   NPU 从 0x71000000 XIP 读权重，XSPI2 全带宽归 LogTask 擦写。
+ *   恢复飞行任务时把这里改回 1 即可。 */
+#ifndef APP_INFER_ENABLE
+#define APP_INFER_ENABLE       0
+#endif
+
+/* job 汇合判据里的推理条件：采集-only 时直接当作通过 */
+#if APP_INFER_ENABLE
+#define JOB_INFER_OK(job)      ((job)->infer_rc == 0)
+#else
+#define JOB_INFER_OK(job)      (1)
+#endif
+
+/* ---- 飞行控制开关：采集阶段关闭 ---------------------------------------------
+ *   1 = 创建 ManualDemoTask（crazyflie_link_init + 避障闭环 + 航点规划）
+ *   0 = 不创建：UART7 的 CPX 链路不初始化、不启动 CpxTxTask、不发任何 setpoint，
+ *       N6 退化为「相机 + 日志记录仪」，无人机由 cfclient 经 CF 自身无线电手动飞。
+ *       与 APP_INFER_ENABLE 正交（可只采集推理、不飞；也可恢复飞行但先不推理）。 */
+#ifndef APP_FLIGHT_ENABLE
+#define APP_FLIGHT_ENABLE      0
+#endif
+
 /* ---- 四任务异步日志链路 ----------------------------------------------------
  *   task1 CameraTask    : 采集(中断 DMA 入 readyQueue) -> 初始化 job，分发给 task2/3
  *   task2 CompressTask  : JPEG 编码 -> 写入 HyperRAM JPEG 日志缓冲池
@@ -222,12 +251,14 @@ const osThreadAttr_t aiInitTask_attributes = {
   .stack_size = 2048 * 4
 };
 
+#if APP_FLIGHT_ENABLE
 osThreadId_t manualDemoTaskHandle;
 const osThreadAttr_t manualDemoTask_attributes = {
   .name = "manualDemoTask",
   .priority = (osPriority_t) osPriorityNormal,
   .stack_size = 1024 * 4
 };
+#endif
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -394,7 +425,7 @@ void CameraTask(void *argument)
     frame_job_t *job = &s_jobs[it.slot];
     job->seq      = it.seq;
     job->ts_ms    = it.ts_ms;
-    job->pending  = 2u;     /* 等 task2(压缩) + task3(推理) 都完成 */
+    job->pending  = (APP_INFER_ENABLE != 0) ? 2u : 1u;   /* 采集-only 时只等 task2 */
     job->jpeg_rc  = -1;
     job->infer_rc = -1;
     job->jpeg     = NULL;
@@ -406,7 +437,9 @@ void CameraTask(void *argument)
     uint8_t slot = it.slot;
     /* 队列深度=SLOT_N 且每槽最多一帧在途，发送必有空间；portMAX_DELAY 仅作兜底 */
     (void)xQueueSend(compressQueue, &slot, portMAX_DELAY);
+#if APP_INFER_ENABLE
     (void)xQueueSend(inferQueue, &slot, portMAX_DELAY);
+#endif
   }
 }
 
@@ -437,7 +470,7 @@ static void job_finish(uint8_t slot)
   const uint32_t seq = job->seq;
   const uint32_t ts  = job->ts_ms;
 
-  if ((job->jpeg_rc == APP_JPEG_OK) && (job->jpeg != NULL) && (job->infer_rc == 0)) {
+  if ((job->jpeg_rc == APP_JPEG_OK) && (job->jpeg != NULL) && JOB_INFER_OK(job)) {
     log_item_t item;
     item.seq      = seq;
     item.ts_ms    = ts;
@@ -730,17 +763,35 @@ void MX_FREERTOS_Init(void) {
    * 之后，但其优先级高于 camera/compress/infer/log，调度器一启动就会最先执行
    * NPU OSAL 初始化，确保后续推理任务（InferTask -> AI_RunInference）在 OSAL
    * 就绪后才跑。 */
+#if APP_INFER_ENABLE
   aiInitTaskHandle  = osThreadNew(AIInitTask,   NULL, &aiInitTask_attributes);
-  /* 视觉/日志链路（四任务 fork-join）：
+#endif
+  /* 视觉/日志链路（fork-join）：
    *   task1 CameraTask   : 采集分发（DCMIPP 中断入 readyQueue）
    *   task2 CompressTask : JPEG 压缩 -> HyperRAM 日志缓冲池
-   *   task3 InferTask    : SSD 推理 + 后处理（结果经 AI_GetBestDetection 供避障读取）
-   *   task4 LogTask      : 最低优先级，汇合后写 NOR Flash 环形日志 */
+   *   task3 InferTask    : SSD 推理 + 后处理（仅 APP_INFER_ENABLE=1 时创建）
+   *   task4 LogTask      : 汇合后写 NOR Flash 环形日志
+   * ManualDemoTask 仅在 APP_FLIGHT_ENABLE=1 时创建；=0 时不初始化 CF/UART7 链路，
+   * N6 只做采集记录，不向飞控发任何 setpoint（无人机由 cfclient 手动飞）。 */
   cameraTaskHandle   = osThreadNew(CameraTask,   NULL, &cameraTask_attributes);
   compressTaskHandle = osThreadNew(CompressTask, NULL, &compressTask_attributes);
+#if APP_INFER_ENABLE
   inferTaskHandle    = osThreadNew(InferTask,    NULL, &inferTask_attributes);
+#endif
   logTaskHandle      = osThreadNew(LogTask,      NULL, &logTask_attributes);
+#if APP_FLIGHT_ENABLE
   manualDemoTaskHandle = osThreadNew(ManualDemoTask, NULL, &manualDemoTask_attributes);
+#endif
+
+  printf("[MODE] infer=%d flight=%d log_every_n=%u storage=%s\r\n",
+         (int)APP_INFER_ENABLE, (int)APP_FLIGHT_ENABLE,
+         (unsigned)APP_FLASH_LOG_EVERY_N,
+#if (APP_STORAGE_BACKEND == APP_STORAGE_FLASH)
+         "flash"
+#else
+         "ram"
+#endif
+         );
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
